@@ -10,7 +10,7 @@ use Aegivorn\Security\Http\RateLimiter;
 use Aegivorn\Security\Http\Request;
 
 final class Firewall {
-	public const CONFIDENCE  = array(
+	public const CONFIDENCE   = array(
 		'waf_path_budget'            => 80,
 		'waf_path_traversal'         => 95,
 		'waf_sensitive_path'         => 95,
@@ -27,8 +27,8 @@ final class Firewall {
 		'waf_blocked_country'        => 95,
 	);
 	private const BODY_BUDGET = 65536;
-	private const URL_FIELDS = array( 'redirect_to', 'return_url', 'file', 'path' );
-	private const ID_FIELDS  = array( 'p', 'page_id', 'attachment_id', 'post', 'product_id' );
+	private const URL_FIELDS  = array( 'redirect_to', 'return_url', 'file', 'path' );
+	private const ID_FIELDS   = array( 'p', 'page_id', 'attachment_id', 'post', 'product_id' );
 
 	public function __construct( private readonly Policy $policy, private readonly EventLog $log, private readonly ?RateLimiter $rates = null ) {}
 
@@ -100,9 +100,9 @@ final class Firewall {
 			if ( ! is_string( $value ) || $value === '' ) {
 				continue;
 			}
-			$slice   = substr( $value, 0, $budget );
+			$slice    = substr( $value, 0, $budget );
 			$chunks[] = $slice;
-			$budget -= strlen( $slice );
+			$budget  -= strlen( $slice );
 			if ( $budget <= 0 ) {
 				break;
 			}
@@ -175,7 +175,7 @@ final class Firewall {
 				unset( $signals[ $reason ] );
 			}
 		}
-		$record  = $signals && $this->canRecord();
+		$record = $signals && $this->canRecord();
 		arsort( $signals, SORT_NUMERIC );
 		foreach ( $signals as $reason => $confidence ) {
 			$this->record( $reason, $this->policy->firewallDecision( $confidence, $reason ), $record );

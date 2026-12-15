@@ -26,6 +26,9 @@ use Aegivorn\Security\Scan\Jobs;
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT || is_multisite() ) {
 	throw new RuntimeException( 'Run only on a disposable single-site test database with AEGIVORN_TEST_ENVIRONMENT enabled.' );
 }
+if ( ! class_exists( Store::class ) && is_file( __DIR__ . '/../src/autoload.php' ) ) {
+	require_once __DIR__ . '/../src/autoload.php';
+}
 
 function aegivorn_test_assert( bool $condition, string $test ): void {
 	if ( ! $condition ) {

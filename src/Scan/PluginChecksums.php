@@ -3,9 +3,9 @@
 namespace Aegivorn\Security\Scan;
 
 final class PluginChecksums {
-	private const MAX_FILES        = 10000;
-	private const MAX_MANIFEST     = 4194304;
-	private const MAX_HASH_BYTES   = 16777216;
+	private const MAX_FILES      = 10000;
+	private const MAX_MANIFEST   = 4194304;
+	private const MAX_HASH_BYTES = 16777216;
 
 	/**
 	 * Verify a WordPress.org plugin directory against an official or supplied checksum manifest.
@@ -57,7 +57,7 @@ final class PluginChecksums {
 		$iterator = new \RecursiveIteratorIterator(
 			new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS )
 		);
-		$count = 0;
+		$count    = 0;
 		foreach ( $iterator as $item ) {
 			if ( ++$count > self::MAX_FILES ) {
 				break;

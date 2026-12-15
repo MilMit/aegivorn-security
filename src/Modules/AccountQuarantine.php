@@ -74,12 +74,12 @@ final class AccountQuarantine {
 	public function listQuarantined( int $limit = 50 ): array {
 		$users = get_users(
 			array(
-				'meta_key'   => self::META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bounded admin-only query.
-				'number'     => max( 1, min( 100, $limit ) ),
-				'fields'     => array( 'ID', 'user_login', 'user_email' ),
+				'meta_key' => self::META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bounded admin-only query.
+				'number'   => max( 1, min( 100, $limit ) ),
+				'fields'   => array( 'ID', 'user_login', 'user_email' ),
 			)
 		);
-		$rows = array();
+		$rows  = array();
 		foreach ( $users as $user ) {
 			$meta = get_user_meta( (int) $user->ID, self::META_KEY, true );
 			if ( is_array( $meta ) && ! empty( $meta['active'] ) ) {
@@ -102,7 +102,7 @@ final class AccountQuarantine {
 				'number' => 20,
 			)
 		);
-		$count = 0;
+		$count  = 0;
 		foreach ( $admins as $id ) {
 			$uid = (int) $id;
 			if ( $uid !== $excludingUserId && ! self::isQuarantined( $uid ) ) {

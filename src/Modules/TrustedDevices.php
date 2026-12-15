@@ -5,9 +5,9 @@ namespace Aegivorn\Security\Modules;
 use Aegivorn\Security\Http\Request;
 
 final class TrustedDevices {
-	public const COOKIE_NAME = 'aegivorn_trusted_device';
-	public const META_KEY    = '_aegivorn_trusted_devices';
-	public const TTL_SECONDS = 2592000; // 30 days.
+	public const COOKIE_NAME  = 'aegivorn_trusted_device';
+	public const META_KEY     = '_aegivorn_trusted_devices';
+	public const TTL_SECONDS  = 2592000; // 30 days.
 	private const MAX_DEVICES = 5;
 
 	public static function isTrusted( int $userId, ?string $cookieValue = null, ?string $userAgent = null ): bool {

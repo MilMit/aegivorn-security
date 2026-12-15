@@ -13,6 +13,9 @@ use Aegivorn\Security\Scan\CoreChecksums;
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT || is_multisite() ) {
 	throw new RuntimeException( 'Run only on a disposable single-site WordPress installation.' );
 }
+if ( ! class_exists( Store::class ) && is_file( __DIR__ . '/../src/autoload.php' ) ) {
+	require_once __DIR__ . '/../src/autoload.php';
+}
 
 function aegivorn_test_extension( bool $passed, string $test ): void {
 	if ( ! $passed ) {

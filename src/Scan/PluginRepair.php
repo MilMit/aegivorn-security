@@ -89,6 +89,7 @@ final class PluginRepair {
 				'path'   => $clean,
 			);
 		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Direct local directory writability check before atomic staging.
 		if ( ! is_writable( $targetDir ) ) {
 			return array(
 				'ok'     => false,

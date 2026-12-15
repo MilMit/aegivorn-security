@@ -100,6 +100,7 @@ final class CoreRepair {
 			);
 		}
 		$dir = dirname( $targetFile );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Direct local directory writability check before atomic staging.
 		if ( ! is_dir( $dir ) || ! is_writable( $dir ) ) {
 			return array(
 				'ok'     => false,

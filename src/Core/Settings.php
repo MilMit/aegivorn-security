@@ -86,8 +86,8 @@ final class Settings {
 			$result['firewall_exceptions'] = implode( "\n", array_keys( $clean ) );
 		}
 		if ( is_string( $input['blocked_countries'] ?? null ) ) {
-			$codes = preg_split( '/[\r\n,\s]+/', strtoupper( $input['blocked_countries'] ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
-			$valid = array_values( array_unique( array_filter( $codes, static fn ( string $c ): bool => (bool) preg_match( '/\A[A-Z]{2}\z/', $c ) ) ) );
+			$codes                       = preg_split( '/[\r\n,\s]+/', strtoupper( $input['blocked_countries'] ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+			$valid                       = array_values( array_unique( array_filter( $codes, static fn ( string $c ): bool => (bool) preg_match( '/\A[A-Z]{2}\z/', $c ) ) ) );
 			$result['blocked_countries'] = implode( ',', array_slice( $valid, 0, 250 ) );
 		}
 		if ( in_array( $input['country_header'] ?? '', array( 'CF-IPCountry', 'X-Country-Code', 'GeoIP-Country-Code' ), true ) ) {

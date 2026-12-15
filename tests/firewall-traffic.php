@@ -13,6 +13,9 @@ use Aegivorn\Security\Scan\ResourceBudget;
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT ) {
 	throw new RuntimeException( 'Use a disposable test installation.' );
 }
+if ( ! class_exists( Store::class ) && is_file( __DIR__ . '/../src/autoload.php' ) ) {
+	require_once __DIR__ . '/../src/autoload.php';
+}
 
 function aegivorn_parity_check( bool $assertion, string $test ): void {
 	if ( ! $assertion ) {

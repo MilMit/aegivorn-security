@@ -15,6 +15,10 @@ use Aegivorn\Security\Scan\CoreChecksums;
 use Aegivorn\Security\Scan\FileInspector;
 use Aegivorn\Security\Scan\Jobs;
 
+if ( ! class_exists( Store::class ) && is_file( __DIR__ . '/../src/autoload.php' ) ) {
+	require_once __DIR__ . '/../src/autoload.php';
+}
+
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT || is_multisite() ) {
 	throw new RuntimeException( 'Use a disposable single-site WordPress installation.' );
 }

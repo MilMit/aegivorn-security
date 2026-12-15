@@ -92,6 +92,7 @@ final class EarlyBootstrap {
 			return false;
 		}
 		$dir = dirname( $path );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Pre-WP direct local directory writability check.
 		if ( ! is_dir( $dir ) || ! is_writable( $dir ) ) {
 			return false;
 		}
@@ -106,17 +107,19 @@ final class EarlyBootstrap {
 		if ( ! is_dir( WPMU_PLUGIN_DIR ) && ! wp_mkdir_p( WPMU_PLUGIN_DIR ) ) {
 			return false;
 		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Pre-WP direct local directory writability check.
 		if ( ! is_writable( WPMU_PLUGIN_DIR ) ) {
 			return false;
 		}
 		self::syncPolicy( Settings::get() );
 		$pluginRoot = dirname( __DIR__, 2 );
 		$target     = rtrim( WPMU_PLUGIN_DIR, '/\\' ) . '/' . self::MU_PLUGIN_FILENAME;
+		$autoload   = '\'' . addcslashes( $pluginRoot . '/src/autoload.php', "\\'" ) . '\'';
 		$code       = "<?php\n"
 			. "/**\n * Plugin Name: Aegivorn Early WAF Loader\n * Description: Pre-bootstrap firewall loader for Aegivorn Security.\n */\n"
 			. "defined( 'ABSPATH' ) || exit;\n"
-			. 'if ( file_exists( ' . var_export( $pluginRoot . '/src/autoload.php', true ) . " ) ) {\n"
-			. "\trequire_once " . var_export( $pluginRoot . '/src/autoload.php', true ) . ";\n"
+			. 'if ( file_exists( ' . $autoload . " ) ) {\n"
+			. "\trequire_once " . $autoload . ";\n"
 			. "\t\\Aegivorn\\Security\\Firewall\\EarlyBootstrap::run();\n"
 			. "}\n";
 		return file_put_contents( $target, $code, LOCK_EX ) !== false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Explicit administrator MU-plugin installation.

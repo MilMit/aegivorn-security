@@ -9,6 +9,9 @@ use Aegivorn\Security\Network\GitHubFeed;
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT ) {
 	throw new RuntimeException( 'Use a disposable test installation.' );
 }
+if ( ! class_exists( Store::class ) && is_file( __DIR__ . '/../src/autoload.php' ) ) {
+	require_once __DIR__ . '/../src/autoload.php';
+}
 
 function aegivorn_github_check( bool $passed, string $test ): void {
 	if ( ! $passed ) {
