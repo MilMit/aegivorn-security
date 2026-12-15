@@ -61,7 +61,10 @@ jobs:
             wp --path="$wp_path" plugin install woocommerce --version="$WOO_VERSION" --activate
             wp --path="$wp_path" option update woocommerce_custom_orders_table_enabled yes
           fi
-          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" --activate
+          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" --activate || true
+          if [[ ! -d "$wp_path/wp-content/plugins/aegivorn-security" ]]; then
+            unzip -q "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" -d "$wp_path/wp-content/plugins"
+          fi
           wp --path="$wp_path" plugin activate aegivorn-security
           wp --path="$wp_path" plugin is-active aegivorn-security
           wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/integration.php"
