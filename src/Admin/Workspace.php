@@ -141,8 +141,12 @@ final class Workspace {
 		if ( \Aegivorn\Security\Core\Settings::safeMode() ) {
 			$status = __( 'Safe mode', 'aegivorn-security' );
 		}
+		$dirAttr = '';
+		if ( $prefs['locale'] !== 'site' ) {
+			$dirAttr = in_array( $prefs['locale'], array( 'fa_IR', 'ar' ), true ) ? ' dir="rtl"' : ' dir="ltr"';
+		}
 		?>
-		<div class="aegivorn-center ag-workspace ag-<?php echo esc_attr( $prefs['layout'] ); ?> ag-density-<?php echo esc_attr( $prefs['density'] ); ?> ag-motion-<?php echo esc_attr( $prefs['motion'] ); ?>" data-ag-theme="<?php echo esc_attr( $prefs['theme'] ); ?>">
+		<div class="aegivorn-center ag-workspace ag-<?php echo esc_attr( $prefs['layout'] ); ?> ag-density-<?php echo esc_attr( $prefs['density'] ); ?> ag-motion-<?php echo esc_attr( $prefs['motion'] ); ?>" data-ag-theme="<?php echo esc_attr( $prefs['theme'] ); ?>"<?php echo $dirAttr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static dir attribute. ?>>
 			<a href="#ag-content" class="ag-skip"><?php esc_html_e( 'Skip to workspace content', 'aegivorn-security' ); ?></a>
 			<aside class="ag-sidebar" id="ag-sidebar">
 				<a class="ag-brand" href="<?php echo esc_url( self::url() ); ?>" aria-label="<?php echo esc_attr( 'Aegivorn ' . __( 'Security Center', 'aegivorn-security' ) ); ?>">
