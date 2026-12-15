@@ -2,12 +2,12 @@
   "name": "milmit/aegivorn-security",
   "description": "Self-hosted WordPress security monitoring and scanning",
   "type": "wordpress-plugin",
-  "homepage": "https://github.com/MilMit/aegivorn-security",
+  "homepage": "https://milmit.net",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
       "name": "MilMit",
-      "homepage": "https://github.com/MilMit"
+      "homepage": "https://milmit.net"
     }
   ],
   "require": {
