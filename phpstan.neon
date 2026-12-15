@@ -1,0 +1,28 @@
+parameters:
+    level: 2
+    paths:
+        - src
+        - aegivorn-security.php
+        - uninstall.php
+    excludePaths:
+        analyse:
+            - src/ThirdParty/*
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - tests/phpstan-bootstrap.php
+    ignoreErrors:
+        -
+            identifier: class.notFound
+            message: "#on an unknown class WP_CLI\\.#"
+            path: src/Core/Cli.php
+        -
+            identifier: requireOnce.fileNotFound
+            reportUnmatched: false
+            message: '#/(?:wp-admin/includes/(?:upgrade|plugin)|wp-login)\.php#'
+            paths:
+                - src/Database/Schema.php
+                - src/Scan/BatchScanner.php
+                - src/Admin/UpdateInventory.php
+                - src/Admin/ComponentInventory.php
+                - src/AdminShield/LoginRoute.php
+    tmpDir: /tmp/aegivorn-phpstan

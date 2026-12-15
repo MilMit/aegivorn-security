@@ -1,0 +1,47 @@
+name: Build Aegivorn
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.3'
+          extensions: sodium, dom, mbstring
+          tools: composer:v2
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction
+      - run: |
+          find src tests tools -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l aegivorn-security.php
+          php -l uninstall.php
+          find assets -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          vendor/bin/phpunit --do-not-cache-result
+          vendor/bin/phpstan analyse --memory-limit=768M --no-progress
+          vendor/bin/phpcs --report=summary
+      - run: |
+          npm ci --ignore-scripts
+          cmp assets/altcha/altcha.js node_modules/altcha/dist/main/altcha.umd.cjs
+          cmp assets/altcha/fa.js node_modules/altcha/dist/i18n/fa.umd.cjs
+          python3 tools/scope-webauthn.py vendor/lbuchs/webauthn "$RUNNER_TEMP/scoped-webauthn"
+          diff -qr src/ThirdParty/WebAuthn "$RUNNER_TEMP/scoped-webauthn"
+          npm run build
+          php tools/sbom.php > dist/aegivorn-security-1.0.0-beta.7-sbom.json
+          unzip -Z1 dist/aegivorn-security-1.0.0-beta.7.zip > "$RUNNER_TEMP/archive-paths"
+          if grep -Eq '(^|/)(\.git|vendor|node_modules|tests|dist|\.env)(/|$)' "$RUNNER_TEMP/archive-paths"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: aegivorn-security-zip
+          path: dist/
+

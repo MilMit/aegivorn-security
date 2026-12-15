@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "date": "2026-10-29",
+  "source": "WordPress Security Team advisory metadata",
+  "license": "GPL-2.0-or-later for this independently compiled metadata",
+  "domains": [],
+  "hashes": {},
+  "advisories": [
+    {"id":"GHSA-4w3m-c66w-69mg","product":"core:wordpress","from":"6.9.0","fixed":"6.9.11","severity":"low","url":"https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-4w3m-c66w-69mg"},
+    {"id":"GHSA-4w3m-c66w-69mg","product":"core:wordpress","from":"7.0.0","fixed":"7.0.8","severity":"low","url":"https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-4w3m-c66w-69mg"},
+    {"id":"GHSA-4w3m-c66w-69mg","product":"core:wordpress","from":"7.1.0","fixed":"7.1.4","severity":"low","url":"https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-4w3m-c66w-69mg"}
+  ]
+}

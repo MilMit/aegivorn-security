@@ -1,0 +1,107 @@
+(() => {
+	'use strict';
+
+	const workspace = document.querySelector('.ag-workspace');
+	if (!workspace) return;
+	workspace.classList.add('ag-js');
+
+	const sidebar = workspace.querySelector('[data-ag-sidebar]');
+	const isMobile = window.matchMedia('(max-width: 980px)');
+	if (sidebar) {
+		sidebar.hidden = false;
+		const synchronizeSidebar = () => {
+			const shown = isMobile.matches
+				? workspace.classList.contains('ag-mobile-menu')
+				: !workspace.classList.contains('ag-sidebar-collapsed');
+			sidebar.setAttribute('aria-expanded', String(shown));
+		};
+		synchronizeSidebar();
+		isMobile.addEventListener('change', synchronizeSidebar);
+		sidebar.addEventListener('click', () => {
+			if (isMobile.matches) {
+				workspace.classList.toggle('ag-mobile-menu');
+			} else {
+				const collapsed = workspace.classList.toggle('ag-sidebar-collapsed');
+				if (collapsed) {
+					for (const section of workspace.querySelectorAll('.ag-nav-group')) section.open = true;
+				}
+			}
+			synchronizeSidebar();
+			if (isMobile.matches && workspace.classList.contains('ag-mobile-menu')) {
+				workspace.querySelector('.ag-nav [aria-current="page"]')?.focus();
+			}
+		});
+	}
+
+	const command = workspace.querySelector('[data-ag-command]');
+	const dialog = workspace.querySelector('[data-ag-dialog]');
+	if (command && dialog && typeof dialog.showModal === 'function') {
+		const filter = dialog.querySelector('[data-ag-filter]');
+		const options = Array.from(dialog.querySelectorAll('[data-ag-option]'));
+		const empty = dialog.querySelector('[data-ag-no-matches]');
+		let returnTo;
+		const search = () => {
+			const value = filter.value.trim().toLocaleLowerCase();
+			let visible = 0;
+			for (const option of options) {
+				option.hidden = !option.dataset.agText.toLocaleLowerCase().includes(value);
+				if (!option.hidden) visible++;
+			}
+			empty.hidden = visible > 0;
+		};
+		const open = () => {
+			if (dialog.open) return;
+			returnTo = document.activeElement;
+			filter.value = '';
+			search();
+			dialog.showModal();
+			filter.focus();
+		};
+		command.hidden = false;
+		command.addEventListener('click', open);
+		filter.addEventListener('input', search);
+		dialog.addEventListener('close', () => returnTo?.focus());
+		document.addEventListener('keydown', (event) => {
+			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !event.altKey) {
+				event.preventDefault();
+				open();
+			}
+		});
+		dialog.addEventListener('keydown', (event) => {
+			if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+			const links = options.filter((option) => !option.hidden).map((option) => option.querySelector('a'));
+			if (!links.length) return;
+			event.preventDefault();
+			const current = links.indexOf(document.activeElement);
+			const next = current === -1
+				? (event.key === 'ArrowDown' ? 0 : links.length - 1)
+				: (current + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+			links[next].focus();
+		});
+		filter.addEventListener('keydown', (event) => {
+			if (event.key === 'Enter') {
+				const first = options.find((option) => !option.hidden);
+				if (first) first.querySelector('a').click();
+			}
+		});
+	}
+
+	for (const group of workspace.querySelectorAll('[data-ag-selection]')) {
+		const all = group.querySelector('[data-ag-select-all]');
+		const items = Array.from(group.querySelectorAll('input[data-ag-item]'));
+		const update = () => {
+			const selected = items.filter((item) => item.checked).length;
+			all.checked = items.length > 0 && selected === items.length;
+			all.indeterminate = selected > 0 && selected < items.length;
+		};
+		all.addEventListener('change', () => {
+			for (const item of items) item.checked = all.checked;
+			update();
+		});
+		for (const item of items) item.addEventListener('change', update);
+	}
+	for (const print of workspace.querySelectorAll('[data-ag-print]')) {
+		print.hidden = false;
+		print.addEventListener('click', () => window.print());
+	}
+})();

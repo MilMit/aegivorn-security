@@ -1,0 +1,87 @@
+name: Test Aegivorn
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - wp: '6.9.12'
+            php: '8.3'
+            woo: ''
+          - wp: '7.2'
+            php: '8.4'
+            woo: '11.3.2'
+    services:
+      mariadb:
+        image: mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+        env:
+          MARIADB_DATABASE: aegivorn
+          MARIADB_USER: aegivorn
+          MARIADB_PASSWORD: aegivorn-local-ci
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+        ports:
+          - 3306:3306
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 5s --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sodium, mysqli
+          ini-values: memory_limit=256M
+          tools: wp-cli:3.0.1
+          coverage: none
+      - name: Build and install ZIP
+        env:
+          WP_VERSION: ${{ matrix.wp }}
+          WOO_VERSION: ${{ matrix.woo }}
+          AEGIVORN_TEST_PASSWORD: aegivorn-only-for-ci
+        run: |
+          npm run build
+          wp_path="$RUNNER_TEMP/wordpress"
+          mkdir -p "$wp_path" "$RUNNER_TEMP/private"
+          chmod 700 "$RUNNER_TEMP/private"
+          wp --path="$wp_path" core download --version="$WP_VERSION"
+          wp --path="$wp_path" config create --dbname=aegivorn --dbuser=aegivorn --dbpass=aegivorn-local-ci --dbhost=127.0.0.1:3306
+          wp --path="$wp_path" config set AEGIVORN_TEST_ENVIRONMENT true --raw
+          wp --path="$wp_path" config set AEGIVORN_PRIVATE_DIRECTORY "$RUNNER_TEMP/private"
+          wp --path="$wp_path" core install --url=http://127.0.0.1:8083 --title='Aegivorn CI' --admin_user=qaadmin --admin_password="$AEGIVORN_TEST_PASSWORD" --admin_email=qa@example.test --skip-email
+          wp --path="$wp_path" option update home http://127.0.0.1:8083
+          wp --path="$wp_path" option update siteurl http://127.0.0.1:8083
+          if [[ -n "$WOO_VERSION" ]]; then
+            wp --path="$wp_path" plugin install woocommerce --version="$WOO_VERSION" --activate
+            wp --path="$wp_path" option update woocommerce_custom_orders_table_enabled yes
+          fi
+          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" --activate
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/integration.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/extensions.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/scans.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/parity.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/antivirus.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/firewall-traffic.php"
+          wp --path="$wp_path" eval-file "$GITHUB_WORKSPACE/tests/github-feed.php"
+          php -S 127.0.0.1:8083 -t "$wp_path" > "$RUNNER_TEMP/wp-http.log" 2>&1 &
+          for attempt in 1 2 3 4 5; do
+            if curl -sf http://127.0.0.1:8083/wp-login.php > /dev/null; then break; fi
+            sleep 1
+          done
+          AEGIVORN_TEST_URL=http://127.0.0.1:8083 AEGIVORN_TEST_USER=qaadmin tests/http.sh
+      - name: Run official Plugin Check
+        run: |
+          set -euo pipefail
+          wp_path="$RUNNER_TEMP/wordpress"
+          wp --path="$wp_path" plugin install plugin-check --version=2.2.0 --activate
+          wp --path="$wp_path" plugin check aegivorn-security --format=json | tee "$RUNNER_TEMP/plugin-check.txt"
+          python3 tools/check-plugin-report.py "$RUNNER_TEMP/plugin-check.txt"
+      - name: Validate deactivation and uninstall
+        run: |
+          AEGIVORN_TEST_WP_PATH="$RUNNER_TEMP/wordpress" AEGIVORN_TEST_ARCHIVE="$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" tests/lifecycle.sh

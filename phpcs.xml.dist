@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="Aegivorn Security">
+	<description>WordPress Coding Standards for Aegivorn runtime files.</description>
+	<file>aegivorn-security.php</file>
+	<file>uninstall.php</file>
+	<file>src</file>
+	<exclude-pattern>*/src/ThirdParty/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<config name="minimum_supported_wp_version" value="6.9"/>
+	<rule ref="WordPress">
+		<!-- File and class names use PSR-4. PHP methods and locals use conventional camel case. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase"/>
+		<!-- The codebase uses conventional comparisons and avoids redundant PHPDoc. -->
+		<exclude name="WordPress.PHP.YodaConditions"/>
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+		<exclude name="Squiz.Commenting"/>
+		<!-- Protocol identifiers preserve exact byte case. -->
+		<exclude name="WordPress.WP.CapitalPDangit"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties><property name="text_domain" type="array"><element value="aegivorn-security"/></property></properties>
+	</rule>
+</ruleset>

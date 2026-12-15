@@ -1,0 +1,16 @@
+name: validate-licenses
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 2 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    uses: ./.github/workflows/research-gate.yml
+    with:
+      gate: licenses

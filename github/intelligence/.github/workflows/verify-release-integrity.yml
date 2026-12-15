@@ -1,0 +1,41 @@
+name: Verify release integrity
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  schedule:
+    - cron: '39 5 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: verify-published-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PUBLIC_KEY: ${{ vars.FEED_PUBLIC_KEY }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.3'
+          extensions: sodium
+          coverage: none
+      - run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          if [[ -z "$tag" ]]; then tag=$(gh release view --json tagName --jq .tagName); fi
+          [[ "$tag" =~ ^feed-v[1-9][0-9]{0,9}$ ]]
+          test -n "$PUBLIC_KEY"
+          printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/feed.pub"
+          mkdir -p "$RUNNER_TEMP/verified"
+          gh release download "$tag" --dir "$RUNNER_TEMP/verified" --pattern manifest.json --pattern manifest.sig --pattern vulnerabilities.agip --pattern SHA256SUMS --pattern LICENSES.json --pattern CHANGELOG.md
+          python3 intelligence/github_ops.py verify "$RUNNER_TEMP/verified" "$RUNNER_TEMP/feed.pub" 1.0.0-beta.7 "$tag"

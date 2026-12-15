@@ -1,0 +1,44 @@
+name: Validate intelligence candidates
+
+on:
+  push:
+    paths:
+      - intelligence/**
+      - resources/advisories.json
+      - src/Modules/Dataset.php
+      - .github/workflows/intelligence.yml
+  pull_request:
+    paths:
+      - intelligence/**
+      - resources/advisories.json
+      - src/Modules/Dataset.php
+      - .github/workflows/intelligence.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.3'
+          extensions: sodium
+          coverage: none
+      - name: Run publisher and corpus tests
+        run: python3 intelligence/test_pipeline.py -v
+      - name: Prepare unsigned review candidate
+        run: |
+          python3 intelligence/aegivorn_intel.py prepare resources/advisories.json "$RUNNER_TEMP/intelligence-review" --version 2
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: intelligence-unsigned-review
+          path: ${{ runner.temp }}/intelligence-review

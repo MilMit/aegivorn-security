@@ -1,0 +1,22 @@
+name: Detection false positive
+description: Request research review of a flagged file without sharing the file
+body:
+  - type: markdown
+    attributes:
+      value: Review the exported research report before posting. Include no source files, requests, credentials, or customer data.
+  - type: input
+    id: sha256
+    attributes:
+      label: Public or shareable SHA-256
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aegivorn and dataset versions
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Why should this finding be reviewed?

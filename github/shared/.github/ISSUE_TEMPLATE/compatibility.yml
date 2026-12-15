@@ -1,0 +1,19 @@
+name: Compatibility issue
+description: Report a plugin, WordPress, or hosting compatibility issue
+body:
+  - type: markdown
+    attributes:
+      value: Share a minimal reproduction with dummy data. Report security vulnerabilities privately through the repository Security tab.
+  - type: input
+    id: versions
+    attributes:
+      label: WordPress, PHP and Aegivorn versions
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Expected and observed behavior
+      description: Remove secrets, customer information and private addresses.
+    validations:
+      required: true

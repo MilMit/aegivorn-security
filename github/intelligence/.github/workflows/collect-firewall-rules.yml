@@ -1,0 +1,12 @@
+name: Collect firewall-rules
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: collect-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    uses: ./.github/workflows/collect-approved.yml
+    with:
+      category: firewall

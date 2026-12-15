@@ -1,0 +1,12 @@
+name: benchmark-detection
+on: [workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    uses: ./.github/workflows/research-gate.yml
+    with:
+      gate: benchmark

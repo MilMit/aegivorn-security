@@ -1,0 +1,66 @@
+name: Publish reviewed draft
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      emergency:
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: feed-release
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+      EMERGENCY: ${{ inputs.emergency }}
+      PUBLIC_KEY: ${{ vars.FEED_PUBLIC_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.3'
+          extensions: sodium
+          coverage: none
+      - name: Admit verified signed draft
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^feed-v[1-9][0-9]{0,9}$ ]]
+          test -n "$PUBLIC_KEY"
+          tag_object=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq 'select(.object.type == "tag") | .object.sha')
+          [[ "$tag_object" =~ ^[0-9a-f]{40}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq .verification.verified)" = true
+          test "$(git rev-parse "refs/tags/$TAG")" = "$tag_object"
+          git merge-base --is-ancestor "$TAG^{}" HEAD
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          expected=$(printf '%s\n' CHANGELOG.md LICENSES.json SHA256SUMS manifest.json manifest.sig vulnerabilities.agip | LC_ALL=C sort)
+          actual=$(gh release view "$TAG" --json assets --jq '.assets[].name' | LC_ALL=C sort)
+          test "$actual" = "$expected"
+          latest=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [[ -n "$latest" ]]; then
+            [[ "$latest" =~ ^feed-v[1-9][0-9]{0,9}$ ]]
+            (( ${TAG#feed-v} > ${latest#feed-v} ))
+          fi
+          printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/feed.pub"
+          mkdir "$RUNNER_TEMP/draft"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft" --pattern manifest.json --pattern manifest.sig --pattern vulnerabilities.agip --pattern SHA256SUMS --pattern LICENSES.json --pattern CHANGELOG.md
+          python3 intelligence/github_ops.py verify "$RUNNER_TEMP/draft" "$RUNNER_TEMP/feed.pub" 1.0.0-beta.7 "$TAG"
+          test "$(gh release view "$TAG" --json assets --jq '.assets[].name' | LC_ALL=C sort)" = "$expected"
+          if [[ "$EMERGENCY" == true ]]; then
+            gh release edit "$TAG" --title "Verified emergency update $TAG" --draft=false --latest
+          else
+            gh release edit "$TAG" --draft=false --latest
+          fi

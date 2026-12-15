@@ -1,0 +1,19 @@
+name: publish-threat-feed
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Signed feed tag and pre-staged draft release
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: feed-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    uses: ./.github/workflows/release-approved.yml
+    with:
+      tag: ${{ inputs.tag }}
+      emergency: false

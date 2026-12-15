@@ -1,0 +1,33 @@
+name: Research gate
+on:
+  workflow_call:
+    inputs:
+      gate:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GATE: ${{ inputs.gate }}
+      FEED_VERSION: ${{ vars.FEED_NEXT_VERSION || '2' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.3'
+          extensions: sodium
+          coverage: none
+      - run: python3 intelligence/github_gate.py "$GATE" "$RUNNER_TEMP/report" "$FEED_VERSION"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ${{ inputs.gate }}-report
+          path: ${{ runner.temp }}/report
+          if-no-files-found: error
+          retention-days: 7

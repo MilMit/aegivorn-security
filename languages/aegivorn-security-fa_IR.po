@@ -1,0 +1,1583 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aegivorn Security 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-12 00:00+0330\n"
+"Last-Translator: MilMit\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Access denied."
+msgstr "دسترسی رد شد."
+
+msgid "Action completed."
+msgstr "اقدام انجام شد."
+
+msgid "Action could not be completed. Check the target, prerequisites and confirmation."
+msgstr "اقدام انجام نشد. هدف، پیش‌نیازها و تأیید را بررسی کنید."
+
+msgid "Actions"
+msgstr "اقدام‌ها"
+
+msgid "Activity log"
+msgstr "گزارش فعالیت"
+
+msgid "Advisory dataset"
+msgstr "دیتاست اطلاعیه‌ها"
+
+msgid "Aegivorn Security"
+msgstr "امنیت Aegivorn"
+
+msgid "Aegivorn Security Center"
+msgstr "مرکز امنیت Aegivorn"
+
+msgid "Aegivorn account security"
+msgstr "امنیت حساب Aegivorn"
+
+msgid "Aegivorn email verification"
+msgstr "تأیید ایمیل Aegivorn"
+
+msgid "Authenticator"
+msgstr "برنامهٔ رمزساز"
+
+msgid "Authenticator or recovery code"
+msgstr "کد رمزساز یا بازیابی"
+
+msgid "Authenticator or recovery code (if enrolled)"
+msgstr "کد رمزساز یا بازیابی (برای حساب فعال‌شده)"
+
+msgid "Available"
+msgstr "در دسترس"
+
+msgid "Balanced"
+msgstr "متعادل"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Check"
+msgstr "بررسی"
+
+msgid "Classification"
+msgstr "رده‌بندی"
+
+msgid "Comment burst detection"
+msgstr "تشخیص ارسال انبوه دیدگاه"
+
+msgid "Compare file integrity"
+msgstr "مقایسهٔ یکپارچگی فایل"
+
+msgid "Configuration and sessions"
+msgstr "پیکربندی و نشست‌ها"
+
+msgid "Create setup key"
+msgstr "ایجاد کلید راه‌اندازی"
+
+msgid "Current email awaits verification"
+msgstr "ایمیل فعلی در انتظار تأیید است"
+
+msgid "Current email verified"
+msgstr "ایمیل فعلی تأیید شده است"
+
+msgid "Current password"
+msgstr "رمز عبور فعلی"
+
+msgid "Custom"
+msgstr "سفارشی"
+
+msgid "Database content"
+msgstr "محتوای پایگاه داده"
+
+msgid "Dataset is older than 30 days."
+msgstr "دیتاست بیش از ۳۰ روز قدمت دارد."
+
+msgid "Datasets"
+msgstr "دیتاست‌ها"
+
+msgid "Detected"
+msgstr "شناسایی شد"
+
+msgid "Diagnostics"
+msgstr "عیب‌یابی"
+
+msgid "Disable authenticator"
+msgstr "غیرفعال‌کردن رمزساز"
+
+msgid "Disabled"
+msgstr "غیرفعال"
+
+msgid "Email code"
+msgstr "کد ایمیل"
+
+msgid "Email verification"
+msgstr "تأیید ایمیل"
+
+msgid "Evidence"
+msgstr "شواهد"
+
+msgid "Existing accounts"
+msgstr "حساب‌های موجود"
+
+msgid "Export diagnostics"
+msgstr "خروجی عیب‌یابی"
+
+msgid "Export settings"
+msgstr "خروجی تنظیمات"
+
+msgid "File"
+msgstr "فایل"
+
+msgid "Filter"
+msgstr "فیلتر"
+
+msgid "Firewall off"
+msgstr "فایروال خاموش"
+
+msgid "Firewall rules"
+msgstr "قوانین فایروال"
+
+msgid "Import signed dataset"
+msgstr "ورود دیتاست امضاشده"
+
+msgid "Inactive"
+msgstr "غیرفعال"
+
+msgid "Incident"
+msgstr "رخداد"
+
+msgid "Incident list"
+msgstr "فهرست رخدادها"
+
+msgid "Incident status"
+msgstr "وضعیت رخداد"
+
+msgid "Incidents"
+msgstr "رخدادها"
+
+msgid "Integrity baseline"
+msgstr "مبنای یکپارچگی"
+
+msgid "Known advisories"
+msgstr "اطلاعیه‌های شناخته‌شده"
+
+msgid "Latest scan"
+msgstr "آخرین اسکن"
+
+msgid "Learning"
+msgstr "یادگیری"
+
+msgid "Leave this field empty"
+msgstr "این فیلد را خالی بگذارید"
+
+msgid "Log and scan retention in days"
+msgstr "مدت نگهداری گزارش و اسکن (روز)"
+
+msgid "Malware and files"
+msgstr "بدافزار و فایل‌ها"
+
+msgid "Manage verification and authenticator"
+msgstr "مدیریت تأیید و رمزساز"
+
+msgid "Module"
+msgstr "ماژول"
+
+msgid "Monitor only"
+msgstr "فقط نظارت"
+
+msgid "Next results"
+msgstr "نتایج بعدی"
+
+msgid "No entries for this view."
+msgstr "موردی برای نمایش وجود ندارد."
+
+msgid "No file recovery records."
+msgstr "سابقهٔ بازیابی فایل وجود ندارد."
+
+msgid "No recorded events for this view."
+msgstr "رخداد ثبت‌شده‌ای برای نمایش وجود ندارد."
+
+msgid "No run recorded"
+msgstr "اجرایی ثبت نشده است"
+
+msgid "No scan history"
+msgstr "سابقهٔ اسکن موجود نیست"
+
+msgid "Observed state"
+msgstr "وضعیت مشاهده‌شده"
+
+msgid "Older events"
+msgstr "رخدادهای قدیمی‌تر"
+
+msgid "Open Security Center"
+msgstr "باز کردن مرکز امنیت"
+
+msgid "Outcome"
+msgstr "نتیجه"
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Pause public registration for one hour"
+msgstr "توقف ثبت‌نام عمومی برای یک ساعت"
+
+msgid "Processed / skipped"
+msgstr "پردازش‌شده / ردشده"
+
+msgid "Protection mode"
+msgstr "حالت حفاظت"
+
+msgid "Public registration is temporarily paused."
+msgstr "ثبت‌نام عمومی موقتاً متوقف شده است."
+
+msgid "Quarantine"
+msgstr "قرنطینه"
+
+msgid "Quarantine file"
+msgstr "قرنطینهٔ فایل"
+
+msgid "Queue a read-only scan"
+msgstr "افزودن اسکن فقط‌خواندنی به صف"
+
+msgid "Queue account scan"
+msgstr "افزودن اسکن حساب به صف"
+
+msgid "Queue scan"
+msgstr "افزودن اسکن به صف"
+
+msgid "Reason"
+msgstr "علت"
+
+msgid "Reason code"
+msgstr "کد علت"
+
+msgid "Recent security activity"
+msgstr "فعالیت امنیتی اخیر"
+
+msgid "Recovery"
+msgstr "بازیابی"
+
+msgid "Registration could not be completed. Check the form fields."
+msgstr "ثبت‌نام انجام نشد. فیلدهای فرم را بررسی کنید."
+
+msgid "Registration monitoring and rules"
+msgstr "نظارت و قوانین ثبت‌نام"
+
+msgid "Restore file"
+msgstr "بازیابی فایل"
+
+msgid "Resume"
+msgstr "ادامه"
+
+msgid "Resume public registration"
+msgstr "ادامهٔ ثبت‌نام عمومی"
+
+msgid "Return to profile"
+msgstr "بازگشت به شناسنامه"
+
+msgid "Revoke other sessions"
+msgstr "باطل کردن نشست‌های دیگر"
+
+msgid "Roll back settings"
+msgstr "بازگردانی تنظیمات"
+
+msgid "Safe mode"
+msgstr "حالت امن"
+
+msgid "Save settings"
+msgstr "ذخیرهٔ تنظیمات"
+
+msgid "Scan"
+msgstr "اسکن"
+
+msgid "Scan history"
+msgstr "سابقهٔ اسکن"
+
+msgid "Scan type"
+msgstr "نوع اسکن"
+
+msgid "Scans"
+msgstr "اسکن‌ها"
+
+msgid "Security Center sections"
+msgstr "بخش‌های مرکز امنیت"
+
+msgid "Send email code"
+msgstr "ارسال کد ایمیل"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Severity"
+msgstr "شدت"
+
+msgid "Show all recorded entries"
+msgstr "نمایش همهٔ موارد ثبت‌شده"
+
+msgid "Show findings only"
+msgstr "فقط نمایش یافته‌ها"
+
+msgid "Sign-in is temporarily unavailable. Try again shortly."
+msgstr "ورود موقتاً در دسترس نیست. کمی بعد دوباره تلاش کنید."
+
+msgid "Sign-in requires a valid authenticator or recovery code."
+msgstr "ورود به کد معتبر رمزساز یا بازیابی نیاز دارد."
+
+msgid "Signed JSON envelope"
+msgstr "بستهٔ JSON امضاشده"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Strict"
+msgstr "سخت‌گیرانه"
+
+msgid "Target"
+msgstr "هدف"
+
+msgid "This request was blocked by the site security policy."
+msgstr "این درخواست بر اساس سیاست امنیتی سایت مسدود شد."
+
+msgid "Time (UTC)"
+msgstr "زمان (UTC)"
+
+msgid "Unavailable"
+msgstr "در دسترس نیست"
+
+msgid "Update status"
+msgstr "به‌روزرسانی وضعیت"
+
+msgid "Updated (UTC)"
+msgstr "به‌روزرسانی (UTC)"
+
+msgid "Upload guard"
+msgstr "محافظ آپلود"
+
+msgid "Use baseline"
+msgstr "استفاده از مبنا"
+
+msgid "Verify and enable authenticator"
+msgstr "تأیید و فعال‌سازی رمزساز"
+
+msgid "Verify email"
+msgstr "تأیید ایمیل"
+
+msgid "WordPress request hooks"
+msgstr "هوک‌های درخواست وردپرس"
+
+msgid "Your verification code is %s. It expires in 10 minutes."
+msgstr "کد تأیید شما %s است. این کد تا ۱۰ دقیقه اعتبار دارد."
+
+msgid "Sign in with a passkey"
+msgstr "ورود با کلید عبور"
+
+msgid "Add a passkey"
+msgstr "افزودن کلید عبور"
+
+msgid "Revoke passkey"
+msgstr "ابطال کلید عبور"
+
+msgid "Aegivorn passkeys"
+msgstr "کلیدهای عبور Aegivorn"
+
+msgid "Enable passkeys for eligible single-site HTTPS accounts"
+msgstr "فعال‌کردن کلید عبور برای حساب‌های وردپرس تک‌سایتهٔ HTTPS"
+
+msgid "Get an email code instead (opens in a new tab)"
+msgstr "دریافت کد ایمیل (در زبانه‌ای تازه)"
+
+msgid "Registration email code (when requested)"
+msgstr "کد ایمیل ثبت‌نام (در صورت درخواست)"
+
+msgid "Registration email code"
+msgstr "کد ایمیل ثبت‌نام"
+
+msgid "Registration email address"
+msgstr "نشانی ایمیل ثبت‌نام"
+
+msgid "Request email code"
+msgstr "درخواست کد ایمیل"
+
+msgid "Verify the registration challenge or enter the email code, then try again."
+msgstr "چالش ثبت‌نام را تأیید کنید یا کد ایمیل را وارد کنید و دوباره تلاش کنید."
+
+msgid "Require local proof of work or an email code on registration forms"
+msgstr "الزام چالش محلی یا کد ایمیل در فرم‌های ثبت‌نام"
+
+msgid "Limit repeated checkout submissions (WooCommerce)"
+msgstr "محدودکردن درخواست‌های تکراری ثبت سفارش ووکامرس"
+
+msgid "Too many checkout attempts. Wait briefly and try again."
+msgstr "تعداد تلاش‌های ثبت سفارش زیاد است. کمی صبر کنید و دوباره تلاش کنید."
+
+msgid "Official WordPress core checksums"
+msgstr "هش‌های رسمی هستهٔ وردپرس"
+
+msgid "Fetch checksums"
+msgstr "دریافت فهرست هش‌ها"
+
+msgid "No checksum manifest is cached for the current WordPress release."
+msgstr "فهرست هش‌های نسخهٔ فعلی وردپرس ذخیره نشده است."
+
+msgid "Send the installed WordPress version and package locale to WordPress.org."
+msgstr "نسخهٔ وردپرس نصب‌شده و زبان بسته به WordPress.org ارسال شود."
+
+msgid "Import exported configuration JSON"
+msgstr "وارد کردن فایل JSON تنظیمات"
+
+msgid "Import settings"
+msgstr "وارد کردن تنظیمات"
+
+msgid "Restore protection defaults"
+msgstr "بازگردانی تنظیمات پیش‌فرض حفاظت"
+
+msgid "Workspace"
+msgstr "فضای کار"
+
+msgid "Protection"
+msgstr "محافظت"
+
+msgid "Management"
+msgstr "مدیریت"
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "Security Center"
+msgstr "مرکز امنیت"
+
+msgid "Updates"
+msgstr "به‌روزرسانی‌ها"
+
+msgid "WordPress admin"
+msgstr "پیشخوان وردپرس"
+
+msgid "WordPress Updates"
+msgstr "به‌روزرسانی‌های وردپرس"
+
+msgid "Coverage map"
+msgstr "نقشهٔ پوشش امنیتی"
+
+msgid "Firewall"
+msgstr "فایروال"
+
+msgid "Suspicious accounts"
+msgstr "حساب‌های مشکوک"
+
+msgid "Sites"
+msgstr "سایت‌ها"
+
+msgid "Reports"
+msgstr "گزارش‌ها"
+
+msgid "Skip to workspace content"
+msgstr "رفتن به محتوای فضای کار"
+
+msgid "Search workspace"
+msgstr "جست‌وجو در فضای کار"
+
+msgid "Filter workspace pages"
+msgstr "فیلتر صفحات فضای کار"
+
+msgid "Close search"
+msgstr "بستن جست‌وجو"
+
+msgid "Find a page…"
+msgstr "یافتن صفحه…"
+
+msgid "Toggle navigation"
+msgstr "باز و بسته کردن منو"
+
+msgid "Recent alerts"
+msgstr "هشدارهای اخیر"
+
+msgid "No recent high-severity events."
+msgstr "رویداد اخیر با شدت بالا ثبت نشده است."
+
+msgid "View activity"
+msgstr "مشاهدهٔ فعالیت"
+
+msgid "Your WordPress profile"
+msgstr "نمایهٔ وردپرس شما"
+
+msgid "Breadcrumb"
+msgstr "مسیر صفحه"
+
+msgid "Firewall enabled"
+msgstr "فایروال فعال است"
+
+msgid "Firewall disabled"
+msgstr "فایروال غیرفعال است"
+
+msgid "Protection status and recent security activity for this site."
+msgstr "وضعیت محافظت و فعالیت امنیتی اخیر این سایت."
+
+msgid "Review cached WordPress, plugin and theme updates for this site."
+msgstr "به‌روزرسانی‌های ثبت‌شدهٔ وردپرس، افزونه‌ها و پوسته‌های این سایت را بررسی کنید."
+
+msgid "Pending updates"
+msgstr "به‌روزرسانی‌های در انتظار"
+
+msgid "Core updates"
+msgstr "به‌روزرسانی‌های هسته"
+
+msgid "Plugin updates"
+msgstr "به‌روزرسانی‌های افزونه"
+
+msgid "Theme updates"
+msgstr "به‌روزرسانی‌های پوسته"
+
+msgid "Awaiting a WordPress check"
+msgstr "در انتظار بررسی وردپرس"
+
+msgid "Cached by WordPress"
+msgstr "ثبت‌شده در وردپرس"
+
+msgid "No cached check"
+msgstr "بررسی قبلی ثبت نشده است"
+
+msgid "Partial inventory"
+msgstr "فهرست ناقص"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Core"
+msgstr "هسته"
+
+msgid "Plugins"
+msgstr "افزونه‌ها"
+
+msgid "Themes"
+msgstr "پوسته‌ها"
+
+msgid "Security"
+msgstr "امنیتی"
+
+msgid "Plugin"
+msgstr "افزونه"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "Component"
+msgstr "مؤلفه"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "Installed"
+msgstr "نسخهٔ نصب‌شده"
+
+msgid "Available version"
+msgstr "نسخهٔ موجود"
+
+msgid "Risk signal"
+msgstr "نشانهٔ ریسک"
+
+msgid "Unassessed"
+msgstr "ارزیابی‌نشده"
+
+msgid "Security fix"
+msgstr "اصلاحیهٔ امنیتی"
+
+msgid "Major change"
+msgstr "تغییر عمده"
+
+msgid "Review"
+msgstr "بررسی"
+
+msgid "Review selection"
+msgstr "بررسی موارد انتخاب‌شده"
+
+msgid "Select %s"
+msgstr "انتخاب %s"
+
+msgid "Select visible updates"
+msgstr "انتخاب به‌روزرسانی‌های قابل مشاهده"
+
+msgid "Pending update table"
+msgstr "جدول به‌روزرسانی‌های در انتظار"
+
+msgid "Filter update types"
+msgstr "فیلتر نوع به‌روزرسانی"
+
+msgid "Update pages"
+msgstr "صفحات به‌روزرسانی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "No updates in this view."
+msgstr "به‌روزرسانی‌ای در این نما وجود ندارد."
+
+msgid "No update cache is available. Open WordPress Updates to check for releases."
+msgstr "دادهٔ به‌روزرسانی موجود نیست. برای بررسی نسخه‌های جدید، صفحهٔ به‌روزرسانی وردپرس را باز کنید."
+
+msgid "Auto-updates"
+msgstr "به‌روزرسانی خودکار"
+
+msgid "WordPress enabled"
+msgstr "فعال در وردپرس"
+
+msgid "Core major releases"
+msgstr "نسخه‌های عمدهٔ هسته"
+
+msgid "Plugins opted in"
+msgstr "افزونه‌های با به‌روزرسانی خودکار"
+
+msgid "Themes opted in"
+msgstr "پوسته‌های با به‌روزرسانی خودکار"
+
+msgid "Next core check"
+msgstr "بررسی بعدی هسته"
+
+msgid "WordPress default"
+msgstr "پیش‌فرض وردپرس"
+
+msgid "Manage in WordPress"
+msgstr "مدیریت در وردپرس"
+
+msgid "Before updating"
+msgstr "پیش از به‌روزرسانی"
+
+msgid "Verify a current, restorable backup."
+msgstr "وجود یک نسخهٔ پشتیبان تازه و قابل بازیابی را بررسی کنید."
+
+msgid "Review minimum versions and compatibility notes."
+msgstr "حداقل نسخه‌ها و یادداشت‌های سازگاری را بررسی کنید."
+
+msgid "Schedule storefront changes outside peak hours."
+msgstr "تغییرات فروشگاه را در ساعات کم‌ترافیک انجام دهید."
+
+msgid "Update activity"
+msgstr "فعالیت به‌روزرسانی"
+
+msgid "No WordPress upgrader activity has been recorded."
+msgstr "فعالیتی از به‌روزرسان وردپرس ثبت نشده است."
+
+msgid "Update review"
+msgstr "بررسی به‌روزرسانی"
+
+msgid "These updates are no longer in the WordPress cache."
+msgstr "این موارد دیگر در فهرست به‌روزرسانی وردپرس موجود نیستند."
+
+msgid "Open WordPress updater"
+msgstr "باز کردن به‌روزرسان وردپرس"
+
+msgid "Minimum requirements are not met"
+msgstr "حداقل پیش‌نیازها برآورده نشده‌اند"
+
+msgid "Meets published minimums"
+msgstr "حداقل پیش‌نیازهای اعلام‌شده را دارد"
+
+msgid "Partial requirements available"
+msgstr "بخشی از پیش‌نیازها مشخص است"
+
+msgid "Compatibility unknown"
+msgstr "سازگاری مشخص نیست"
+
+msgid "Confirm backup and rollback readiness before opening the native updater. An installed version and cached requirements cannot establish full compatibility."
+msgstr "پیش از باز کردن به‌روزرسان وردپرس، پشتیبان و امکان بازگشت را بررسی کنید. نسخهٔ نصب‌شده و پیش‌نیازهای ثبت‌شده برای تأیید سازگاری کامل کافی نیستند."
+
+msgid "Protection status"
+msgstr "وضعیت محافظت"
+
+msgid "Protected or monitored areas"
+msgstr "بخش‌های محافظت‌شده یا تحت پایش"
+
+msgid "Active incidents"
+msgstr "رخدادهای فعال"
+
+msgid "Recorded blocks"
+msgstr "انسدادهای ثبت‌شده"
+
+msgid "Failed logins"
+msgstr "ورودهای ناموفق"
+
+msgid "File findings"
+msgstr "یافته‌های فایل"
+
+msgid "Advisory matches"
+msgstr "موارد منطبق با اطلاعیه‌های امنیتی"
+
+msgid "No completed advisory scan"
+msgstr "اسکن اطلاعیه‌ها هنوز تکمیل نشده است"
+
+msgid "No completed file scan"
+msgstr "اسکن فایل هنوز تکمیل نشده است"
+
+msgid "Recent security events"
+msgstr "رویدادهای امنیتی اخیر"
+
+msgid "Security activity"
+msgstr "فعالیت امنیتی"
+
+msgid "Recorded events by UTC day"
+msgstr "رویدادهای ثبت‌شده بر حسب روز UTC"
+
+msgid "Recorded events per calendar day. Logging caps and retention affect these totals."
+msgstr "رویدادهای ثبت‌شده در هر روز تقویمی. محدودیت ثبت و مدت نگه‌داری بر این آمار اثر دارند."
+
+msgid "Today, UTC"
+msgstr "امروز بر اساس UTC"
+
+msgid "Last 7 days, UTC"
+msgstr "۷ روز اخیر بر اساس UTC"
+
+msgid "Last 30 days, UTC"
+msgstr "۳۰ روز اخیر بر اساس UTC"
+
+msgid "Activity range"
+msgstr "بازهٔ فعالیت"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "Open scan center"
+msgstr "باز کردن مرکز اسکن"
+
+msgid "Account scan"
+msgstr "اسکن حساب‌ها"
+
+msgid "No completed account scan"
+msgstr "اسکن حساب‌ها هنوز تکمیل نشده است"
+
+msgid "Scan worker profile"
+msgstr "نمایهٔ مصرف منابع اسکن"
+
+msgid "Adaptive"
+msgstr "تطبیقی"
+
+msgid "Low resource"
+msgstr "کم‌مصرف"
+
+msgid "High performance"
+msgstr "کارایی بالا"
+
+msgid "Workspace appearance"
+msgstr "ظاهر فضای کار"
+
+msgid "Layout"
+msgstr "چیدمان"
+
+msgid "Full workspace"
+msgstr "فضای کار تمام‌صفحه"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "High contrast"
+msgstr "کنتراست بالا"
+
+msgid "System preference"
+msgstr "تنظیمات سیستم"
+
+msgid "Density"
+msgstr "تراکم"
+
+msgid "Comfortable"
+msgstr "عادی"
+
+msgid "Compact"
+msgstr "فشرده"
+
+msgid "Motion"
+msgstr "حرکت"
+
+msgid "Reduced motion"
+msgstr "کاهش حرکت"
+
+msgid "Save appearance"
+msgstr "ذخیرهٔ ظاهر"
+
+msgid "Policy simulator"
+msgstr "شبیه‌ساز سیاست"
+
+msgid "Proposed firewall mode"
+msgstr "حالت پیشنهادی فایروال"
+
+msgid "Compare decisions"
+msgstr "مقایسهٔ تصمیم‌ها"
+
+msgid "Signals reviewed"
+msgstr "سیگنال‌های بررسی‌شده"
+
+msgid "Changed decisions"
+msgstr "تصمیم‌های تغییر یافته"
+
+msgid "Would allow"
+msgstr "عبور می‌داد"
+
+msgid "Would block"
+msgstr "مسدود می‌کرد"
+
+msgid "Rule impact"
+msgstr "اثر قاعده"
+
+msgid "Compares up to 1,000 recorded firewall signals from the past seven days. It does not resend requests or change protection settings."
+msgstr "تا ۱٬۰۰۰ سیگنال ثبت‌شدهٔ فایروال را از هفت روز گذشته مقایسه می‌کند. درخواست‌ها دوباره ارسال نمی‌شوند و تنظیمات محافظت تغییر نمی‌کنند."
+
+msgid "Open WordPress network sites"
+msgstr "باز کردن سایت‌های شبکهٔ وردپرس"
+
+msgid "Current site"
+msgstr "سایت فعلی"
+
+msgid "Site name"
+msgstr "نام سایت"
+
+msgid "Site address"
+msgstr "نشانی سایت"
+
+msgid "Print report"
+msgstr "چاپ گزارش"
+
+msgid "Security activity report"
+msgstr "گزارش فعالیت امنیتی"
+
+msgid "Export latest 500 events as CSV"
+msgstr "خروجی CSV از ۵۰۰ رویداد اخیر"
+
+msgid "Export latest 500 events as JSON"
+msgstr "خروجی JSON از ۵۰۰ رویداد اخیر"
+
+msgid "Export security report as JSON"
+msgstr "خروجی JSON گزارش امنیت"
+
+msgid "Partial coverage"
+msgstr "پوشش جزئی"
+
+msgid "Monitoring only"
+msgstr "فقط پایش"
+
+msgid "Outside scope"
+msgstr "خارج از محدوده"
+
+msgid "Uploads"
+msgstr "بارگذاری‌ها"
+
+msgid "Database"
+msgstr "پایگاه داده"
+
+msgid "Registration"
+msgstr "ثبت‌نام"
+
+msgid "Checkout"
+msgstr "تسویه‌حساب"
+
+msgid "Enabled"
+msgstr "فعال"
+
+msgid "Disabled or unavailable"
+msgstr "غیرفعال یا در دسترس نیست"
+
+msgid "Unknown"
+msgstr "نامشخص"
+
+msgid "Review and export local security data."
+msgstr "داده‌های امنیتی محلی را بررسی یا صادر کنید."
+
+msgid "Review identity signals from the latest account scan."
+msgstr "نشانه‌های هویتی حاصل از آخرین اسکن حساب‌ها را بررسی کنید."
+
+msgid "Review detection evidence and compare enforcement modes."
+msgstr "شواهد تشخیص را مرور کنید و حالت‌های اعمال سیاست را مقایسه کنید."
+
+msgid "See the scope and state of the controls on this site."
+msgstr "محدوده و وضعیت کنترل‌های امنیتی این سایت را ببینید."
+
+msgid "Manage protection, workspace appearance and recovery settings."
+msgstr "تنظیمات محافظت، ظاهر فضای کار و بازیابی را مدیریت کنید."
+
+msgid "Network resilience"
+msgstr "تاب‌آوری شبکه"
+
+msgid "Migration readiness"
+msgstr "آمادگی مهاجرت"
+
+msgid "Check the checksum worker and manage Aegivorn network access."
+msgstr "وضعیت دریافت چک‌سام و دسترسی شبکهٔ Aegivorn را بررسی کنید."
+
+msgid "Review existing Wordfence installation and loader indicators."
+msgstr "اطلاعات نصب Wordfence و نشانه‌های بارگذار را ببینید."
+
+msgid "Follow WordPress restrictions"
+msgstr "پیروی از محدودیت‌های وردپرس"
+
+msgid "Offline"
+msgstr "آفلاین"
+
+msgid "Air-gapped"
+msgstr "شبکهٔ ایزوله"
+
+msgid "Network mode"
+msgstr "حالت شبکه"
+
+msgid "Aegivorn checksum requests"
+msgstr "درخواست‌های چک‌سام Aegivorn"
+
+msgid "WordPress.org checksums"
+msgstr "چک‌سام‌های WordPress.org"
+
+msgid "Cached core manifest"
+msgstr "فهرست ذخیره‌شدهٔ چک‌سام هسته"
+
+msgid "Current installed release"
+msgstr "نسخهٔ فعلی نصب‌شده"
+
+msgid "Checksum connection settings"
+msgstr "تنظیمات اتصال چک‌سام"
+
+msgid "This policy controls Aegivorn checksum downloads. WordPress updates and the site mail transport have their own network settings."
+msgstr "این سیاست دریافت چک‌سام Aegivorn را کنترل می‌کند. به‌روزرسانی وردپرس و ارسال ایمیل سایت تنظیمات شبکهٔ خود را دارند."
+
+msgid "Save network mode"
+msgstr "ذخیرهٔ حالت شبکه"
+
+msgid "Next eligible attempt"
+msgstr "نوبت بعدی تلاش"
+
+msgid "WordPress external HTTP policy"
+msgstr "سیاست ارتباط خارجی وردپرس"
+
+msgid "Restricted by WordPress"
+msgstr "محدودشده توسط وردپرس"
+
+msgid "No WordPress-wide block configured"
+msgstr "مسدودسازی سراسری در وردپرس تنظیم نشده است"
+
+msgid "Queue checksum download"
+msgstr "قرار دادن دریافت چک‌سام در صف"
+
+msgid "Manage checksum downloads"
+msgstr "مدیریت دریافت چک‌سام"
+
+msgid "Administratively disabled"
+msgstr "غیرفعال‌شده توسط مدیر"
+
+msgid "Available at last check"
+msgstr "در آخرین بررسی در دسترس بود"
+
+msgid "Access restricted"
+msgstr "دسترسی محدود است"
+
+msgid "DNS failure reported"
+msgstr "خطای DNS گزارش شد"
+
+msgid "Connection timed out"
+msgstr "مهلت اتصال تمام شد"
+
+msgid "TLS failure reported"
+msgstr "خطای TLS گزارش شد"
+
+msgid "Unreachable at last check"
+msgstr "در آخرین بررسی در دسترس نبود"
+
+msgid "Service rate limited"
+msgstr "سرویس تعداد درخواست‌ها را محدود کرد"
+
+msgid "Unsupported WordPress release or locale"
+msgstr "نسخه یا زبان وردپرس پشتیبانی نمی‌شود"
+
+msgid "Invalid checksum response"
+msgstr "پاسخ چک‌سام نامعتبر است"
+
+msgid "Could not save checksum manifest"
+msgstr "ذخیرهٔ فهرست چک‌سام ممکن نبود"
+
+msgid "Attempt started or interrupted"
+msgstr "تلاش شروع شده یا قطع شده است"
+
+msgid "WordPress release changed during queueing"
+msgstr "نسخهٔ وردپرس پس از ثبت درخواست تغییر کرد"
+
+msgid "Unexpected WordPress core files"
+msgstr "فایل‌های اضافه در هستهٔ وردپرس"
+
+msgid "Wordfence migration readiness"
+msgstr "آمادگی مهاجرت از Wordfence"
+
+msgid "Installed plugin metadata"
+msgstr "اطلاعات افزونهٔ نصب‌شده"
+
+msgid "Active on this site or network"
+msgstr "فعال در سایت یا شبکه"
+
+msgid "Standard Wordfence loader filename in the WordPress root"
+msgstr "نام استاندارد بارگذار Wordfence در ریشهٔ وردپرس"
+
+msgid "Aegivorn Monitor or Learning mode"
+msgstr "حالت پایش یا یادگیری Aegivorn"
+
+msgid "Not detected"
+msgstr "شناسایی نشد"
+
+msgid "None configured"
+msgstr "تنظیم نشده است"
+
+msgid "Wordfence loader filename configured"
+msgstr "نام بارگذار Wordfence تنظیم شده است"
+
+msgid "Another prepend filename configured"
+msgstr "نام فایل دیگری برای بارگذاری اولیه تنظیم شده است"
+
+msgid "Firewall rule shadow mode"
+msgstr "پایش جداگانهٔ قواعد فایروال"
+
+msgid "Selected rules record matches in Balanced and Strict modes. Other matching rules can still block the request."
+msgstr "قواعد انتخاب‌شده در حالت متعادل و سخت‌گیرانه رخداد را ثبت می‌کنند. قواعد منطبق دیگر همچنان می‌توانند درخواست را مسدود کنند."
+
+msgid "Apply the selected changes to firewall enforcement."
+msgstr "تغییرات انتخاب‌شده را در نحوهٔ اعمال فایروال ذخیره کنید."
+
+msgid "Save rule shadow settings"
+msgstr "ذخیرهٔ تنظیمات پایش قواعد"
+
+msgid "Current connection address"
+msgstr "نشانی اتصال فعلی"
+
+msgid "A nonempty policy must contain valid entries and allow your current connection. Clear the list to disable the policy."
+msgstr "فهرست باید معتبر باشد و نشانی اتصال فعلی را در بر گیرد. برای غیرفعال کردن محدودیت، فهرست را خالی کنید."
+
+msgid "Repeated frontend 404 requests"
+msgstr "درخواست‌های تکراری ۴۰۴ سمت کاربر"
+
+msgid "Record repeated frontend 404 requests"
+msgstr "ثبت درخواست‌های تکراری ۴۰۴ سمت کاربر"
+
+msgid "Download verified preview"
+msgstr "دریافت پیش‌نمایش تأییدشده"
+
+msgid "Run one pending scan batch"
+msgstr "اجرای یک نوبت از اسکن در انتظار"
+
+msgid "Critical email summaries"
+msgstr "خلاصهٔ ایمیلی رخدادهای بحرانی"
+
+msgid "One summary pending"
+msgstr "یک خلاصه در انتظار"
+
+msgid "One summary held offline"
+msgstr "یک خلاصه در صف آفلاین"
+
+msgid "Accepted by the mail transport"
+msgstr "پذیرفته‌شده توسط سرویس ارسال ایمیل"
+
+msgid "Mail attempt limit reached"
+msgstr "سقف تلاش ارسال ایمیل تمام شد"
+
+msgid "Pending summary expired"
+msgstr "خلاصهٔ معوق منقضی شد"
+
+msgid "No mail summary recorded"
+msgstr "خلاصهٔ ایمیلی ثبت نشده است"
+
+msgid "Aegivorn network settings"
+msgstr "تنظیمات شبکهٔ Aegivorn"
+
+msgid "This policy controls Aegivorn checksum downloads and opt-in critical email summaries. WordPress updates and account verification email use their own settings."
+msgstr "این سیاست دریافت چک‌سام و ارسال خلاصهٔ اختیاری رخدادهای بحرانی را کنترل می‌کند. به‌روزرسانی وردپرس و ایمیل تأیید حساب تنظیمات خود را دارند."
+
+msgid "Server UTC time"
+msgstr "زمان UTC سرور"
+
+msgid "WordPress time zone"
+msgstr "منطقهٔ زمانی وردپرس"
+
+msgid "The last maintenance timestamp is ahead of the current UTC clock. Check the host clock."
+msgstr "زمان ثبت‌شدهٔ آخرین اجرای نگه‌داری از UTC فعلی جلوتر است. ساعت میزبان را بررسی کنید."
+
+msgid "Antivirus"
+msgstr "آنتی‌ویروس"
+
+msgid "Components"
+msgstr "مؤلفه‌ها"
+
+msgid "Review file scan evidence, sensitive files and recent runtime changes."
+msgstr "شواهد اسکن، فایل‌های حساس و تغییرات اخیر وردپرس را بررسی کنید."
+
+msgid "Compare WordPress plugin records with files on this site."
+msgstr "رکورد افزونه‌های وردپرس را با فایل‌های محلی تطبیق دهید."
+
+msgid "Sensitive file inventory"
+msgstr "فهرست فایل‌های حساس"
+
+msgid "File entries processed"
+msgstr "فایل‌های بررسی‌شده"
+
+msgid "Exact hash matches"
+msgstr "تطبیق دقیق هش"
+
+msgid "Content for review"
+msgstr "محتوای نیازمند بازبینی"
+
+msgid "Sensitive file indicators"
+msgstr "نشانه‌های فایل حساس"
+
+msgid "No completed sensitive file scan"
+msgstr "اسکن فایل‌های حساس هنوز تکمیل نشده"
+
+msgid "Scan and recovery"
+msgstr "اسکن و بازیابی"
+
+msgid "Recent runtime changes"
+msgstr "تغییرات اخیر وردپرس"
+
+msgid "%s entries were skipped in the last completed file scan."
+msgstr "در آخرین اسکن کامل، %s مورد رد یا ناقص بررسی شد."
+
+msgid "Review a file finding before taking action. Sensitive file results describe local evidence and leave public access unverified."
+msgstr "پیش از اقدام، یافته را بررسی کنید. گزارش فایل حساس شواهد محلی را نشان می‌دهد و دسترسی عمومی را تأیید نمی‌کند."
+
+msgid "Registered plugins"
+msgstr "افزونه‌های ثبت‌شده"
+
+msgid "Must-use plugins"
+msgstr "افزونه‌های الزامی"
+
+msgid "Drop-ins"
+msgstr "مؤلفه‌های جایگزین"
+
+msgid "Plugin inventory differences"
+msgstr "اختلاف در فهرست افزونه‌ها"
+
+msgid "Libraries and custom loaders can legitimately appear without a plugin header. Review the origin and purpose of each entry."
+msgstr "ممکن است کتابخانه‌ها و بارگذارهای سفارشی سربرگ افزونه نداشته باشند. منشأ و کارکرد هر مورد را بررسی کنید."
+
+msgid "The filesystem inventory ended early because of an access or scan limit."
+msgstr "فهرست‌برداری به دلیل محدودیت دسترسی یا اسکن زودتر متوقف شد."
+
+msgid "Active path could not be resolved locally"
+msgstr "مسیر افزونهٔ فعال به‌صورت محلی قابل بررسی نبود"
+
+msgid "Active file without an inventory entry"
+msgstr "فایل فعال بدون رکورد در فهرست"
+
+msgid "Active registry entry with missing file"
+msgstr "رکورد فعال بدون فایل"
+
+msgid "PHP file without a registered header"
+msgstr "فایل PHP بدون سربرگ ثبت‌شده"
+
+msgid "Directory with unregistered PHP files"
+msgstr "پوشهٔ حاوی فایل PHP ثبت‌نشده"
+
+msgid "No differences were observed in the checked entries."
+msgstr "در موارد بررسی‌شده اختلافی ثبت نشد."
+
+msgid "Current account password"
+msgstr "رمز عبور فعلی حساب"
+
+msgid "Custom login URL"
+msgstr "آدرس سفارشی ورود"
+
+msgid "This control requires single-site WordPress, matching home and site URLs, and pretty permalinks."
+msgstr "این قابلیت به وردپرس تک‌سایته، یکسان بودن آدرس خانه و وردپرس و پیوندهای یکتای خوانا نیاز دارد."
+
+msgid "Safe mode uses the default WordPress login URL."
+msgstr "حالت امن از آدرس پیش‌فرض ورود وردپرس استفاده می‌کند."
+
+msgid "Test the custom URL in a private window before hiding the default sign-in form. Exclude the login URL from edge caches. Keep your current session open while testing."
+msgstr "قبل از پنهان کردن فرم پیش‌فرض ورود، آدرس سفارشی را در پنجرهٔ خصوصی امتحان کنید. آدرس ورود را از حافظهٔ نهان لبه خارج کنید و نشست فعلی را در طول آزمون باز نگه دارید."
+
+msgid "Login path slug"
+msgstr "نام مسیر ورود"
+
+msgid "Use 4 to 48 lowercase letters, digits or hyphens, starting with a letter. Clear the slug to restore the default URL."
+msgstr "۴ تا ۴۸ نویسه از حروف کوچک انگلیسی، رقم یا خط تیره وارد کنید. مسیر با حرف شروع شود. برای بازگرداندن آدرس پیش‌فرض، کادر را خالی کنید."
+
+msgid "Hide the default WordPress sign-in form"
+msgstr "پنهان کردن فرم پیش‌فرض ورود وردپرس"
+
+msgid "I have a way to restore the default login URL from the server."
+msgstr "به راه بازیابی آدرس پیش‌فرض ورود از سرور دسترسی دارم."
+
+msgid "Save login URL"
+msgstr "ذخیرهٔ آدرس ورود"
+
+msgid "Administrative access controls"
+msgstr "کنترل‌های دسترسی مدیریت"
+
+msgid "Require the account password for sensitive Aegivorn actions"
+msgstr "درخواست رمز حساب برای عملیات حساس Aegivorn"
+
+msgid "Limit public account lookup through numeric author queries, core REST user routes and common sign-in errors"
+msgstr "محدود کردن شناسایی حساب از طریق شناسهٔ عددی نویسنده، مسیرهای REST کاربران و خطاهای رایج ورود"
+
+msgid "Save access controls"
+msgstr "ذخیرهٔ کنترل‌های دسترسی"
+
+msgid "Temporary admin lockdown"
+msgstr "قفل موقت مدیریت"
+
+msgid "During lockdown, the current administrator session retains dashboard access. Keep the session open or use the server recovery command."
+msgstr "در زمان قفل، نشست فعلی مدیر به پیشخوان دسترسی دارد. نشست را باز بگذارید یا از فرمان بازیابی سرور استفاده کنید."
+
+msgid "Lockdown ends at"
+msgstr "زمان پایان قفل"
+
+msgid "End admin lockdown"
+msgstr "پایان قفل مدیریت"
+
+msgid "Lockdown duration"
+msgstr "مدت قفل"
+
+msgid "minutes"
+msgstr "دقیقه"
+
+msgid "I understand that other administrator sessions will lose dashboard access temporarily."
+msgstr "می‌دانم نشست‌های دیگر مدیران موقتاً دسترسی به پیشخوان را از دست می‌دهند."
+
+msgid "Start admin lockdown"
+msgstr "شروع قفل مدیریت"
+
+msgid "WordPress sign-in, recovery and logout. The custom URL can hide the default sign-in form."
+msgstr "ورود، بازیابی و خروج وردپرس. آدرس سفارشی می‌تواند فرم ورود پیش‌فرض را پنهان کند."
+
+msgid "WordPress permissions and the administrator IP or lockdown policy."
+msgstr "مجوزهای وردپرس و سیاست IP یا قفل مدیریت."
+
+msgid "WordPress and plugin handlers retain their existing permissions."
+msgstr "مجوزهای فعلی پردازشگرهای وردپرس و افزونه‌ها برقرار می‌ماند."
+
+msgid "Admin Shield applies to Aegivorn changes. Other handlers keep their own permissions."
+msgstr "سپر مدیریت روی تغییرات Aegivorn اعمال می‌شود. پردازشگرهای دیگر مجوزهای خود را دارند."
+
+msgid "Existing endpoint permissions apply. The optional lookup control limits public core REST user reads."
+msgstr "مجوزهای فعلی مسیرها اعمال می‌شوند. کنترل اختیاری شناسایی، خواندن عمومی کاربران در REST هسته را محدود می‌کند."
+
+msgid "WordPress controls installation and upgrades. Review access at the host."
+msgstr "وردپرس نصب و ارتقا را کنترل می‌کند. دسترسی را در میزبان بررسی کنید."
+
+msgid "Endpoint policies"
+msgstr "سیاست‌های مسیرهای حساس"
+
+msgid "Endpoint"
+msgstr "مسیر"
+
+msgid "Access policy"
+msgstr "سیاست دسترسی"
+
+msgid "Web server rule previews"
+msgstr "پیش‌نمایش قواعد وب‌سرور"
+
+msgid "These previews require deployment by your host administrator. Save the original configuration, validate syntax, and test with harmless files before applying to a live site. Roll back by restoring the original configuration."
+msgstr "مدیر میزبان باید این قواعد را اعمال کند. پیکربندی اصلی را نگه دارید، نحو قواعد را اعتبارسنجی کنید و پیش از اعمال روی سایت اصلی با فایل بی‌خطر بسنجید. برای بازگشت، پیکربندی اصلی را بازیابی کنید."
+
+msgid "The upload URL needs a host-specific rule. The previews cover only sensitive file paths for this site."
+msgstr "آدرس بارگذاری به قاعده‌ای متناسب با میزبان نیاز دارد. پیش‌نمایش فقط مسیر پرونده‌های حساس این سایت را پوشش می‌دهد."
+
+msgid "Page not found."
+msgstr "صفحه پیدا نشد."
+
+msgid "Authentication required."
+msgstr "احراز هویت لازم است."
+
+msgid "The sign-in details provided are incorrect."
+msgstr "اطلاعات ورود واردشده درست نیست."
+
+msgid "Recent admin denials"
+msgstr "رد دسترسی‌های اخیر مدیریت"
+
+msgid "Among the latest 10 admin events"
+msgstr "در میان ۱۰ رویداد اخیر مدیریت"
+
+msgid "Maximum admin session age"
+msgstr "حداکثر عمر نشست مدیریت"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s ساعت"
+msgstr[1] "%s ساعت"
+
+msgid "Traffic"
+msgstr "ترافیک"
+
+msgid "Review sampled WordPress requests and their response status."
+msgstr "درخواست‌های نمونه‌برداری‌شدهٔ وردپرس و وضعیت پاسخ آن‌ها را بررسی کنید."
+
+msgid "Temporary network rules"
+msgstr "قواعد موقت شبکه"
+
+msgid "A rule matches one IP network, HTTP method and exact request path. Balanced, Strict and Custom enforce matches. Monitor and Learning record matches for review."
+msgstr "هر قاعده روی یک شبکهٔ IP، متد HTTP و مسیر دقیق اعمال می‌شود. حالت متعادل، سخت‌گیرانه و سفارشی قاعده را اعمال می‌کنند. حالت پایش و یادگیری تطبیق‌ها را برای بررسی ثبت می‌کنند."
+
+msgid "IPv4 or IPv6 address or CIDR"
+msgstr "آدرس یا شبکهٔ IPv4 یا IPv6 با CIDR"
+
+msgid "HTTP method"
+msgstr "متد HTTP"
+
+msgid "Exact path"
+msgstr "مسیر دقیق"
+
+msgid "Expires after"
+msgstr "انقضا پس از"
+
+msgid "15 minutes"
+msgstr "۱۵ دقیقه"
+
+msgid "1 hour"
+msgstr "۱ ساعت"
+
+msgid "1 day"
+msgstr "۱ روز"
+
+msgid "Apply this rule to matching requests."
+msgstr "این قاعده روی درخواست‌های منطبق اعمال شود."
+
+msgid "Add temporary rule"
+msgstr "افزودن قاعدهٔ موقت"
+
+msgid "Network"
+msgstr "شبکه"
+
+msgid "Method"
+msgstr "متد"
+
+msgid "Path"
+msgstr "مسیر"
+
+msgid "Expiry (UTC)"
+msgstr "انقضا به وقت UTC"
+
+msgid "Recorded matches"
+msgstr "تطبیق‌های ثبت‌شده"
+
+msgid "Confirm removal"
+msgstr "تأیید برداشتن"
+
+msgid "Remove rule"
+msgstr "برداشتن قاعده"
+
+msgid "Monitor requests"
+msgstr "پایش درخواست‌ها"
+
+msgid "Restrict WordPress methods"
+msgstr "محدود کردن متدهای وردپرس"
+
+msgid "Disable XML-RPC access"
+msgstr "غیرفعال کردن دسترسی XML-RPC"
+
+msgid "XML-RPC access"
+msgstr "دسترسی XML-RPC"
+
+msgid "Restricted mode allows the selected WordPress methods and applies request limits. Check clients that depend on XML-RPC before selecting a restrictive mode."
+msgstr "حالت محدود متدهای انتخاب‌شدهٔ وردپرس را مجاز می‌کند و سقف درخواست را اعمال می‌کند. پیش از فعال‌سازی، برنامه‌های وابسته به XML-RPC را بررسی کنید."
+
+msgid "XML-RPC mode"
+msgstr "حالت XML-RPC"
+
+msgid "Allowed in restricted mode"
+msgstr "متدهای مجاز در حالت محدود"
+
+msgid "Apply the selected XML-RPC policy."
+msgstr "سیاست انتخاب‌شدهٔ XML-RPC اعمال شود."
+
+msgid "Save XML-RPC policy"
+msgstr "ذخیرهٔ سیاست XML-RPC"
+
+msgid "XML-RPC access is restricted by site policy."
+msgstr "دسترسی XML-RPC طبق سیاست سایت محدود است."
+
+msgid "Traffic recording"
+msgstr "ثبت ترافیک"
+
+msgid "Security events are recorded separately. Optional traffic sampling stores request categories and masked network identifiers for up to 24 hours."
+msgstr "رویدادهای امنیتی جداگانه ثبت می‌شوند. نمونه‌برداری اختیاری، دستهٔ درخواست و شناسهٔ مستعار شبکه را تا ۲۴ ساعت نمایش می‌دهد."
+
+msgid "Sample requests handled by WordPress"
+msgstr "نمونه‌برداری از درخواست‌های پردازش‌شده در وردپرس"
+
+msgid "Save traffic setting"
+msgstr "ذخیرهٔ تنظیم ترافیک"
+
+msgid "Open activity log"
+msgstr "باز کردن گزارش فعالیت"
+
+msgid "Latest request samples"
+msgstr "آخرین نمونه‌های درخواست"
+
+msgid "Request category"
+msgstr "دستهٔ درخواست"
+
+msgid "All categories"
+msgstr "همهٔ دسته‌ها"
+
+msgid "HTTP status range"
+msgstr "بازهٔ وضعیت HTTP"
+
+msgid "All statuses"
+msgstr "همهٔ وضعیت‌ها"
+
+msgid "Apply filters"
+msgstr "اعمال فیلترها"
+
+msgid "HTTP status"
+msgstr "وضعیت HTTP"
+
+msgid "PHP duration (ms)"
+msgstr "مدت پردازش PHP (میلی‌ثانیه)"
+
+msgid "No traffic samples match these filters."
+msgstr "نمونه‌ای با این فیلترها مطابقت ندارد."
+
+msgid "Export latest samples as JSON"
+msgstr "خروجی JSON از نمونه‌های اخیر"
+
+msgid "Clear samples"
+msgstr "پاک کردن نمونه‌ها"
+
+msgid "Delete stored request samples."
+msgstr "نمونه‌های ذخیره‌شدهٔ درخواست پاک شوند."
+
+msgid "Request reference"
+msgstr "شناسهٔ پیگیری درخواست"
+
+msgid "This request was blocked by the site security policy. Contact the site administrator if you need access."
+msgstr "این درخواست طبق سیاست امنیتی سایت مسدود شد. برای بررسی با مدیر سایت تماس بگیرید."
+
+msgid "Reference %s."
+msgstr "شناسهٔ پیگیری %s."
+
+msgid "New finding"
+msgstr "یافتهٔ جدید"
+
+msgid "Under review"
+msgstr "در حال بررسی"
+
+msgid "Confirmed finding"
+msgstr "یافتهٔ تأییدشده"
+
+msgid "False positive"
+msgstr "تشخیص اشتباه"
+
+msgid "Ignored for 24 hours"
+msgstr "نادیده گرفته‌شده برای ۲۴ ساعت"
+
+msgid "Reopened"
+msgstr "بازگشایی‌شده"
+
+msgid "Review status"
+msgstr "وضعیت بررسی"
+
+msgid "Save review status"
+msgstr "ذخیرهٔ وضعیت بررسی"
+
+msgid "Finding review is temporarily unavailable."
+msgstr "بررسی یافته موقتاً در دسترس نیست."
+
+msgid "Forwarding headers present in PHP"
+msgstr "هدرهای فورواردینگ موجود در PHP"
+
+msgid "Review the web server or proxy configuration to verify how it sets REMOTE_ADDR."
+msgstr "برای بررسی نحوهٔ تعیین REMOTE_ADDR، پیکربندی وب‌سرور یا پراکسی را بررسی کنید."
+
+msgid "Advisory identifiers"
+msgstr "شناسه‌های اطلاعیهٔ امنیتی"
+
+msgid "Active dataset"
+msgstr "دیتاست فعال"
+
+msgid "Affected version ranges"
+msgstr "بازه‌های نسخهٔ آسیب‌پذیر"
+
+msgid "Exact advisory ranges"
+msgstr "بازه‌های دقیق اطلاعیه‌ها"
+
+msgid "Exact file hashes"
+msgstr "هش‌های دقیق فایل"
+
+msgid "SHA-256 lookup"
+msgstr "تطبیق SHA-256"
+
+msgid "Disposable email domains"
+msgstr "دامنه‌های ایمیل موقت"
+
+msgid "Registration filtering"
+msgstr "فیلتر ثبت‌نام"
+
+msgid "Highest accepted version"
+msgstr "بالاترین نسخهٔ پذیرفته‌شده"
+
+msgid "Signing key identifier"
+msgstr "شناسهٔ کلید امضا"
+
+msgid "The saved release failed verification with the current keys. The bundled dataset is active."
+msgstr "بستهٔ ذخیره‌شده با کلیدهای فعلی تأیید نشد. دیتاست همراه افزونه فعال است."
+
+msgid "Choose a local AGIP file"
+msgstr "انتخاب فایل AGIP محلی"
+
+msgid "Or paste the signed JSON envelope"
+msgstr "یا متن JSON امضاشده را وارد کنید"
+
+msgid "Dataset recovery"
+msgstr "بازیابی دیتاست"
+
+msgid "Restore the previous verified dataset"
+msgstr "بازیابی دیتاست تأییدشدهٔ قبلی"
+
+msgid "Restore the prior dataset and retain the highest accepted version."
+msgstr "دیتاست قبلی بازیابی شود و بالاترین نسخهٔ پذیرفته‌شده حفظ شود."
+
+msgid "Dataset version"
+msgstr "نسخهٔ دیتاست"
+
+msgid "Source"
+msgstr "منبع"
+
+msgid "License"
+msgstr "مجوز"
+
+msgid "Dataset date (UTC)"
+msgstr "تاریخ دیتاست به وقت UTC"
+
+msgid "Verification"
+msgstr "وضعیت اعتبارسنجی"
+
+msgid "Active intelligence release"
+msgstr "بستهٔ فعال هوش تهدید"
+
+msgid "Import an offline release"
+msgstr "وارد کردن بستهٔ آفلاین"
+
+msgid "Research report"
+msgstr "گزارش پژوهشی"
+
+msgid "The JSON file contains your selected report type and this SHA-256:"
+msgstr "فایل JSON شامل نوع گزارش انتخابی و این هش SHA-256 است."
+
+msgid "Report type"
+msgstr "نوع گزارش"
+
+msgid "Possible malware"
+msgstr "بدافزار احتمالی"
+
+msgid "I reviewed the report to download."
+msgstr "محتوای گزارش قابل دانلود را بررسی کردم."
+
+msgid "Download research report"
+msgstr "دانلود گزارش پژوهشی"
+
+msgid "GitHub feed"
+msgstr "خوراک GitHub"
+
+msgid "Latest feed result"
+msgstr "آخرین نتیجهٔ خوراک"
+
+msgid "Not configured"
+msgstr "پیکربندی نشده"

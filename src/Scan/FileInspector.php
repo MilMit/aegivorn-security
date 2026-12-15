@@ -1,0 +1,180 @@
+<?php
+
+namespace Aegivorn\Security\Scan;
+
+use Aegivorn\Security\Modules\UploadGuard;
+
+final class FileInspector {
+	public const MAX_FILE    = 8388608;
+	private const PREFIX     = 262144;
+	private const PHP_PREFIX = 32768;
+
+	public static function path( string $root, string $relative ): ?string {
+		if ( $relative === '' || strlen( $relative ) > 1024 || preg_match( '~(?:^|/)(?:\.{1,2}|)(?:/|$)|[\x00-\x1f\x7f\\\\:]~D', $relative ) ) {
+			return null;
+		}
+		$current = $root;
+		foreach ( explode( '/', $relative ) as $segment ) {
+			$current .= '/' . $segment;
+			clearstatcache( true, $current );
+			if ( is_link( $current ) ) {
+				return null;
+			}
+		}
+		return $current;
+	}
+
+	public static function looksLikeUploadExecutable( string $relative ): bool {
+		if ( ! preg_match( UploadGuard::EXECUTABLE, basename( $relative ) ) ) {
+			return false;
+		}
+		if ( ! function_exists( 'wp_get_upload_dir' ) ) {
+			return str_starts_with( $relative, 'wp-content/uploads/' );
+		}
+		$upload = wp_get_upload_dir();
+		$base   = realpath( $upload['basedir'] );
+		$root   = realpath( ABSPATH );
+		return is_string( $base ) && is_string( $root )
+			&& str_starts_with( $root . '/' . $relative, wp_normalize_path( $base ) . '/' );
+	}
+
+	public static function open( string $root, string $relative ) {
+		$path = self::path( $root, $relative );
+		if ( $path === null || ! is_file( $path ) || ! is_readable( $path ) ) {
+			return false;
+		}
+		$before = lstat( $path );
+		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- A local stream permits inode verification and bounded reads.
+		if ( ! is_resource( $handle ) ) {
+			return false;
+		}
+		$after = fstat( $handle );
+		if ( ! $before || ! $after || $before['ino'] !== $after['ino'] || $before['dev'] !== $after['dev'] || ( $after['mode'] & 0170000 ) !== 0100000 ||
+			self::path( $root, $relative ) !== $path || realpath( $path ) !== $path ) {
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the verified read-only stream.
+			return false;
+		}
+		return $handle;
+	}
+
+	public function review( string $root, string $relative, array $signatures ): array {
+		$handle = self::open( $root, $relative );
+		if ( $handle === false ) {
+			return array( 'Unreadable', '', array( 'reason' => 'path_unavailable' ) );
+		}
+		try {
+			$info = fstat( $handle );
+			if ( ! $info ) {
+				return array( 'Unreadable', '', array( 'reason' => 'file_metadata_unavailable' ) );
+			}
+			$details = array(
+				'bytes' => $info['size'],
+				'mtime' => $info['mtime'],
+				'owner' => $info['uid'],
+				'mode'  => decoct( $info['mode'] & 0777 ),
+			);
+			if ( $info['size'] > self::MAX_FILE ) {
+				return array( 'Not Scanned', '', $details + array( 'reason' => 'file_budget' ) );
+			}
+			$context = hash_init( 'sha256' );
+			$sample  = '';
+			$read    = 0;
+			while ( ! feof( $handle ) && $read <= self::MAX_FILE ) {
+				$chunk = fread( $handle, 65536 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Bound local file reads to a fixed chunk.
+				if ( $chunk === false || ( $chunk === '' && ! feof( $handle ) ) ) {
+					return array( 'Unreadable', '', $details + array( 'reason' => 'read_failed' ) );
+				}
+				$read += strlen( $chunk );
+				hash_update( $context, $chunk );
+				if ( strlen( $sample ) < self::PREFIX ) {
+					$sample .= substr( $chunk, 0, self::PREFIX - strlen( $sample ) );
+				}
+			}
+			$after = fstat( $handle );
+			if ( ! $after || $read > self::MAX_FILE || $read !== $info['size'] || $after['mtime'] !== $info['mtime'] || $after['ctime'] !== $info['ctime'] ) {
+				return array( 'Not Scanned', '', $details + array( 'reason' => 'changed_during_scan' ) );
+			}
+			$hash      = hash_final( $context );
+			$extension = strtolower( pathinfo( $relative, PATHINFO_EXTENSION ) );
+			$php       = str_contains( $sample, '<?' );
+			$inspect   = $php || str_ends_with( $relative, '.htaccess' ) ||
+				in_array( $extension, array( 'php', 'phtml', 'inc', 'pht', 'js', 'html', 'htm', 'svg', 'xml', 'json', 'txt', 'ini' ), true );
+
+			$evidence = array();
+			$class    = 'Review Content';
+			if ( isset( $signatures[ $hash ] ) ) {
+				$evidence['signature'] = array(
+					'reason'     => $signatures[ $hash ],
+					'confidence' => 'exact hash',
+				);
+				$class                 = 'Matched Hash';
+			}
+			if ( self::looksLikeUploadExecutable( $relative ) && ! ( basename( $relative ) === 'index.php' && self::inertIndex( $sample ) ) ) {
+				$evidence['uploads'] = array(
+					'reason'     => 'executable_in_uploads',
+					'confidence' => 'medium',
+				);
+			}
+			if ( $php && self::phpIndicators( $sample ) ) {
+				$evidence['php_tokens'] = array(
+					'reason'     => 'php_behavior_combination',
+					'confidence' => 'medium',
+				);
+			}
+			if ( $inspect && self::htmlIndicators( $sample ) ) {
+				$evidence['markup'] = array(
+					'reason'     => 'hidden_remote_frame',
+					'confidence' => 'low',
+				);
+			}
+			if ( $class !== 'Matched Hash' && $evidence ) {
+				$class = 'Suspicious';
+			}
+			$decoded = $php ? EncodedContent::inspect( $sample ) : null;
+			if ( $decoded !== null ) {
+				$evidence['encoded_content'] = $decoded;
+			}
+			$media = MediaInspector::inspect( $extension, $sample );
+			if ( $media !== null ) {
+				$evidence['media'] = $media;
+			}
+			if ( $evidence ) {
+				return array( $class, $hash, $details + reset( $evidence ) + array( 'indicators' => $evidence ) );
+			}
+			if ( $php && $read > self::PHP_PREFIX ) {
+				return array( 'Hash Only', $hash, $details + array( 'reason' => 'partial_php_analysis' ) );
+			}
+			return array( $inspect && $read <= self::PREFIX ? 'No Match' : 'Hash Only', $hash, $details );
+		} finally {
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the verified read-only stream.
+		}
+	}
+
+	public static function inertIndex( string $content ): bool {
+		return in_array( trim( $content ), array( '', '<?php', "<?php\n// Silence is golden.", "<?php\r\n// Silence is golden." ), true );
+	}
+
+	public static function phpIndicators( string $content ): bool {
+		$content = substr( $content, 0, self::PHP_PREFIX );
+		if ( ! str_contains( $content, '<?' ) || ! preg_match( '/\b(?:base64_decode|gzinflate|gzuncompress)\b/i', $content ) ) {
+			return false;
+		}
+		$execution = false;
+		$encoded   = false;
+		foreach ( token_get_all( $content ) as $token ) {
+			if ( ! is_array( $token ) ) {
+				continue;
+			}
+			$execution = $execution || $token[0] === T_EVAL || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'system', 'shell_exec', 'passthru', 'exec' ), true ) );
+			$encoded   = $encoded || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'base64_decode', 'gzinflate', 'gzuncompress' ), true ) );
+			if ( $execution && $encoded ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static function htmlIndicators( string $content ): bool {
+		return (bool) preg_match( '~<iframe\b(?=[^>]{0,800}\bsrc\s*=\s*["\x27]https?://)(?=[^>]{0,800}(?:display\s*:\s*none|visibility\s*:\s*hidden|\bhidden\b))[^>]{0,800}>~i', $content );
+	}
+}
