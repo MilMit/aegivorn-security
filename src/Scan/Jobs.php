@@ -7,7 +7,7 @@ use Aegivorn\Security\Core\Settings;
 use Aegivorn\Security\Database\Store;
 
 final class Jobs {
-	public const TYPES = array( 'files', 'baseline', 'integrity', 'database', 'users', 'advisories', 'core', 'core_extra', 'secrets' );
+	public const TYPES = array( 'files', 'baseline', 'integrity', 'database', 'users', 'advisories', 'core', 'core_extra', 'plugins', 'secrets' );
 
 	public function __construct( private readonly Store $storage, private readonly BatchScanner $scanner, private readonly EventLog $log ) {}
 

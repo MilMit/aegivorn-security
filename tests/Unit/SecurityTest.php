@@ -13,6 +13,7 @@ use Aegivorn\Security\Modules\Firewall;
 use Aegivorn\Security\Modules\IdentityRisk;
 use Aegivorn\Security\Scan\CoreRepair;
 use Aegivorn\Security\Scan\PluginChecksums;
+use Aegivorn\Security\Scan\PluginHealth;
 use Aegivorn\Security\Scan\PluginRepair;
 use Aegivorn\Security\Scan\FileInspector;
 use Aegivorn\Security\Scan\EncodedContent;
@@ -350,5 +351,20 @@ final class SecurityTest extends TestCase {
 
 		$httpsSettings = Settings::normalize( array( 'alert_webhook_url' => 'https://hooks.milmit.net/alert' ) );
 		self::assertSame( 'https://hooks.milmit.net/alert', $httpsSettings['alert_webhook_url'] );
+	}
+
+	public function testPluginHealthAndExpandedMalwareIndicators(): void {
+		$now       = 1797310000;
+		$closed    = PluginHealth::checkWordPressOrg( 'old-plugin', array( 'error' => 'Plugin not found.' ), $now );
+		$abandoned = PluginHealth::checkWordPressOrg( 'stale-plugin', array( 'last_updated' => '2020-01-01 00:00:00' ), $now );
+		$active    = PluginHealth::checkWordPressOrg( 'fresh-plugin', array( 'last_updated' => gmdate( 'Y-m-d H:i:s', $now - 86400 ) ), $now );
+		self::assertSame( 'closed_or_removed', $closed['status'] );
+		self::assertSame( 'abandoned', $abandoned['status'] );
+		self::assertSame( 'active', $active['status'] );
+
+		self::assertTrue( FileInspector::phpIndicators( '<?php eval($_POST["x"]);' ) );
+		self::assertTrue( FileInspector::phpIndicators( '<?php $_GET["fn"]($_POST["arg"]);' ) );
+		self::assertTrue( FileInspector::htmlIndicators( '<div style="display:none"><a href="https://spam.example">buy</a></div>' ) );
+		self::assertFalse( FileInspector::htmlIndicators( '<div class="card"><a href="https://example.com">link</a></div>' ) );
 	}
 }

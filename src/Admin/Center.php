@@ -838,6 +838,7 @@ final class Center {
 			'users' => __( 'Existing accounts', 'aegivorn-security' ),
 			'core' => __( 'Official WordPress core checksums', 'aegivorn-security' ),
 			'core_extra' => __( 'Unexpected WordPress core files', 'aegivorn-security' ),
+			'plugins' => __( 'Plugin checksums and abandoned status', 'aegivorn-security' ),
 			'secrets' => __( 'Sensitive file inventory', 'aegivorn-security' ),
 			'advisories' => __( 'Known advisories', 'aegivorn-security' ),
 			'baseline' => __( 'Integrity baseline', 'aegivorn-security' ),
@@ -927,6 +928,16 @@ final class Center {
 			if ( $record['kind'] === 'core' && $row['classification'] !== 'Expected' ) {
 				$this->startForm( 'core_repair', 'scans' );
 				echo '<input type="hidden" name="relative_path" value="' . esc_attr( (string) $row['target'] ) . '"><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Confirm', 'aegivorn-security' ) . '</label> <button class="button">' . esc_html__( 'Repair core file', 'aegivorn-security' ) . '</button></form>';
+			}
+			if ( $record['kind'] === 'plugins' && $row['classification'] === 'Modified Plugin File' ) {
+				$meta = json_decode( (string) $row['details'], true );
+				if ( is_array( $meta ) && ! empty( $meta['slug'] ) && ! empty( $meta['version'] ) && ! empty( $meta['path'] ) ) {
+					$this->startForm( 'plugin_repair', 'scans' );
+					echo '<input type="hidden" name="plugin_slug" value="' . esc_attr( (string) $meta['slug'] ) . '">';
+					echo '<input type="hidden" name="plugin_version" value="' . esc_attr( (string) $meta['version'] ) . '">';
+					echo '<input type="hidden" name="relative_path" value="' . esc_attr( (string) $meta['path'] ) . '">';
+					echo '<label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Confirm', 'aegivorn-security' ) . '</label> <button class="button">' . esc_html__( 'Repair plugin file', 'aegivorn-security' ) . '</button></form>';
+				}
 			}
 			if ( $record['kind'] === 'files' && in_array( $record['status'], array( 'completed', 'limited' ), true ) && FindingReview::eligible( $row ) ) {
 				$this->findingReview( $row );

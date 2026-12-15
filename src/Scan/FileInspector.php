@@ -138,6 +138,15 @@ final class FileInspector {
 			if ( $media !== null ) {
 				$evidence['media'] = $media;
 			}
+			if ( $extension === 'zip' ) {
+				$zipIssue = self::zipIndicators( $root . '/' . $relative );
+				if ( $zipIssue !== null ) {
+					$evidence['archive'] = $zipIssue;
+					if ( $class !== 'Matched Hash' ) {
+						$class = 'Suspicious';
+					}
+				}
+			}
 			if ( $evidence ) {
 				return array( $class, $hash, $details + reset( $evidence ) + array( 'indicators' => $evidence ) );
 			}
@@ -156,7 +165,17 @@ final class FileInspector {
 
 	public static function phpIndicators( string $content ): bool {
 		$content = substr( $content, 0, self::PHP_PREFIX );
-		if ( ! str_contains( $content, '<?' ) || ! preg_match( '/\b(?:base64_decode|gzinflate|gzuncompress)\b/i', $content ) ) {
+		if ( ! str_contains( $content, '<?' ) ) {
+			return false;
+		}
+		// Classic webshell / dynamic superglobal execution patterns.
+		if ( preg_match( '/\b(?:assert|eval)\s*\(\s*\$_(?:POST|GET|REQUEST|COOKIE)\b|\$_(?:POST|GET|REQUEST|COOKIE)\s*\[[^\]]+\]\s*\(/i', $content ) ) {
+			return true;
+		}
+		if ( preg_match( '/\bpreg_replace\s*\(\s*["\x27][^"\x27]*\/e["\x27]/i', $content ) ) {
+			return true;
+		}
+		if ( ! preg_match( '/\b(?:base64_decode|gzinflate|gzuncompress|str_rot13)\b/i', $content ) ) {
 			return false;
 		}
 		$execution = false;
@@ -165,8 +184,8 @@ final class FileInspector {
 			if ( ! is_array( $token ) ) {
 				continue;
 			}
-			$execution = $execution || $token[0] === T_EVAL || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'system', 'shell_exec', 'passthru', 'exec' ), true ) );
-			$encoded   = $encoded || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'base64_decode', 'gzinflate', 'gzuncompress' ), true ) );
+			$execution = $execution || $token[0] === T_EVAL || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'system', 'shell_exec', 'passthru', 'exec', 'assert' ), true ) );
+			$encoded   = $encoded || ( $token[0] === T_STRING && in_array( strtolower( $token[1] ), array( 'base64_decode', 'gzinflate', 'gzuncompress', 'str_rot13' ), true ) );
 			if ( $execution && $encoded ) {
 				return true;
 			}
@@ -175,6 +194,48 @@ final class FileInspector {
 	}
 
 	public static function htmlIndicators( string $content ): bool {
-		return (bool) preg_match( '~<iframe\b(?=[^>]{0,800}\bsrc\s*=\s*["\x27]https?://)(?=[^>]{0,800}(?:display\s*:\s*none|visibility\s*:\s*hidden|\bhidden\b))[^>]{0,800}>~i', $content );
+		if ( preg_match( '~<iframe\b(?=[^>]{0,800}\bsrc\s*=\s*["\x27]https?://)(?=[^>]{0,800}(?:display\s*:\s*none|visibility\s*:\s*hidden|\bhidden\b))[^>]{0,800}>~i', $content ) ) {
+			return true;
+		}
+		// Classic hidden SEO spam block with external links.
+		$prefix = substr( $content, 0, 16384 );
+		if ( preg_match( '~<(?:div|p|span)\b[^>]{0,300}(?:display\s*:\s*none|left\s*:\s*-\d{4,}px|visibility\s*:\s*hidden)[^>]{0,300}>.*?<a\b[^>]{0,200}\bhref\s*=\s*["\x27]https?://~is', $prefix ) ) {
+			return true;
+		}
+		return false;
+	}
+
+	public static function zipIndicators( string $filePath ): ?array {
+		if ( ! class_exists( '\ZipArchive' ) || ! is_file( $filePath ) || is_link( $filePath ) ) {
+			return null;
+		}
+		$zip = new \ZipArchive();
+		if ( $zip->open( $filePath ) !== true ) {
+			return null;
+		}
+		try {
+			$limit = min( 200, $zip->count() );
+			for ( $i = 0; $i < $limit; ++$i ) {
+				$name = $zip->getNameIndex( $i );
+				if ( ! is_string( $name ) ) {
+					continue;
+				}
+				if ( str_contains( $name, '..' ) || str_starts_with( $name, '/' ) ) {
+					return array(
+						'reason'     => 'zip_path_traversal',
+						'confidence' => 'high',
+					);
+				}
+				if ( preg_match( '/\.(?:php[0-9]?|phtml|phar|pht)$/i', $name ) && preg_match( '/(?:^|\/)(?:wso|c99|r57|b374k|shell|backdoor)[^\/]*\.php/i', $name ) ) {
+					return array(
+						'reason'     => 'zip_suspicious_php',
+						'confidence' => 'medium',
+					);
+				}
+			}
+			return null;
+		} finally {
+			$zip->close();
+		}
 	}
 }

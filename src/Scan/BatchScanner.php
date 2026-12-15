@@ -30,6 +30,7 @@ final class BatchScanner {
 			'users' => $this->userBatch( $cursor, $finding, $budget ),
 			'advisories' => $this->advisoryBatch( $finding ),
 			'core' => $this->coreBatch( $cursor, $finding, $budget ),
+			'plugins' => $this->pluginsBatch( $cursor, $finding ),
 			default => throw new \RuntimeException( 'Unknown scan type' ),
 		};
 	}
@@ -59,6 +60,66 @@ final class BatchScanner {
 		}
 		$cursor['offset'] = $offset + $processed;
 		return array( $cursor['offset'] >= count( $manifest['files'] ), $processed, $skipped, false );
+	}
+
+	private function pluginsBatch( array &$cursor, callable $finding ): array {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$installed = array_values( get_plugins() );
+		$keys      = array_keys( get_plugins() );
+		$offset    = (int) ( $cursor['offset'] ?? 0 );
+		if ( $offset >= count( $keys ) ) {
+			return array( true, 0, 0, false );
+		}
+		$pluginFile = $keys[ $offset ];
+		$meta       = $installed[ $offset ];
+		$slug       = str_contains( $pluginFile, '/' ) ? explode( '/', $pluginFile, 2 )[0] : '';
+		$version    = is_string( $meta['Version'] ?? null ) ? $meta['Version'] : '';
+		$skipped    = 0;
+		if ( $slug !== '' && $version !== '' ) {
+			$check = PluginChecksums::verify( $slug, $version );
+			if ( $check['status'] === 'manifest_unavailable' ) {
+				++$skipped;
+			}
+			foreach ( $check['modified'] as $rel ) {
+				$finding(
+					$slug . ':' . $version . ':' . $rel,
+					'Modified Plugin File',
+					'',
+					array(
+						'slug'    => $slug,
+						'version' => $version,
+						'path'    => $rel,
+					)
+				);
+			}
+			foreach ( $check['missing'] as $rel ) {
+				$finding(
+					$slug . ':' . $version . ':' . $rel,
+					'Missing Plugin File',
+					'',
+					array(
+						'slug'    => $slug,
+						'version' => $version,
+						'path'    => $rel,
+					)
+				);
+			}
+			$health = PluginHealth::checkWordPressOrg( $slug );
+			if ( in_array( $health['status'], array( 'closed_or_removed', 'abandoned' ), true ) ) {
+				$finding(
+					$slug,
+					'Abandoned or Closed Plugin',
+					'',
+					$health
+				);
+			}
+		} else {
+			++$skipped;
+		}
+		$cursor['offset'] = $offset + 1;
+		return array( $cursor['offset'] >= count( $keys ), 1, $skipped, false );
 	}
 
 	private function fileBatch( array $job, array &$cursor, callable $finding, ResourceBudget $budget ): array {
