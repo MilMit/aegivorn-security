@@ -1851,3 +1851,588 @@ msgstr "یک فایل دستکاری‌شده هسته وردپرس از روی 
 
 msgid "A modified plugin file was restored from official checksums."
 msgstr "یک فایل دستکاری‌شده افزونه از روی هش رسمی بازگردانی شد."
+
+msgid "%1$s critical events from %2$s to %3$s. Sign in to Aegivorn Security Center to review them."
+msgstr "%1$s رویداد بحرانی از %2$s تا %3$s ثبت شده است. برای بررسی وارد مرکز امنیت Aegivorn شوید."
+
+msgid "%s accounts flagged for review in the latest completed scan."
+msgstr "%s حساب در آخرین اسکن تکمیل‌شده برای بررسی علامت‌گذاری شده‌اند."
+
+msgid "2FA enforcement grace period (days, 0–30)"
+msgstr "مهلت زمانی اجباری‌شدن تایید دو مرحله‌ای (روز، ۰ تا ۳۰)"
+
+msgid "A new WordPress user account was created."
+msgstr "یک حساب کاربری جدید در وردپرس ایجاد شد."
+
+msgid "A plugin or loader filename is an inventory signal. Effective firewall enforcement must be verified in the host environment."
+msgstr "نام فایل افزونه یا بارگذار تنها یک نشانه فهرست است؛ عملکرد واقعی فایروال باید در محیط سرور تایید شود."
+
+msgid "A user role was assigned or changed."
+msgstr "نقش یک کاربر تغییر یافت یا تنظیم شد."
+
+msgid "A WordPress application password was created for a user."
+msgstr "یک رمز عبور برنامه (Application Password) برای کاربر ایجاد شد."
+
+msgid "A WordPress application password was revoked."
+msgstr "یک رمز عبور برنامه لغو شد."
+
+msgid "Account creation monitored after the fact"
+msgstr "ایجاد حساب پس از ثبت پایش می‌شود"
+
+msgid "Account quarantine"
+msgstr "قرنطینه حساب کاربری"
+
+msgid "Account security setting updated."
+msgstr "تنظیم امنیت حساب به‌روزرسانی شد."
+
+msgid "Account security state is unavailable or the submitted code was rejected."
+msgstr "وضعیت امنیت حساب در دسترس نیست یا کد ارسال‌شده رد شد."
+
+msgid "Active sessions"
+msgstr "نشست‌های فعال"
+
+msgid "Active sign-in factors and file recovery records are retained for security."
+msgstr "عوامل ورود فعال و سوابق بازیابی فایل برای امنیت نگهداری می‌شوند."
+
+msgid "Add this setup key to your authenticator as a time-based account."
+msgstr "این کلید را به‌عنوان حساب مبتنی بر زمان در برنامه رمزساز خود وارد کنید."
+
+msgid "Adds security headers and disables XML-RPC pingbacks."
+msgstr "هدرهای امنیتی HTTP را اضافه و پینگ‌بک‌های XML-RPC را غیرفعال می‌کند."
+
+msgid "Admin IP policy"
+msgstr "سیاست IP مدیریت"
+
+msgid "Admin Shield"
+msgstr "سپر مدیریت"
+
+msgid "Administrative IP networks"
+msgstr "شبکه‌های IP مجاز مدیریت"
+
+msgid "Administrative access is restricted by the site security policy."
+msgstr "دسترسی مدیریتی توسط سیاست امنیتی سایت محدود شده است."
+
+msgid "Advisory dataset dated %s"
+msgstr "تاریخ دیتاست آسیب‌پذیری: %s"
+
+msgid "Advisory matches are limited to the exact products and version ranges in the dataset. A report without matches leaves all other products and vulnerabilities unassessed."
+msgstr "تطبیق آسیب‌پذیری‌ها به محصولات و بازه‌های نسخه موجود در دیتاست محدود است."
+
+msgid "Aegivorn could not initialize its storage. Check database permissions and retry."
+msgstr "Aegivorn نتوانست فضای ذخیره‌سازی خود را بسازد. دسترسی‌های پایگاه داده را بررسی کنید."
+
+msgid "Aegivorn critical security activity"
+msgstr "فعالیت امنیتی بحرانی Aegivorn"
+
+msgid "Aegivorn groups related activity during maintenance. Review the event sequence before deciding how to respond."
+msgstr "Aegivorn رویدادهای مرتبط را گروه‌بندی می‌کند؛ پیش از واکنش، توالی رویدادها را بررسی کنید."
+
+msgid "Aegivorn is offline because security storage is unavailable."
+msgstr "Aegivorn به‌دلیل در دسترس نبودن ذخیره‌سازی امنیتی غیرفعال است."
+
+msgid "Aegivorn scan and maintenance worker state."
+msgstr "وضعیت پردازشگر اسکن و نگهداری Aegivorn."
+
+msgid "Aegivorn security events"
+msgstr "رویدادهای امنیتی Aegivorn"
+
+msgid "Alert webhook URL (HTTPS only, Slack/Telegram/custom)"
+msgstr "نشانی Webhook هشدارها (فقط HTTPS، مناسب Slack/Telegram/سفارشی)"
+
+msgid "All trusted devices for this account have been revoked."
+msgstr "تمام دستگاه‌های مورد اعتماد این حساب لغو شدند."
+
+msgid "Allow users to trust a browser for 30 days in 2FA"
+msgstr "اجازه اعتماد ۳۰ روزه به مرورگر در تایید دو مرحله‌ای"
+
+msgid "Allows WebAuthn biometric or hardware security key sign-in over HTTPS."
+msgstr "امکان ورود با اثر انگشت یا کلید سخت‌افزاری WebAuthn روی HTTPS را فراهم می‌کند."
+
+msgid "An additional role was added to a user account."
+msgstr "یک نقش جدید به حساب کاربری اضافه شد."
+
+msgid "Apply the previous saved settings."
+msgstr "اعمال تنظیمات ذخیره‌شده قبلی."
+
+msgid "Apply the validated settings on this site."
+msgstr "اعمال تنظیمات اعتبارسنجی‌شده روی این سایت."
+
+msgid "Area"
+msgstr "بخش"
+
+msgid "Authenticator enrollment requires a single-site HTTPS installation with Sodium."
+msgstr "ثبت برنامه رمزساز نیازمند وردپرس تک‌سایته روی HTTPS و افزونه Sodium است."
+
+msgid "Background scan stopped after reaching the retry limit."
+msgstr "اسکن پس‌زمینه پس از رسیدن به سقف تلاش مجدد متوقف شد."
+
+msgid "Blocked country ISO codes (comma-separated, e.g. XX,YY)"
+msgstr "کدهای دوحرفی کشورها برای مسدودسازی (با کاما جدا کنید، مثلاً XX,YY)"
+
+msgid "Blocks automated account spam using self-hosted ALTCHA or email OTP."
+msgstr "ثبت‌نام ربات‌های اسپم را با چالش محلی ALTCHA یا کد ایمیل مسدود می‌کند."
+
+msgid "Blocks high-confidence attacks, enables ALTCHA registration challenge, 2FA Trusted Devices, and WooCommerce checkout/download limits."
+msgstr "حملات قطعی را مسدود و چالش ALTCHA، اعتماد دستگاه 2FA و محدودیت‌های ووکامرس را فعال می‌کند."
+
+msgid "Blocks spoofed Googlebot/Bingbot/Yandex User-Agents using reverse+forward DNS."
+msgstr "ربات‌های جعلی گوگل/بینگ/یاندکس را با تایید DNS دوطرفه مسدود می‌کند."
+
+msgid "Blocks the client IP for 15 minutes on login attempts with unknown usernames."
+msgstr "IP تلاش‌کننده با نام کاربری ناموجود را بلافاصله ۱۵ دقیقه مسدود می‌کند."
+
+msgid "Bounded WordPress 404 observations for GET and HEAD."
+msgstr "پایش محدود خطاهای ۴۰۴ وردپرس برای درخواست‌های GET و HEAD."
+
+msgid "Bounded on-demand checks of selected WordPress tables."
+msgstr "بررسی محدود جدول‌های انتخاب‌شده وردپرس."
+
+msgid "Checks form and JSON payloads up to 64 KiB for SQLi, XSS, and PHP injection."
+msgstr "بدنه فرم‌ها و JSON را تا ۶۴ کیلوبایت برای تزریق SQL، XSS و PHP بررسی می‌کند."
+
+msgid "Classic Checkout and Store API submission hooks."
+msgstr "هوک‌های ثبت سفارش Classic Checkout و Store API."
+
+msgid "Confidence"
+msgstr "اطمینان"
+
+msgid "Confirm"
+msgstr "تایید"
+
+msgid "Core and WooCommerce My Account forms."
+msgstr "فرم‌های هسته وردپرس و حساب کاربری ووکامرس."
+
+msgid "Country header (requires trusted proxy)"
+msgstr "هدر تشخیص کشور (نیازمند پروکسی مجاز)"
+
+msgid "Coverage by area"
+msgstr "پوشش امنیتی به تفکیک بخش"
+
+msgid "Coverage reflects configured controls in their documented scope. It does not estimate the probability of compromise."
+msgstr "پوشش نشان‌دهنده وضعیت کنترل‌های پیکربندی‌شده در محدوده مستندشده است."
+
+msgid "Ctrl K"
+msgstr "Ctrl K"
+
+msgid "Current administrator requests"
+msgstr "درخواست‌های فعلی مدیر"
+
+msgid "Data table"
+msgstr "جدول داده"
+
+msgid "Delete Aegivorn data, including encrypted quarantine, when uninstalling"
+msgstr "حذف تمام داده‌های Aegivorn (از جمله قرنطینه) هنگام پاک‌کردن افزونه"
+
+msgid "Detects and limits rapid automated comment submissions."
+msgstr "ارسال رگباری و خودکار دیدگاه‌ها را تشخیص داده و محدود می‌کند."
+
+msgid "Direct server connection detected (no proxy headers present)."
+msgstr "اتصال مستقیم به سرور تشخیص داده شد (بدون هدر پروکسی)."
+
+msgid "Download rate limit exceeded. Please try again shortly."
+msgstr "تعداد دانلودهای شما از حد مجاز گذشت. لطفاً کمی بعد دوباره تلاش کنید."
+
+msgid "Emergency recovery:"
+msgstr "بازیابی اضطراری:"
+
+msgid "Enables strict WAF blocking, bounded POST body inspection, and 404 monitoring. Test login and checkout after enabling."
+msgstr "مسدودسازی سخت‌گیرانه فایروال، بازرسی بدنه POST و پایش ۴۰۴ را فعال می‌کند (پس از فعال‌سازی، ورود و پرداخت را تست کنید)."
+
+msgid "Enforce 2FA for roles (comma-separated, e.g. administrator,editor)"
+msgstr "اجباری‌کردن تایید دو مرحله‌ای برای نقش‌ها (با کاما، مثلاً administrator,editor)"
+
+msgid "Enrollment requires a code at password sign-in and disables WordPress application passwords for this account."
+msgstr "فعال‌سازی، کد تایید را هنگام ورود الزامی و رمزهای برنامه را برای این حساب غیرفعال می‌کند."
+
+msgid "Enter %s on the registration form. This code expires in ten minutes."
+msgstr "کد %s را در فرم ثبت‌نام وارد کنید. این کد تا ۱۰ دقیقه معتبر است."
+
+msgid "Environment check:"
+msgstr "بررسی محیط سرور:"
+
+msgid "Evaluates path and query rules on incoming requests."
+msgstr "قوانین مسیر و پارامترها را روی درخواست‌های ورودی بررسی می‌کند."
+
+msgid "External cache active"
+msgstr "کش خارجی فعال است"
+
+msgid "File system"
+msgstr "سیستم فایل"
+
+msgid "Firewall monitors without blocking, while login rate limits and upload protection stay active. Zero lockout risk."
+msgstr "فایروال فقط نظارت می‌کند و محدودیت ورود و آپلود فعال می‌مانند (بدون ریسک قفل شدن)."
+
+msgid "Firewall path/rule exceptions (one per line: /path or /path|rule)"
+msgstr "استثناهای مسیر/قانون فایروال (هر خط یک مورد: /path یا /path|rule)"
+
+msgid "Flags outbound WordPress HTTP requests targeting private/loopback IPs."
+msgstr "درخواست‌های خروجی HTTP وردپرس به IPهای خصوصی/داخلی را ثبت می‌کند."
+
+msgid "For your account"
+msgstr "برای حساب شما"
+
+msgid "Full (100%)"
+msgstr "کامل (۱۰۰٪)"
+
+msgid "HTTPS: Active"
+msgstr "HTTPS: فعال"
+
+msgid "HTTPS: Inactive (Passkeys require HTTPS)"
+msgstr "HTTPS: غیرفعال (Passkeys نیازمند HTTPS است)"
+
+msgid "I reviewed the source and redistribution rights."
+msgstr "منبع و مجوز انتشار را بررسی کردم."
+
+msgid "I reviewed this path and verified that an independent backup exists."
+msgstr "این مسیر را بررسی کردم و از وجود نسخه پشتیبان مستقل مطمئنم."
+
+msgid "I verified the file and accept that restoring it may reintroduce active code."
+msgstr "فایل را بررسی کردم و می‌پذیرم بازیابی آن ممکن است کد فعال را بازگرداند."
+
+msgid "If a code could be sent, enter it on your registration form."
+msgstr "در صورت ارسال کد، آن را در فرم ثبت‌نام وارد کنید."
+
+msgid "If you ever get locked out, add define( 'AEGIVORN_SAFE_MODE', true ); to wp-config.php."
+msgstr "در صورت قفل شدن دسترسی، خط define( 'AEGIVORN_SAFE_MODE', true ); را به wp-config.php اضافه کنید."
+
+msgid "Immediately lock out non-existent login usernames"
+msgstr "قفل فوری IP هنگام ورود با نام کاربری ناموجود"
+
+msgid "Inspect bounded request bodies (POST/PUT/PATCH)"
+msgstr "بازرسی محدود بدنه درخواست‌ها (POST/PUT/PATCH)"
+
+msgid "Inspect encrypted file recovery records."
+msgstr "بررسی سوابق فایل‌های رمزنگاری‌شده قرنطینه."
+
+msgid "Inspect environment, module and storage health."
+msgstr "بررسی سلامت محیط سرور، ماژول‌ها و دیتابیس."
+
+msgid "Inspect local intelligence sources and import signed records."
+msgstr "بررسی منابع هوش تهدید محلی و وارد کردن بسته‌های امضاشده."
+
+msgid "Inspect recorded decisions and security events."
+msgstr "بررسی تصمیم‌های ثبت‌شده و رویدادهای امنیتی."
+
+msgid "Inspects uploaded files for disguised executables and active markup."
+msgstr "فایل‌های آپلودشده را برای کدهای اجرایی پنهان و اسکریپت‌ها بررسی می‌کند."
+
+msgid "Insufficient evidence for %s recorded signals."
+msgstr "شواهد کافی برای %s سیگنال ثبت‌شده وجود ندارد."
+
+msgid "Issues a signed HttpOnly cookie bound to the browser after TOTP verification."
+msgstr "پس از تایید TOTP یک کوکی امن HttpOnly مقید به مرورگر ثبت می‌کند."
+
+msgid "Keep these one-use recovery codes somewhere private before leaving this page."
+msgstr "این کدهای بازیابی یک‌بارمصرف را پیش از ترک صفحه در جای امنی نگه دارید."
+
+msgid "Local scans and cached WordPress core checksums."
+msgstr "اسکن‌های محلی و چک‌سام‌های کش‌شده هسته وردپرس."
+
+msgid "Login and password reset"
+msgstr "ورود و بازیابی رمز عبور"
+
+msgid "Logs order, refund, and My Account security events."
+msgstr "رویدادهای امنیتی سفارش، بازپرداخت و حساب کاربری را ثبت می‌کند."
+
+msgid "No completed account scan is available."
+msgstr "هنوز اسکن حساب تکمیل‌شده‌ای وجود ندارد."
+
+msgid "No matching workspace pages."
+msgstr "صفحه‌ای با این عبارت پیدا نشد."
+
+msgid "No trusted devices are currently saved for this account."
+msgstr "هیچ دستگاه مورد اعتمادی برای این حساب ذخیره نشده است."
+
+msgid "None"
+msgstr "هیچ‌کدام"
+
+msgid "Not checked"
+msgstr "بررسی نشده"
+
+msgid "Not sure where to start? Use the 4-step guided setup to choose a safe protection preset and language in under two minutes."
+msgstr "مطمئن نیستید از کجا شروع کنید؟ از راه‌اندازی ۴ مرحله‌ای استفاده کنید تا در کمتر از ۲ دقیقه تنظیمات ایمن و زبان را انتخاب کنید."
+
+msgid "Not tested"
+msgstr "آزمایش نشده"
+
+msgid "Observed coverage"
+msgstr "پوشش مشاهده‌شده"
+
+msgid "Off"
+msgstr "خاموش"
+
+msgid "On-demand local scans and integrity baselines."
+msgstr "اسکن‌های محلی و مبنای یکپارچگی فایل‌ها."
+
+msgid "One IP address or CIDR network per line"
+msgstr "در هر خط یک IP یا شبکه CIDR بنویسید"
+
+msgid "Open"
+msgstr "باز"
+
+msgid "Open in authenticator app"
+msgstr "باز کردن در برنامه رمزساز"
+
+msgid "Open, investigating or contained"
+msgstr "باز، در حال بررسی یا مهارشده"
+
+msgid "Optional IPv4 or IPv6 addresses and CIDR networks. The server REMOTE_ADDR is checked. Forwarded headers are not trusted. Keep an out-of-band recovery path before enabling this policy."
+msgstr "نشانی‌های IPv4/IPv6 یا CIDR اختیاری. پیش از فعال‌سازی، مسیر بازیابی مستقل داشته باشید."
+
+msgid "PHP auto_prepend_file"
+msgstr "تنظیم PHP auto_prepend_file"
+
+msgid "Passkey authentication was rejected."
+msgstr "احراز هویت با Passkey رد شد."
+
+msgid "Passkey change rejected. Check your current password and authenticator code."
+msgstr "تغییر Passkey رد شد. رمز فعلی و کد رمزساز را بررسی کنید."
+
+msgid "Passkey sign-in failed. Check your authenticator and any required code."
+msgstr "ورود با Passkey ناموفق بود."
+
+msgid "Password reset is temporarily unavailable. Try again later."
+msgstr "بازیابی رمز عبور موقتاً در دسترس نیست. کمی بعد تلاش کنید."
+
+msgid "Password sign-in and reset rate limits"
+msgstr "محدودیت نرخ ورود با رمز عبور و بازیابی رمز"
+
+msgid "Pause WordPress and WooCommerce My Account registration. Checkout keeps operating."
+msgstr "توقف موقت ثبت‌نام وردپرس و ووکامرس (فرایند پرداخت ادامه می‌یابد)."
+
+msgid "Payment webhooks"
+msgstr "وب‌هوک‌های پرداخت"
+
+msgid "Per-IP throttling on WordPress authentication hooks."
+msgstr "محدودسازی نرخ به ازای IP روی هوک‌های احراز هویت وردپرس."
+
+msgid "Permanently removes all plugin tables and settings on uninstall."
+msgstr "تمام جدول‌ها و تنظیمات افزونه را هنگام حذف پاک می‌کند."
+
+msgid "Pre-creation validation hook"
+msgstr "هوک اعتبارسنجی پیش از ساخت کاربر"
+
+msgid "Prevents card-testing bursts on Classic Checkout and Store API."
+msgstr "از حملات تکراری تست کارت در پرداخت ووکامرس جلوگیری می‌کند."
+
+msgid "Prevents download abuse and adds nosniff/noindex headers."
+msgstr "از دانلودهای رگباری جلوگیری و هدرهای nosniff/noindex اضافه می‌کند."
+
+msgid "Private destination monitoring for WordPress HTTP requests"
+msgstr "پایش درخواست‌های خروجی وردپرس به مقصدهای خصوصی"
+
+msgid "Processing and signature checks depend on the gateway."
+msgstr "پردازش و بررسی امضا بر عهده درگاه پرداخت است."
+
+msgid "Provider compatibility unknown"
+msgstr "سازگاری ارائه‌دهنده نامشخص است"
+
+msgid "Public registration is unavailable."
+msgstr "ثبت‌نام عمومی موقتاً غیرفعال است."
+
+msgid "Quarantine account"
+msgstr "قرنطینه حساب"
+
+msgid "Quarantine this account and revoke its sessions."
+msgstr "این حساب را قرنطینه و تمام نشست‌هایش را باطل کن."
+
+msgid "Quarantined (UTC)"
+msgstr "زمان قرنطینه (UTC)"
+
+msgid "REST API"
+msgstr "رابط REST API"
+
+msgid "Rate-limit and harden WooCommerce file downloads"
+msgstr "محدودیت نرخ و ایمن‌سازی دانلود فایل‌های ووکامرس"
+
+msgid "Registration blocked or flagged due to bot/disposable email risk signals."
+msgstr "ثبت‌نام به‌دلیل نشانه‌های ربات یا ایمیل یک‌بارمصرف مسدود یا علامت‌گذاری شد."
+
+msgid "Registration could not be completed. Try again later or contact the site administrator."
+msgstr "ثبت‌نام تکمیل نشد. لطفاً بعداً تلاش کنید."
+
+msgid "Registration verification is temporarily unavailable."
+msgstr "تایید ثبت‌نام موقتاً در دسترس نیست."
+
+msgid "Release"
+msgstr "آزادسازی"
+
+msgid "Reporting period: %s UTC calendar days."
+msgstr "بازه گزارش: %s روز تقویمی (UTC)."
+
+msgid "Request completed."
+msgstr "درخواست انجام شد."
+
+msgid "Request denied. Check your password, connection and retry limit."
+msgstr "درخواست رد شد. رمز عبور، HTTPS و محدودیت تلاش را بررسی کنید."
+
+msgid "Request firewall"
+msgstr "فایروال درخواست"
+
+msgid "Requests handled outside WordPress are outside this scope."
+msgstr "درخواست‌های خارج از وردپرس در این محدوده نیستند."
+
+msgid "Requires web server testing"
+msgstr "نیازمند آزمایش روی وب‌سرور"
+
+msgid "Response headers and XML-RPC pingback restriction"
+msgstr "هدرهای امنیتی پاسخ و محدودسازی پینگ‌بک XML-RPC"
+
+msgid "Restore the default protection settings for this site."
+msgstr "بازگردانی تنظیمات پیش‌فرض حفاظت برای این سایت."
+
+msgid "Restricted"
+msgstr "محدودشده"
+
+msgid "Reverse proxy / CDN header detected (%s). Make sure your proxy CIDR is listed in Trusted Proxies so real visitor IPs are used."
+msgstr "هدر پروکسی/CDN (%s) تشخیص داده شد. رنج CIDR پروکسی را در Trusted Proxies ثبت کنید تا IP واقعی بازدیدکننده استفاده شود."
+
+msgid "Review administrative access controls and server exposure guidance."
+msgstr "بررسی کنترل‌های دسترسی مدیریت و راهنمای وب‌سرور."
+
+msgid "Review related events and track investigations."
+msgstr "بررسی رویدادهای مرتبط و پیگیری رخدادها."
+
+msgid "Review settings"
+msgstr "بررسی تنظیمات"
+
+msgid "Review the existing firewall and PHP loader with your host. Validate login, checkout and API traffic with Aegivorn in Monitor mode before changing enforcement."
+msgstr "پیش از تغییر حالت مسدودسازی، ترافیک ورود و پرداخت را در حالت نظارت بررسی کنید."
+
+msgid "Revoke all trusted devices"
+msgstr "لغو همه دستگاه‌های مورد اعتماد"
+
+msgid "SHA-256"
+msgstr "SHA-256"
+
+msgid "Sampled (25%)"
+msgstr "نمونه‌برداری (۲۵٪)"
+
+msgid "Save IP policy"
+msgstr "ذخیره سیاست IP"
+
+msgid "Scheduled tasks"
+msgstr "کارهای زمان‌بندی‌شده"
+
+msgid "Scope"
+msgstr "محدوده"
+
+msgid "Scores new account signups for disposable emails and bot patterns."
+msgstr "ثبت‌نام‌های جدید را برای ایمیل یک‌بارمصرف و الگوی ربات امتیازدادهی می‌کند."
+
+msgid "Security event storage is unavailable."
+msgstr "ذخیره‌سازی رویدادهای امنیتی در دسترس نیست."
+
+msgid "Security verification is unavailable."
+msgstr "تایید امنیتی در دسترس نیست."
+
+msgid "Selected authorization errors and Aegivorn route checks."
+msgstr "خطاهای مجوز انتخاب‌شده و بررسی مسیرهای Aegivorn."
+
+msgid "Selected paths and structured URL fields in WordPress."
+msgstr "مسیرهای انتخاب‌شده و فیلدهای ساختاریافته URL در وردپرس."
+
+msgid "Send critical activity counts to the WordPress administration email"
+msgstr "ارسال خلاصه رویدادهای بحرانی به ایمیل مدیر وردپرس"
+
+msgid "Sends periodic summaries when high-severity events occur."
+msgstr "هنگام وقوع رویدادهای مهم گزارش دوره‌ای ایمیل می‌کند."
+
+msgid "Sensitive file exposure"
+msgstr "افشای فایل‌های حساس"
+
+msgid "Sign out my other WordPress sessions."
+msgstr "خروج از سایر نشست‌های فعال وردپرس من."
+
+msgid "Signed import requires Sodium and an administrator-configured Ed25519 public key."
+msgstr "وارد کردن بسته امضاشده نیازمند Sodium و کلید عمومی Ed25519 است."
+
+msgid "Sodium: Missing (TOTP/Quarantine limited)"
+msgstr "Sodium: نصب نیست (TOTP و قرنطینه محدودند)"
+
+msgid "Sodium: OK"
+msgstr "Sodium: فعال"
+
+msgid "Static files and downloads"
+msgstr "فایل‌های ایستا و دانلودها"
+
+msgid "Temporarily block sign-in and revoke active sessions without deleting user content."
+msgstr "مسدودسازی موقت ورود و ابطال نشست‌ها بدون حذف محتوای کاربر."
+
+msgid "This account has been temporarily quarantined by a site administrator."
+msgstr "این حساب کاربری موقتاً توسط مدیر سایت قرنطینه شده است."
+
+msgid "This upload contains active content blocked by the site security policy."
+msgstr "این فایل آپلودی دارای کد فعال است و توسط سیاست امنیتی مسدود شد."
+
+msgid "Throttles repeated failed logins and password reset bursts per IP."
+msgstr "تلاش‌های ناموفق ورود و بازیابی رمز را به ازای هر IP محدود می‌کند."
+
+msgid "Tracks scanners probing missing PHP or backup paths."
+msgstr "ربات‌هایی را که دنبال فایل‌های PHP یا بکاپ می‌گردند ثبت می‌کند."
+
+msgid "Traffic recording mode"
+msgstr "حالت ثبت ترافیک"
+
+msgid "Trust this device for 30 days"
+msgstr "اعتماد به این دستگاه به مدت ۳۰ روز"
+
+msgid "Trusted devices"
+msgstr "دستگاه‌های مورد اعتماد"
+
+msgid "Trusted proxy CIDRs (one per line)"
+msgstr "شبکه‌های CIDR پروکسی مجاز (هر خط یک مورد)"
+
+msgid "Trusted proxy IP header"
+msgstr "هدر IP پروکسی مجاز"
+
+msgid "Two-factor authentication is required for your account role. Contact an administrator to reset your grace period."
+msgstr "تایید دو مرحله‌ای برای نقش کاربری شما اجباری است. با مدیر سایت تماس بگیرید."
+
+msgid "Two-factor authentication is required for your role. Please enroll in Profile within %s day(s)."
+msgstr "تایید دو مرحله‌ای برای نقش شما اجباری است. لطفاً ظرف %s روز آینده از بخش پروفایل فعالش کنید."
+
+msgid "Two-factor authenticator app was disabled."
+msgstr "برنامه رمزساز دو مرحله‌ای غیرفعال شد."
+
+msgid "Two-factor authenticator app was enabled."
+msgstr "برنامه رمزساز دو مرحله‌ای فعال شد."
+
+msgid "Unavailable for this request"
+msgstr "برای این درخواست در دسترس نیست"
+
+msgid "Use this snapshot as the comparison baseline."
+msgstr "استفاده از این اسکن به‌عنوان مبنای مقایسه."
+
+msgid "User ID"
+msgstr "شناسه کاربر"
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Verification could not be completed. Check the code or try again later."
+msgstr "تایید تکمیل نشد. کد را بررسی کنید یا بعداً تلاش کنید."
+
+msgid "Verify search crawlers via DNS (FCrDNS)"
+msgstr "تایید خزنده‌های جستجو با DNS دوطرفه (FCrDNS)"
+
+msgid "View account findings"
+msgstr "مشاهده یافته‌های حساب‌ها"
+
+msgid "View the current site and available WordPress network tools."
+msgstr "مشاهده وضعیت سایت فعلی و ابزارهای شبکه."
+
+msgid "WooCommerce activity monitoring"
+msgstr "پایش فعالیت‌های ووکامرس"
+
+msgid "WordPress cached inventory"
+msgstr "فهرست کش‌شده وردپرس"
+
+msgid "WordPress init; selected URL inputs"
+msgstr "هوک init وردپرس؛ ورودی‌های انتخاب‌شده URL"
+
+msgid "WordPress registration verification"
+msgstr "تایید ثبت‌نام وردپرس"
+
+msgid "WordPress upload and sideload prefilters."
+msgstr "پیش‌فیلترهای آپلود و انتقال فایل وردپرس."
