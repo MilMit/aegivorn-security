@@ -327,4 +327,28 @@ final class SecurityTest extends TestCase {
 		self::assertTrue( $strict['firewall_inspect_body'] );
 		self::assertTrue( $strict['monitor_404'] );
 	}
+
+	public function testTotpUriAndHardeningSettingsNormalizeSafely(): void {
+		$uri = Totp::otpauthUri( 'MilMit Site', 'admin@milmit.net', '12345678901234567890' );
+		self::assertStringStartsWith( 'otpauth://totp/MilMit%20Site:admin%40milmit.net?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', $uri );
+		self::assertStringContainsString( 'auto_prepend_file', EarlyBootstrap::autoPrependSnippet() );
+
+		$settings = Settings::normalize(
+			array(
+				'enforce_2fa_roles'         => 'Administrator, editor, invalid!role',
+				'enforce_2fa_grace_days'    => 99,
+				'lockout_invalid_usernames' => true,
+				'verify_crawlers'           => true,
+				'alert_webhook_url'         => 'http://insecure.example/hook',
+			)
+		);
+		self::assertSame( 'administrator,editor', $settings['enforce_2fa_roles'] );
+		self::assertSame( 30, $settings['enforce_2fa_grace_days'] );
+		self::assertTrue( $settings['lockout_invalid_usernames'] );
+		self::assertTrue( $settings['verify_crawlers'] );
+		self::assertSame( '', $settings['alert_webhook_url'] );
+
+		$httpsSettings = Settings::normalize( array( 'alert_webhook_url' => 'https://hooks.milmit.net/alert' ) );
+		self::assertSame( 'https://hooks.milmit.net/alert', $httpsSettings['alert_webhook_url'] );
+	}
 }

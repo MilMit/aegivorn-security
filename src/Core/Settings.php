@@ -7,34 +7,39 @@ use Aegivorn\Security\Modules\Firewall;
 
 final class Settings {
 	public const DEFAULTS = array(
-		'mode'                  => 'monitor',
-		'scan_profile'          => 'adaptive',
-		'firewall'              => true,
-		'firewall_shadow'       => array(),
-		'authentication'        => true,
-		'passkeys'              => false,
-		'registration'          => true,
-		'registration_proof'    => false,
-		'uploads'               => true,
-		'download_guard'        => false,
-		'antispam'              => true,
-		'commerce'              => true,
-		'checkout_guard'        => false,
-		'outbound'              => true,
-		'monitor_404'           => false,
-		'hardening'             => false,
-		'alerts'                => false,
-		'retention'             => 30,
-		'delete_data'           => false,
-		'admin_ip_allowlist'    => '',
-		'trusted_proxies'       => '',
-		'trusted_proxy_header'  => 'X-Forwarded-For',
-		'firewall_inspect_body' => false,
-		'firewall_exceptions'   => '',
-		'trusted_devices'       => false,
-		'blocked_countries'     => '',
-		'country_header'        => 'CF-IPCountry',
-		'traffic_mode'          => 'sampled',
+		'mode'                      => 'monitor',
+		'scan_profile'              => 'adaptive',
+		'firewall'                  => true,
+		'firewall_shadow'           => array(),
+		'authentication'            => true,
+		'passkeys'                  => false,
+		'registration'              => true,
+		'registration_proof'        => false,
+		'uploads'                   => true,
+		'download_guard'            => false,
+		'antispam'                  => true,
+		'commerce'                  => true,
+		'checkout_guard'            => false,
+		'outbound'                  => true,
+		'monitor_404'               => false,
+		'hardening'                 => false,
+		'alerts'                    => false,
+		'retention'                 => 30,
+		'delete_data'               => false,
+		'admin_ip_allowlist'        => '',
+		'trusted_proxies'           => '',
+		'trusted_proxy_header'      => 'X-Forwarded-For',
+		'firewall_inspect_body'     => false,
+		'firewall_exceptions'       => '',
+		'trusted_devices'           => false,
+		'blocked_countries'         => '',
+		'country_header'            => 'CF-IPCountry',
+		'traffic_mode'              => 'sampled',
+		'enforce_2fa_roles'         => '',
+		'enforce_2fa_grace_days'    => 7,
+		'lockout_invalid_usernames' => false,
+		'verify_crawlers'           => false,
+		'alert_webhook_url'         => '',
 	);
 
 	public static function get(): array {
@@ -95,6 +100,22 @@ final class Settings {
 		}
 		if ( in_array( $input['traffic_mode'] ?? '', array( 'off', 'sampled', 'full' ), true ) ) {
 			$result['traffic_mode'] = $input['traffic_mode'];
+		}
+		if ( is_string( $input['enforce_2fa_roles'] ?? null ) ) {
+			$roles                       = preg_split( '/[\r\n,\s]+/', strtolower( $input['enforce_2fa_roles'] ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+			$valid                       = array_values( array_unique( array_filter( $roles, static fn ( string $r ): bool => (bool) preg_match( '/\A[a-z0-9_\-]{1,40}\z/', $r ) ) ) );
+			$result['enforce_2fa_roles'] = implode( ',', array_slice( $valid, 0, 20 ) );
+		}
+		if ( isset( $input['enforce_2fa_grace_days'] ) && is_scalar( $input['enforce_2fa_grace_days'] ) ) {
+			$result['enforce_2fa_grace_days'] = max( 0, min( 30, (int) $input['enforce_2fa_grace_days'] ) );
+		}
+		if ( is_string( $input['alert_webhook_url'] ?? null ) ) {
+			$url = trim( $input['alert_webhook_url'] );
+			if ( $url === '' ) {
+				$result['alert_webhook_url'] = '';
+			} elseif ( strlen( $url ) <= 512 && str_starts_with( $url, 'https://' ) && filter_var( $url, FILTER_VALIDATE_URL ) !== false ) {
+				$result['alert_webhook_url'] = $url;
+			}
 		}
 		return $result;
 	}

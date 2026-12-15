@@ -9,6 +9,27 @@ final class AlertDelivery {
 
 	public function __construct( private readonly Store $storage ) {}
 
+	public static function sendWebhook( string $url, array $payload ): bool {
+		if ( ! str_starts_with( $url, 'https://' ) || filter_var( $url, FILTER_VALIDATE_URL ) === false || ! function_exists( 'wp_safe_remote_post' ) ) {
+			return false;
+		}
+		$body = wp_json_encode( $payload );
+		if ( ! is_string( $body ) ) {
+			return false;
+		}
+		$response = wp_safe_remote_post(
+			$url,
+			array(
+				'timeout'     => 5,
+				'redirection' => 0,
+				'headers'     => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+				'body'        => $body,
+			)
+		);
+		$status   = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+		return $status >= 200 && $status < 300;
+	}
+
 	public static function state(): array {
 		$saved = get_option( self::OPTION, array() );
 		return is_array( $saved ) ? $saved : array();

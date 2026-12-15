@@ -146,6 +146,11 @@ final class EarlyBootstrap {
 		);
 	}
 
+	public static function autoPrependSnippet(): string {
+		$prepend = defined( 'WP_CONTENT_DIR' ) ? rtrim( WP_CONTENT_DIR, '/\\' ) . '/aegivorn-prepend.php' : '/path/to/wp-content/aegivorn-prepend.php';
+		return "auto_prepend_file = '" . $prepend . "'";
+	}
+
 	private static function policyFilePath(): string {
 		if ( defined( 'AEGIVORN_EARLY_POLICY_FILE' ) && is_string( AEGIVORN_EARLY_POLICY_FILE ) ) {
 			return AEGIVORN_EARLY_POLICY_FILE;

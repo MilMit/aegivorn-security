@@ -3,6 +3,7 @@
 namespace Aegivorn\Security\Modules;
 
 use Aegivorn\Security\Core\EventLog;
+use Aegivorn\Security\Core\Settings;
 use Aegivorn\Security\Http\RateLimiter;
 use Aegivorn\Security\Http\Request;
 use WP_Error;
@@ -23,6 +24,13 @@ final class Authentication {
 		$this->retry = 0;
 		if ( $login === '' || $password === '' || Request::ip() === '' ) {
 			return $result;
+		}
+		if ( ! empty( Settings::get()['lockout_invalid_usernames'] ) && function_exists( 'get_user_by' ) ) {
+			if ( get_user_by( 'login', $login ) === false && get_user_by( 'email', $login ) === false ) {
+				$this->rates->consume( 'login-invalid-ip', Request::ip(), 1, 900 );
+				$this->retry = 900;
+				return $result;
+			}
 		}
 		$this->retry = $this->rates->consume( 'login-ip', Request::ip(), 20, 300 );
 		return $result;

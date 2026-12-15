@@ -5,6 +5,7 @@ namespace Aegivorn\Security\Modules;
 use Aegivorn\Security\Core\EventLog;
 use Aegivorn\Security\Core\Policy;
 use Aegivorn\Security\Firewall\CountryPolicy;
+use Aegivorn\Security\Firewall\CrawlerVerifier;
 use Aegivorn\Security\Firewall\NetworkRules;
 use Aegivorn\Security\Http\RateLimiter;
 use Aegivorn\Security\Http\Request;
@@ -25,6 +26,7 @@ final class Firewall {
 		'waf_body_php_injection'     => 95,
 		'waf_body_object_injection'  => 90,
 		'waf_blocked_country'        => 95,
+		'waf_spoofed_crawler'        => 95,
 	);
 	private const BODY_BUDGET = 65536;
 	private const URL_FIELDS  = array( 'redirect_to', 'return_url', 'file', 'path' );
@@ -175,10 +177,43 @@ final class Firewall {
 				unset( $signals[ $reason ] );
 			}
 		}
+		if ( $this->policy->enabled( 'verify_crawlers' ) ) {
+			$ua = Request::input( $_SERVER, 'HTTP_USER_AGENT', 512 );
+			if ( $ua !== '' && CrawlerVerifier::detectFamily( $ua ) !== '' ) {
+				$check = CrawlerVerifier::verify( Request::ip(), $ua );
+				if ( ! $check['verified'] && ! $this->policy->isFirewallException( $path, 'waf_spoofed_crawler' ) ) {
+					$signals['waf_spoofed_crawler'] = self::CONFIDENCE['waf_spoofed_crawler'];
+				}
+			}
+		}
+		if ( ( $this->policy->settings['mode'] ?? '' ) === 'learning' && $signals !== array() ) {
+			$this->recordLearnedExceptions( $path, $signals );
+		}
 		$record = $signals && $this->canRecord();
 		arsort( $signals, SORT_NUMERIC );
 		foreach ( $signals as $reason => $confidence ) {
 			$this->record( $reason, $this->policy->firewallDecision( $confidence, $reason ), $record );
+		}
+	}
+
+	private function recordLearnedExceptions( string $path, array $signals ): void {
+		if ( ! function_exists( 'get_option' ) || strlen( $path ) > 200 ) {
+			return;
+		}
+		$learned = get_option( 'aegivorn_learned_exceptions', array() );
+		$learned = is_array( $learned ) ? $learned : array();
+		$changed = false;
+		foreach ( $signals as $reason => $confidence ) {
+			if ( $confidence < 95 && count( $learned ) < 50 ) {
+				$entry = $path . '|' . $reason;
+				if ( ! in_array( $entry, $learned, true ) ) {
+					$learned[] = $entry;
+					$changed   = true;
+				}
+			}
+		}
+		if ( $changed ) {
+			update_option( 'aegivorn_learned_exceptions', $learned, false );
 		}
 	}
 

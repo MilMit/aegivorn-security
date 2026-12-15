@@ -18,12 +18,24 @@ final class IdentityVerification {
 	public function register(): void {
 		add_action( 'show_user_profile', array( $this, 'profile' ) );
 		add_action( 'admin_post_aegivorn_identity', array( $this, 'submit' ) );
+		add_action( 'admin_notices', array( $this, 'graceNotice' ) );
 		if ( ! is_multisite() ) {
 			add_action( 'login_form', array( $this, 'field' ) );
 			add_action( 'woocommerce_login_form', array( $this, 'field' ) );
 			add_filter( 'authenticate', array( $this, 'checkLogin' ), 999 );
 			add_filter( 'wp_is_application_passwords_available_for_user', array( $this, 'applicationPasswords' ), 20, 2 );
 		}
+	}
+
+	public function graceNotice(): void {
+		$user = wp_get_current_user();
+		if ( ! $user instanceof WP_User || $user->ID <= 0 || ! $this->roleRequires2fa( $user ) || $this->factor( $user->ID ) !== null ) {
+			return;
+		}
+		$graceDays = (int) ( Settings::get()['enforce_2fa_grace_days'] ?? 7 );
+		$start     = (int) get_user_meta( $user->ID, '_aegivorn_2fa_grace_start', true );
+		$remaining = $start > 0 ? max( 0, (int) ceil( ( $start + ( $graceDays * DAY_IN_SECONDS ) - time() ) / DAY_IN_SECONDS ) ) : $graceDays;
+		echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( /* translators: %s: days remaining to enroll 2FA. */ __( 'Two-factor authentication is required for your role. Please enroll in Profile within %s day(s).', 'aegivorn-security' ), (string) $remaining ) ) . '</p></div>';
 	}
 
 	public function field(): void {
@@ -48,6 +60,17 @@ final class IdentityVerification {
 		try {
 			$row = $this->factor( $user->ID );
 			if ( $row === null ) {
+				if ( $this->roleRequires2fa( $user ) ) {
+					$graceDays = (int) ( Settings::get()['enforce_2fa_grace_days'] ?? 7 );
+					$start     = (int) get_user_meta( $user->ID, '_aegivorn_2fa_grace_start', true );
+					if ( $start <= 0 ) {
+						$start = time();
+						update_user_meta( $user->ID, '_aegivorn_2fa_grace_start', $start );
+					}
+					if ( $graceDays === 0 || time() >= $start + ( $graceDays * DAY_IN_SECONDS ) ) {
+						return new WP_Error( 'aegivorn_2fa_required', __( 'Two-factor authentication is required for your account role. Contact an administrator to reset your grace period.', 'aegivorn-security' ) );
+					}
+				}
 				return $user;
 			}
 			$trustEnabled = ! empty( Settings::get()['trusted_devices'] );
@@ -70,6 +93,20 @@ final class IdentityVerification {
 	public function verifySensitiveAction( WP_User $user, string $code ): bool {
 		$row = $this->factor( $user->ID );
 		return $row === null || ( $code !== '' && $this->rates->consume( 'factor', (string) $user->ID, 8, 300 ) === 0 && $this->consumeFactor( $user->ID, $row, $code ) );
+	}
+
+	private function roleRequires2fa( WP_User $user ): bool {
+		$raw = (string) ( Settings::get()['enforce_2fa_roles'] ?? '' );
+		if ( trim( $raw ) === '' ) {
+			return false;
+		}
+		$required = preg_split( '/[\r\n,\s]+/', strtolower( $raw ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+		foreach ( $user->roles as $role ) {
+			if ( in_array( strtolower( $role ), $required, true ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private function factor( int $id ): ?array {
@@ -124,6 +161,10 @@ final class IdentityVerification {
 				if ( $operation === 'send_email' || $operation === 'verify_email' ) {
 					$ok      = $operation === 'send_email' ? $this->sendOtp( $user ) : $this->verifyOtp( $user, $code );
 					$message = $ok ? __( 'Request completed.', 'aegivorn-security' ) : __( 'Verification could not be completed. Check the code or try again later.', 'aegivorn-security' );
+				} elseif ( $operation === 'revoke_trusted_devices' ) {
+					TrustedDevices::revokeAll( $user->ID );
+					$this->log->write( 'authentication', 'trusted_devices_revoked', 'info', 'revoke', $user->ID );
+					$message = __( 'All trusted devices for this account have been revoked.', 'aegivorn-security' );
 				} elseif ( ! is_multisite() && is_ssl() && function_exists( 'sodium_crypto_aead_xchacha20poly1305_ietf_encrypt' ) &&
 					$this->rates->consume( 'factor-profile', (string) $user->ID, 10, 300 ) === 0 &&
 					wp_check_password( Request::input( $_POST, 'password', 4096 ), $user->user_pass, $user->ID ) ) {
@@ -268,9 +309,12 @@ final class IdentityVerification {
 		if ( $supported ) :
 			$setup = $pending && (int) $pending['expires'] > time() && $pending['value'] !== '';
 			if ( $setup ) :
+				$rawSecret = Cipher::decrypt( $pending['value'], 'enrollment:' . $id );
+				$otpUri    = Totp::otpauthUri( get_bloginfo( 'name' ), $user->user_email, $rawSecret );
 				?>
 				<p><?php esc_html_e( 'Add this setup key to your authenticator as a time-based account.', 'aegivorn-security' ); ?>
-				<code><?php echo esc_html( Totp::base32( Cipher::decrypt( $pending['value'], 'enrollment:' . $id ) ) ); ?></code></p>
+				<code><?php echo esc_html( Totp::base32( $rawSecret ) ); ?></code></p>
+				<p><a class="button" href="<?php echo esc_url( $otpUri ); ?>"><?php esc_html_e( 'Open in authenticator app', 'aegivorn-security' ); ?></a></p>
 			<?php endif; ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="aegivorn_identity"><?php wp_nonce_field( 'aegivorn_identity' ); ?>
@@ -289,6 +333,21 @@ final class IdentityVerification {
 			</form>
 		<?php else : ?>
 			<p><?php esc_html_e( 'Authenticator enrollment requires a single-site HTTPS installation with Sodium.', 'aegivorn-security' ); ?></p>
+		<?php endif; ?>
+		<?php $devices = TrustedDevices::listDevices( $id ); ?>
+		<h2><?php esc_html_e( 'Trusted devices', 'aegivorn-security' ); ?></h2>
+		<?php if ( $devices ) : ?>
+			<ul>
+				<?php foreach ( $devices as $device ) : ?>
+					<li><?php echo esc_html( gmdate( 'Y-m-d H:i', $device['created_at'] ) . ' → ' . gmdate( 'Y-m-d H:i', $device['expires_at'] ) ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="aegivorn_identity"><?php wp_nonce_field( 'aegivorn_identity' ); ?>
+				<button name="operation" value="revoke_trusted_devices"><?php esc_html_e( 'Revoke all trusted devices', 'aegivorn-security' ); ?></button>
+			</form>
+		<?php else : ?>
+			<p><?php esc_html_e( 'No trusted devices are currently saved for this account.', 'aegivorn-security' ); ?></p>
 		<?php endif; ?>
 		</main></body></html>
 		<?php

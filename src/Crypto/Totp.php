@@ -3,6 +3,12 @@
 namespace Aegivorn\Security\Crypto;
 
 final class Totp {
+	public static function otpauthUri( string $issuer, string $account, #[\SensitiveParameter] string $secret ): string {
+		$cleanIssuer  = rawurlencode( trim( $issuer ) !== '' ? trim( $issuer ) : 'Aegivorn' );
+		$cleanAccount = rawurlencode( trim( $account ) !== '' ? trim( $account ) : 'user' );
+		return 'otpauth://totp/' . $cleanIssuer . ':' . $cleanAccount . '?secret=' . self::base32( $secret ) . '&issuer=' . $cleanIssuer . '&algorithm=SHA1&digits=6&period=30';
+	}
+
 	public static function base32( #[\SensitiveParameter] string $secret ): string {
 		$alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 		$bits     = '';
