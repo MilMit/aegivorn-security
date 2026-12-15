@@ -52,6 +52,7 @@ final class Center {
 			}
 		);
 		add_action( 'admin_post_aegivorn_action', array( $this, 'dispatch' ) );
+		add_action( 'wp_ajax_aegivorn_scan_tick', array( $this, 'ajaxScanTick' ) );
 		add_action(
 			'wp_dashboard_setup',
 			function (): void {
@@ -379,8 +380,14 @@ final class Center {
 						}
 					}
 					break;
+				case 'quick_firewall_mode':
+					$mode = Request::input( $_POST, 'mode', 16 );
+					if ( in_array( $mode, array( 'monitor', 'balanced', 'strict', 'disabled' ), true ) ) {
+						$ok = $this->storage->synchronized( 'configuration', static fn () => Settings::save( array_replace( Settings::get(), array( 'mode' => $mode ) ) ) );
+					}
+					break;
 			}
-			if ( $ok && in_array( $operation, array( 'save', 'rollback', 'pin', 'import_dataset', 'revoke', 'import_settings', 'restore_defaults', 'refresh_core', 'incident', 'lockdown', 'unlock', 'admin_ip_policy', 'admin_login_route', 'admin_reauth', 'admin_lock', 'admin_unlock', 'network_mode', 'firewall_shadow', 'firewall_add_network', 'firewall_remove_network', 'xmlrpc_policy', 'traffic_sampling', 'traffic_clear', 'early_waf_install', 'early_waf_remove', 'account_quarantine', 'account_release', 'core_repair', 'plugin_repair', 'wizard_apply' ), true ) ) {
+			if ( $ok && in_array( $operation, array( 'save', 'rollback', 'pin', 'import_dataset', 'revoke', 'import_settings', 'restore_defaults', 'refresh_core', 'incident', 'lockdown', 'unlock', 'admin_ip_policy', 'admin_login_route', 'admin_reauth', 'admin_lock', 'admin_unlock', 'network_mode', 'firewall_shadow', 'firewall_add_network', 'firewall_remove_network', 'xmlrpc_policy', 'traffic_sampling', 'traffic_clear', 'early_waf_install', 'early_waf_remove', 'account_quarantine', 'account_release', 'core_repair', 'plugin_repair', 'wizard_apply', 'quick_firewall_mode' ), true ) ) {
 				$this->log->write( 'admin', 'admin_' . $operation, 'info', 'change', get_current_user_id() );
 			}
 		} catch ( \RuntimeException | \JsonException ) {
@@ -600,10 +607,21 @@ final class Center {
 
 	private function firewall( SecurityViews $views, array $settings ): void {
 		$views->firewall();
+		$isAdvanced = Workspace::preferences()['ui_mode'] === 'advanced';
+		echo '<section class="ag-panel ag-section-gap"><h2>' . esc_html__( 'Firewall protection mode', 'aegivorn-security' ) . '</h2><p>' . esc_html__( 'Choose whether the firewall only logs suspicious requests or actively blocks them.', 'aegivorn-security' ) . '</p>';
+		$this->startForm( 'quick_firewall_mode', 'firewall' );
+		echo '<p><label for="ag-quick-fw-mode">' . esc_html__( 'Protection mode', 'aegivorn-security' ) . '</label> <select id="ag-quick-fw-mode" name="mode">';
+		foreach ( array( 'monitor', 'balanced', 'strict', 'disabled' ) as $mode ) {
+			echo '<option value="' . esc_attr( $mode ) . '" ' . selected( $settings['mode'], $mode, false ) . '>' . esc_html( $this->modeLabel( $mode ) ) . '</option>';
+		}
+		echo '</select> <button class="button button-primary">' . esc_html__( 'Save firewall mode', 'aegivorn-security' ) . '</button></p></form></section>';
+		if ( ! $isAdvanced ) {
+			return;
+		}
 		echo '<section class="ag-panel ag-section-gap"><h2>' . esc_html__( 'Firewall rule shadow mode', 'aegivorn-security' ) . '</h2><p>' . esc_html__( 'Selected rules record matches in Balanced and Strict modes. Other matching rules can still block the request.', 'aegivorn-security' ) . '</p>';
 		$this->startForm( 'firewall_shadow', 'firewall' );
 		foreach ( Firewall::CONFIDENCE as $rule => $confidence ) {
-			echo '<p><label><input type="checkbox" name="' . esc_attr( 'shadow_' . $rule ) . '" value="1" ' . checked( in_array( $rule, $settings['firewall_shadow'], true ), true, false ) . '> <code>' . esc_html( $rule ) . '</code> · ' . esc_html( number_format_i18n( $confidence ) ) . '</label></p>';
+			echo '<p><label><input type="checkbox" name="' . esc_attr( 'shadow_' . $rule ) . '" value="1" ' . checked( in_array( $rule, $settings['firewall_shadow'], true ), true, false ) . '> <strong>' . esc_html( ReasonLabels::describe( $rule ) ) . '</strong> <small>(<code>' . esc_html( $rule ) . '</code> · ' . esc_html( number_format_i18n( $confidence ) ) . ')</small></label></p>';
 		}
 		echo '<p><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Apply the selected changes to firewall enforcement.', 'aegivorn-security' ) . '</label></p>';
 		echo '<button class="button button-primary">' . esc_html__( 'Save rule shadow settings', 'aegivorn-security' ) . '</button></form></section>';
@@ -868,7 +886,23 @@ final class Center {
 		}
 		echo '</select> <button class="button button-primary">' . esc_html__( 'Queue scan', 'aegivorn-security' ) . '</button></form>';
 		echo '<p>' . esc_html__( 'One active job is allowed per site. Jobs run through WordPress Cron or WP-CLI. An integrity baseline records local files and their hashes at scan time.', 'aegivorn-security' ) . '</p></section>';
+		$recentJobs = $this->jobs->recent();
+		$activeJob  = null;
+		foreach ( $recentJobs as $candidate ) {
+			if ( in_array( $candidate['status'], array( 'queued', 'running' ), true ) ) {
+				$activeJob = $candidate;
+				break;
+			}
+		}
+		if ( $activeJob !== null ) {
+			echo '<section class="ag-panel" data-ag-scan-autotick data-ajax-url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'aegivorn_scan_tick' ) ) . '">';
+			echo '<h3>' . esc_html__( 'Scan in progress', 'aegivorn-security' ) . '</h3>';
+			echo '<p data-ag-scan-status>' . esc_html( sprintf( /* translators: 1: processed count, 2: skipped count. */ __( 'Running scan batches automatically… Processed: %1$s · Skipped: %2$s', 'aegivorn-security' ), number_format_i18n( (int) $activeJob['processed'] ), number_format_i18n( (int) $activeJob['skipped'] ) ) ) . '</p>';
+			echo '</section>';
+		}
+		echo '<p title="' . esc_attr__( 'Manually process the next batch of files or records immediately instead of waiting for WP-Cron.', 'aegivorn-security' ) . '">';
 		$this->button( 'scan_tick', 'scans', __( 'Run one pending scan batch', 'aegivorn-security' ) );
+		echo '</p>';
 		echo '<section class="aegivorn-panel"><h3>' . esc_html__( 'Official WordPress core checksums', 'aegivorn-security' ) . '</h3>';
 		if ( $core ) {
 			echo '<p>' . esc_html( $core['release']['version'] . ' · ' . $core['release']['locale'] . ' · ' . gmdate( DATE_ATOM, $core['fetched'] ) ) . '</p>';
@@ -877,17 +911,19 @@ final class Center {
 		}
 		echo '<p><a class="button" href="' . esc_url( $this->url( 'network' ) ) . '">' . esc_html__( 'Manage checksum downloads', 'aegivorn-security' ) . '</a></p>';
 		echo '</section>';
-		echo '<section class="aegivorn-panel"><h3>' . esc_html__( 'Core and plugin file repair', 'aegivorn-security' ) . '</h3><p>' . esc_html__( 'Restore a modified core or WordPress.org plugin file after verifying its official checksum.', 'aegivorn-security' ) . '</p>';
-		$this->startForm( 'core_repair', 'scans' );
-		echo '<p><label>' . esc_html__( 'Core relative path', 'aegivorn-security' ) . ' <input name="relative_path" type="text" dir="ltr" maxlength="255" placeholder="wp-includes/version.php" required></label></p>';
-		echo '<p><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Replace core file after checksum verification.', 'aegivorn-security' ) . '</label></p><button class="button">' . esc_html__( 'Repair core file', 'aegivorn-security' ) . '</button></form>';
-		$this->startForm( 'plugin_repair', 'scans' );
-		echo '<p><label>' . esc_html__( 'Plugin slug', 'aegivorn-security' ) . ' <input name="plugin_slug" type="text" dir="ltr" maxlength="100" required></label> <label>' . esc_html__( 'Version', 'aegivorn-security' ) . ' <input name="plugin_version" type="text" dir="ltr" maxlength="32" required></label> <label>' . esc_html__( 'Relative path', 'aegivorn-security' ) . ' <input name="relative_path" type="text" dir="ltr" maxlength="255" required></label></p>';
-		echo '<p><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Replace plugin file after checksum verification.', 'aegivorn-security' ) . '</label></p><button class="button">' . esc_html__( 'Repair plugin file', 'aegivorn-security' ) . '</button></form></section>';
+		if ( Workspace::preferences()['ui_mode'] === 'advanced' ) {
+			echo '<section class="aegivorn-panel"><h3>' . esc_html__( 'Core and plugin file repair', 'aegivorn-security' ) . '</h3><p>' . esc_html__( 'Restore a modified core or WordPress.org plugin file after verifying its official checksum.', 'aegivorn-security' ) . '</p>';
+			$this->startForm( 'core_repair', 'scans' );
+			echo '<p><label>' . esc_html__( 'Core relative path', 'aegivorn-security' ) . ' <input name="relative_path" type="text" dir="ltr" maxlength="255" placeholder="wp-includes/version.php" required></label></p>';
+			echo '<p><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Replace core file after checksum verification.', 'aegivorn-security' ) . '</label></p><button class="button">' . esc_html__( 'Repair core file', 'aegivorn-security' ) . '</button></form>';
+			$this->startForm( 'plugin_repair', 'scans' );
+			echo '<p><label>' . esc_html__( 'Plugin slug', 'aegivorn-security' ) . ' <input name="plugin_slug" type="text" dir="ltr" maxlength="100" required></label> <label>' . esc_html__( 'Version', 'aegivorn-security' ) . ' <input name="plugin_version" type="text" dir="ltr" maxlength="32" required></label> <label>' . esc_html__( 'Relative path', 'aegivorn-security' ) . ' <input name="relative_path" type="text" dir="ltr" maxlength="255" required></label></p>';
+			echo '<p><label><input type="checkbox" name="confirm" value="1" required> ' . esc_html__( 'Replace plugin file after checksum verification.', 'aegivorn-security' ) . '</label></p><button class="button">' . esc_html__( 'Repair plugin file', 'aegivorn-security' ) . '</button></form></section>';
+		}
 		$this->tableStart( array( __( 'Scan', 'aegivorn-security' ), __( 'Status', 'aegivorn-security' ), __( 'Processed / skipped', 'aegivorn-security' ), __( 'Updated (UTC)', 'aegivorn-security' ), __( 'Actions', 'aegivorn-security' ) ) );
-		foreach ( $this->jobs->recent() as $row ) {
+		foreach ( $recentJobs as $row ) {
 			$id = (int) $row['id'];
-			echo '<tr><td><a href="' . esc_url( $this->url( 'scans', array( 'job' => $id ) ) ) . '">' . esc_html( '#' . $id . ' ' . $this->scanLabel( $row['kind'] ) ) . '</a></td><td>' . esc_html( $row['status'] ) . '</td><td>' . esc_html( $row['processed'] . ' / ' . $row['skipped'] ) . '</td><td>' . esc_html( gmdate( 'Y-m-d H:i', (int) $row['updated'] ) ) . '</td><td class="aegivorn-actions">';
+			echo '<tr><td><a href="' . esc_url( $this->url( 'scans', array( 'job' => $id ) ) ) . '">' . esc_html( '#' . $id . ' ' . $this->scanLabel( $row['kind'] ) ) . '</a></td><td>' . esc_html( ReasonLabels::jobStatus( (string) $row['status'] ) ) . '</td><td>' . esc_html( $row['processed'] . ' / ' . $row['skipped'] ) . '</td><td>' . esc_html( gmdate( 'Y-m-d H:i', (int) $row['updated'] ) ) . '</td><td class="aegivorn-actions">';
 			if ( in_array( $row['status'], array( 'queued', 'running', 'paused' ), true ) ) {
 				$this->button( $row['status'] === 'paused' ? 'resume' : 'pause', 'scans', $row['status'] === 'paused' ? __( 'Resume', 'aegivorn-security' ) : __( 'Pause', 'aegivorn-security' ), $id );
 				$this->button( 'cancel', 'scans', __( 'Cancel', 'aegivorn-security' ), $id );
@@ -1055,7 +1091,8 @@ final class Center {
 		$this->tableStart( array( __( 'Time (UTC)', 'aegivorn-security' ), __( 'Module', 'aegivorn-security' ), __( 'Reason', 'aegivorn-security' ), __( 'Severity', 'aegivorn-security' ), __( 'Outcome', 'aegivorn-security' ), __( 'Request reference', 'aegivorn-security' ) ) );
 		foreach ( $rows as $row ) {
 			$reference = ( $row['reference'] ?? '' ) ?: '—';
-			echo '<tr><td>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) $row['created'] ) ) . '</td><td>' . esc_html( $row['module'] ) . '</td><td><code>' . esc_html( $row['reason'] ) . '</code></td><td>' . esc_html( $row['severity'] ) . '</td><td>' . esc_html( $row['outcome'] ) . '</td><td><code dir="ltr">' . esc_html( $reference ) . '</code></td></tr>';
+			$reason    = (string) $row['reason'];
+			echo '<tr><td>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) $row['created'] ) ) . '</td><td>' . esc_html( $row['module'] ) . '</td><td><strong>' . esc_html( ReasonLabels::describe( $reason ) ) . '</strong><br><small><code>' . esc_html( $reason ) . '</code></small></td><td>' . esc_html( $row['severity'] ) . '</td><td>' . esc_html( $row['outcome'] ) . '</td><td><code dir="ltr">' . esc_html( $reference ) . '</code></td></tr>';
 		}
 		echo '</tbody></table></div>';
 	}
@@ -1313,6 +1350,26 @@ final class Center {
 			'Checkout Blocks, Classic Checkout and Store API registration' => $registration ? __( 'Account creation monitored after the fact', 'aegivorn-security' ) : __( 'Disabled', 'aegivorn-security' ),
 			'Other registration providers'                 => __( 'Provider compatibility unknown', 'aegivorn-security' ),
 			'Passkeys'                                     => ( Settings::get()['passkeys'] && Passkeys::available() ? __( 'Available', 'aegivorn-security' ) : __( 'Unavailable', 'aegivorn-security' ) ),
+		);
+	}
+
+	public function ajaxScanTick(): void {
+		if ( ! $this->allowed() ) {
+			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
+		}
+		check_ajax_referer( 'aegivorn_scan_tick', 'nonce' );
+		$progressed = $this->jobs->tick();
+		$recent     = $this->jobs->recent();
+		$latest     = $recent[0] ?? null;
+		$active     = is_array( $latest ) && in_array( $latest['status'], array( 'queued', 'running' ), true );
+		wp_send_json_success(
+			array(
+				'progressed' => $progressed,
+				'active'     => $active,
+				'processed'  => is_array( $latest ) ? (int) $latest['processed'] : 0,
+				'skipped'    => is_array( $latest ) ? (int) $latest['skipped'] : 0,
+				'status'     => is_array( $latest ) ? ReasonLabels::jobStatus( (string) $latest['status'] ) : '',
+			)
 		);
 	}
 

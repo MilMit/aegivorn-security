@@ -108,3 +108,185 @@ msgstr "Etkinlik günlüğü"
 msgid "Settings"
 msgstr "Ayarlar"
 
+msgid "Queue file, database and advisory scans and review the results."
+msgstr "Dosya, veritabanı ve güvenlik uyarı taramalarını sıraya alın ve sonuçları inceleyin."
+
+msgid "One active job is allowed per site. Jobs run through WordPress Cron or WP-CLI. An integrity baseline records local files and their hashes at scan time."
+msgstr "Site başına yalnızca bir aktif taramaya izin verilir. İşler WP-Cron veya WP-CLI üzerinden çalışır."
+
+msgid "Firewall events"
+msgstr "Güvenlik duvarı olayları"
+
+msgid "Compares up to 1,000 recorded firewall signals from the past seven days using the current rule shadow settings."
+msgstr "Son yedi güne ait en fazla 1.000 güvenlik duvarı sinyalini mevcut kurallarla karşılaştırır."
+
+msgid "No comparable firewall signals for this period."
+msgstr "Bu dönem için karşılaştırılabilir güvenlik duvarı sinyali yok."
+
+msgid "Core and plugin file repair"
+msgstr "Çekirdek ve eklenti dosya onarımı"
+
+msgid "Restore a modified core or WordPress.org plugin file after verifying its official checksum."
+msgstr "Resmi sağlama toplamı doğrulandıktan sonra değiştirilmiş çekirdek veya eklenti dosyasını geri yükleyin."
+
+msgid "Core relative path"
+msgstr "Çekirdek göreli yolu"
+
+msgid "Replace core file after checksum verification."
+msgstr "Sağlama toplamı doğrulamasından sonra çekirdek dosyayı değiştir."
+
+msgid "Repair core file"
+msgstr "Çekirdek dosyasını onar"
+
+msgid "Plugin slug"
+msgstr "Eklenti kısa adı (Slug)"
+
+msgid "Version"
+msgstr "Sürüm"
+
+msgid "Relative path"
+msgstr "Göreli yol"
+
+msgid "Replace plugin file after checksum verification."
+msgstr "Sağlama toplamı doğrulamasından sonra eklenti dosyasını değiştir."
+
+msgid "Repair plugin file"
+msgstr "Eklenti dosyasını onar"
+
+msgid "Early pre-bootstrap WAF"
+msgstr "Önyükleme Öncesi Erken WAF"
+
+msgid "Install the MU-Plugin loader to evaluate firewall rules before WordPress core loads."
+msgstr "WordPress çekirdeği yüklenmeden önce güvenlik duvarı kurallarını değerlendirmek için MU-Plugin yükleyicisini kurun."
+
+msgid "MU-Plugin early loader is installed and active before WordPress loads."
+msgstr "MU-Plugin erken yükleyicisi kurulu ve etkin."
+
+msgid "Modify the MU-Plugin early firewall loader."
+msgstr "MU-Plugin erken güvenlik duvarı yükleyicisini değiştir."
+
+msgid "Install early WAF loader"
+msgstr "Erken WAF yükleyicisini kur"
+
+msgid "Remove early WAF loader"
+msgstr "Erken WAF yükleyicisini kaldır"
+
+msgid "Optional php.ini / .user.ini pre-bootstrap directive:"
+msgstr "İsteğe bağlı php.ini / .user.ini önyükleme öncesi yönergesi:"
+
+msgid "Firewall protection mode"
+msgstr "Güvenlik duvarı koruma modu"
+
+msgid "Choose whether the firewall only logs suspicious requests or actively blocks them."
+msgstr "Güvenlik duvarının şüpheli istekleri yalnızca günlüğe kaydetmesini mi yoksa engellemesini mi istediğinizi seçin."
+
+msgid "Save firewall mode"
+msgstr "Güvenlik duvarı modunu kaydet"
+
+msgid "Scan in progress"
+msgstr "Tarama devam ediyor"
+
+msgid "Running scan batches automatically… Processed: %1$s · Skipped: %2$s"
+msgstr "Tarama grupları otomatik çalıştırılıyor… İşlenen: %1$s · Atlanan: %2$s"
+
+msgid "Manually process the next batch of files or records immediately instead of waiting for WP-Cron."
+msgstr "WP-Cron'u beklemeden bir sonraki dosya grubunu hemen işleyin."
+
+msgid "Plugin checksums and abandoned status"
+msgstr "Eklenti sağlama toplamları ve terk edilme durumu"
+
+msgid "Queued"
+msgstr "Sırada"
+
+msgid "Running"
+msgstr "Çalışıyor"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Completed"
+msgstr "Tamamlandı"
+
+msgid "Limited"
+msgstr "Sınırlı"
+
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+msgid "Failed"
+msgstr "Başarısız"
+
+msgid "Matched a temporary IP/path network block rule."
+msgstr "Geçici bir IP/yol ağ engelleme kuralıyla eşleşti."
+
+msgid "Request URL path exceeded the maximum allowed length (4096 bytes)."
+msgstr "İstek URL yolu izin verilen maksimum uzunluğu (4096 bayt) aştı."
+
+msgid "Attempted directory traversal (../) in the request URL path."
+msgstr "İstek URL yolunda dizin geçişi (../) girişimi."
+
+msgid "Attempted access to a sensitive file (.env, .git, wp-config backup)."
+msgstr "Hassas bir dosyaya (.env, .git, wp-config yedeği) erişim girişimi."
+
+msgid "Null byte or control character detected in the request path."
+msgstr "İstek yolunda boş bayt veya kontrol karakteri algılandı."
+
+msgid "Dangerous URI scheme (php:, phar:, data:, javascript:) in a URL parameter."
+msgstr "URL parametresinde tehlikeli URI şeması."
+
+msgid "Active HTML/script tag (<script>, <iframe>, <svg>) in a URL parameter."
+msgstr "URL parametresinde aktif HTML/komut dosyası etiketi."
+
+msgid "Directory traversal (../) detected inside a file or path parameter."
+msgstr "Dosya veya yol parametresi içinde dizin geçişi (../) algılandı."
+
+msgid "SQL injection pattern (UNION SELECT) detected in an ID parameter."
+msgstr "Kimlik parametresinde SQL enjeksiyonu deseni algılandı."
+
+msgid "Duplicate URL parameter (HTTP parameter pollution attempt)."
+msgstr "Yinelenen URL parametresi (HTTP parametre kirliliği girişimi)."
+
+msgid "SQL injection pattern detected in the request body."
+msgstr "İstek gövdesinde SQL enjeksiyonu deseni algılandı."
+
+msgid "Active HTML/XSS markup detected in the request body."
+msgstr "İstek gövdesinde aktif HTML/XSS işaretlemesi algılandı."
+
+msgid "PHP code or command execution pattern detected in the request body."
+msgstr "İstek gövdesinde PHP kodu veya komut yürütme deseni algılandı."
+
+msgid "Serialized PHP object injection pattern detected in the request body."
+msgstr "İstek gövdesinde serileştirilmiş PHP nesnesi enjeksiyonu deseni algılandı."
+
+msgid "Request originated from a country code listed in Blocked Countries."
+msgstr "İstek, Engellenen Ülkeler listesinde yer alan bir ülke kodundan geldi."
+
+msgid "Fake search engine bot User-Agent failed DNS verification."
+msgstr "Sahte arama motoru botu User-Agent'ı DNS doğrulamasından geçemedi."
+
+msgid "Too many failed login attempts from this IP address."
+msgstr "Bu IP adresinden çok fazla başarısız giriş denemesi."
+
+msgid "Too many password reset requests from this IP address."
+msgstr "Bu IP adresinden çok fazla şifre sıfırlama isteği."
+
+msgid "Repeated checkout submissions exceeded the rate limit."
+msgstr "Tekrarlanan ödeme gönderimleri hız sınırını aştı."
+
+msgid "Repeated file downloads exceeded the rate limit."
+msgstr "Tekrarlanan dosya indirmeleri hız sınırını aştı."
+
+msgid "User account was placed in quarantine and its sessions were revoked."
+msgstr "Kullanıcı hesabı karantinaya alındı ve oturumları iptal edildi."
+
+msgid "User account was released from quarantine."
+msgstr "Kullanıcı hesabı karantinadan çıkarıldı."
+
+msgid "All trusted 2FA devices were revoked for this account."
+msgstr "Bu hesap için tüm güvenilen 2FA cihazları iptal edildi."
+
+msgid "A modified WordPress core file was restored from official checksums."
+msgstr "Değiştirilmiş bir WordPress çekirdek dosyası resmi sağlama toplamlarından geri yüklendi."
+
+msgid "A modified plugin file was restored from official checksums."
+msgstr "Değiştirilmiş bir eklenti dosyası resmi sağlama toplamlarından geri yüklendi."

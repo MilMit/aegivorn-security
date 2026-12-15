@@ -1,5 +1,6 @@
 <?php
 
+use Aegivorn\Security\Admin\ReasonLabels;
 use Aegivorn\Security\Admin\SetupWizard;
 use Aegivorn\Security\Core\Policy;
 use Aegivorn\Security\Core\Settings;
@@ -366,5 +367,12 @@ final class SecurityTest extends TestCase {
 		self::assertTrue( FileInspector::phpIndicators( '<?php $_GET["fn"]($_POST["arg"]);' ) );
 		self::assertTrue( FileInspector::htmlIndicators( '<div style="display:none"><a href="https://spam.example">buy</a></div>' ) );
 		self::assertFalse( FileInspector::htmlIndicators( '<div class="card"><a href="https://example.com">link</a></div>' ) );
+	}
+
+	public function testReasonLabelsProvideHumanDescriptionsAndJobStatuses(): void {
+		self::assertStringContainsString( 'SQL', ReasonLabels::describe( 'waf_body_sqli' ) );
+		self::assertStringContainsString( 'network block rule', ReasonLabels::describe( 'waf_network_abc' ) );
+		self::assertSame( 'Queued', ReasonLabels::jobStatus( 'queued' ) );
+		self::assertSame( 'Completed', ReasonLabels::jobStatus( 'completed' ) );
 	}
 }

@@ -152,13 +152,19 @@ final class Workspace {
 				<div class="ag-site-chip"><span class="ag-site-indicator" aria-hidden="true"></span><span><strong><?php echo esc_html( $site ); ?></strong><small><?php echo esc_html( $status ); ?></small></span></div>
 				<nav class="ag-nav" aria-label="<?php esc_attr_e( 'Security Center sections', 'aegivorn-security' ); ?>">
 					<?php foreach ( self::groups() as $key => $label ) : ?>
+						<?php
+						$groupPages = array_filter(
+							$pages,
+							static fn ( array $entry, string $id ): bool => $entry[2] === $key && ( $prefs['ui_mode'] !== 'simple' || in_array( $id, self::SIMPLE_PAGES, true ) ),
+							ARRAY_FILTER_USE_BOTH
+						);
+						if ( ! $groupPages ) {
+							continue;
+						}
+						?>
 						<details class="ag-nav-group" open>
 							<summary><?php echo esc_html( $label ); ?><?php self::icon( 'chevron' ); ?></summary>
-							<?php foreach ( $pages as $id => $entry ) : ?>
-								<?php
-								if ( $entry[2] !== $key || ( $prefs['ui_mode'] === 'simple' && ! in_array( $id, self::SIMPLE_PAGES, true ) ) ) {
-									continue; }
-								?>
+							<?php foreach ( $groupPages as $id => $entry ) : ?>
 								<a href="<?php echo esc_url( self::url( $id ) ); ?>" title="<?php echo esc_attr( $entry[0] ); ?>" 
 								<?php
 								if ( $section === $id ) {
@@ -203,7 +209,7 @@ final class Workspace {
 									?>
 									<p><?php esc_html_e( 'No recent high-severity events.', 'aegivorn-security' ); ?></p><?php endif; ?>
 								<?php foreach ( $alerts as $alert ) : ?>
-									<p><a href="<?php echo esc_url( self::url( 'events', array( 'reason' => $alert['reason'] ) ) ); ?>"><?php echo esc_html( ucwords( str_replace( '_', ' ', $alert['reason'] ) ) ); ?></a></p>
+									<p><a href="<?php echo esc_url( self::url( 'events', array( 'reason' => $alert['reason'] ) ) ); ?>"><?php echo esc_html( ReasonLabels::describe( $alert['reason'] ) ); ?></a></p>
 								<?php endforeach; ?>
 								<a href="<?php echo esc_url( self::url( 'events' ) ); ?>"><?php esc_html_e( 'Activity log', 'aegivorn-security' ); ?></a>
 							</div>

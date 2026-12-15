@@ -108,3 +108,185 @@ msgstr "سجل النشاط"
 msgid "Settings"
 msgstr "الإعدادات"
 
+msgid "Queue file, database and advisory scans and review the results."
+msgstr "قم بجدولة فحوصات الملفات وقاعدة البيانات والاستشارات وراجع النتائج."
+
+msgid "One active job is allowed per site. Jobs run through WordPress Cron or WP-CLI. An integrity baseline records local files and their hashes at scan time."
+msgstr "يُسمح بعملية فحص نشطة واحدة لكل موقع. تعمل المهام عبر WP-Cron أو WP-CLI."
+
+msgid "Firewall events"
+msgstr "أحداث جدار الحماية"
+
+msgid "Compares up to 1,000 recorded firewall signals from the past seven days using the current rule shadow settings."
+msgstr "يقارن ما يصل إلى 1000 إشارة مسجلة لجدار الحماية خلال الأيام السبعة الماضية."
+
+msgid "No comparable firewall signals for this period."
+msgstr "لا توجد إشارات قابلة للمقارنة لجدار الحماية في هذه الفترة."
+
+msgid "Core and plugin file repair"
+msgstr "إصلاح ملفات النواة والإضافات"
+
+msgid "Restore a modified core or WordPress.org plugin file after verifying its official checksum."
+msgstr "استعادة ملف نواة أو إضافة معدّل بعد التحقق من التجزئة الرسمية."
+
+msgid "Core relative path"
+msgstr "المسار النسبي لملف النواة"
+
+msgid "Replace core file after checksum verification."
+msgstr "استبدال ملف النواة بعد التحقق من التجزئة."
+
+msgid "Repair core file"
+msgstr "إصلاح ملف النواة"
+
+msgid "Plugin slug"
+msgstr "معرف الإضافة (Slug)"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Relative path"
+msgstr "المسار النسبي"
+
+msgid "Replace plugin file after checksum verification."
+msgstr "استبدال ملف الإضافة بعد التحقق من التجزئة."
+
+msgid "Repair plugin file"
+msgstr "إصلاح ملف الإضافة"
+
+msgid "Early pre-bootstrap WAF"
+msgstr "جدار الحماية المبكر قبل التمهيد"
+
+msgid "Install the MU-Plugin loader to evaluate firewall rules before WordPress core loads."
+msgstr "قم بتثبيت محمل MU-Plugin لتقييم قواعد جدار الحماية قبل تحميل نواة ووردبريس."
+
+msgid "MU-Plugin early loader is installed and active before WordPress loads."
+msgstr "محمل MU-Plugin المبكر مثبت ونشط."
+
+msgid "Modify the MU-Plugin early firewall loader."
+msgstr "تعديل محمل جدار الحماية المبكر MU-Plugin."
+
+msgid "Install early WAF loader"
+msgstr "تثبيت محمل Early WAF"
+
+msgid "Remove early WAF loader"
+msgstr "إزالة محمل Early WAF"
+
+msgid "Optional php.ini / .user.ini pre-bootstrap directive:"
+msgstr "توجيه php.ini / .user.ini الاختياري قبل التمهيد:"
+
+msgid "Firewall protection mode"
+msgstr "وضع حماية جدار الحماية"
+
+msgid "Choose whether the firewall only logs suspicious requests or actively blocks them."
+msgstr "اختر ما إذا كان جدار الحماية يسجل الطلبات المشبوهة فقط أو يحظرها."
+
+msgid "Save firewall mode"
+msgstr "حفظ وضع جدار الحماية"
+
+msgid "Scan in progress"
+msgstr "الفحص قيد التنفيذ"
+
+msgid "Running scan batches automatically… Processed: %1$s · Skipped: %2$s"
+msgstr "يتم تشغيل دفعات الفحص تلقائياً… تمت معالجة: %1$s · تم تخطي: %2$s"
+
+msgid "Manually process the next batch of files or records immediately instead of waiting for WP-Cron."
+msgstr "معالجة الدفعة التالية فوراً بدلاً من انتظار WP-Cron."
+
+msgid "Plugin checksums and abandoned status"
+msgstr "تجزئة الإضافات وحالة الإهمال"
+
+msgid "Queued"
+msgstr "في الانتظار"
+
+msgid "Running"
+msgstr "قيد التشغيل"
+
+msgid "Paused"
+msgstr "متوقف مؤقتاً"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Limited"
+msgstr "محدود"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Matched a temporary IP/path network block rule."
+msgstr "تطابق مع قاعدة حظر مؤقتة لعنوان IP أو المسار."
+
+msgid "Request URL path exceeded the maximum allowed length (4096 bytes)."
+msgstr "تجاوز طول مسار URL الحد الأقصى المسموح به."
+
+msgid "Attempted directory traversal (../) in the request URL path."
+msgstr "محاولة اجتياز الدليل (../) في مسار الطلب."
+
+msgid "Attempted access to a sensitive file (.env, .git, wp-config backup)."
+msgstr "محاولة الوصول إلى ملف حساس (.env أو .git أو نسخة wp-config)."
+
+msgid "Null byte or control character detected in the request path."
+msgstr "تم اكتشاف حرف تحكم أو بايت فارغ في مسار الطلب."
+
+msgid "Dangerous URI scheme (php:, phar:, data:, javascript:) in a URL parameter."
+msgstr "مخطط URI خطير في معامل URL."
+
+msgid "Active HTML/script tag (<script>, <iframe>, <svg>) in a URL parameter."
+msgstr "وسم HTML/سكريبت نشط في معامل URL."
+
+msgid "Directory traversal (../) detected inside a file or path parameter."
+msgstr "تم اكتشاف اجتياز الدليل داخل معامل الملف أو المسار."
+
+msgid "SQL injection pattern (UNION SELECT) detected in an ID parameter."
+msgstr "تم اكتشاف نمط حقن SQL في معامل المعرّف."
+
+msgid "Duplicate URL parameter (HTTP parameter pollution attempt)."
+msgstr "معامل URL مكرر (محاولة تلويث المعاملات)."
+
+msgid "SQL injection pattern detected in the request body."
+msgstr "تم اكتشاف نمط حقن SQL في جسم الطلب."
+
+msgid "Active HTML/XSS markup detected in the request body."
+msgstr "تم اكتشاف علامات XSS/HTML نشطة في جسم الطلب."
+
+msgid "PHP code or command execution pattern detected in the request body."
+msgstr "تم اكتشاف نمط حقن كود PHP أو تنفيذ أوامر في جسم الطلب."
+
+msgid "Serialized PHP object injection pattern detected in the request body."
+msgstr "تم اكتشاف نمط حقن كائن PHP متسلسل في جسم الطلب."
+
+msgid "Request originated from a country code listed in Blocked Countries."
+msgstr "صدر الطلب من رمز دولة مدرج في الدول المحظورة."
+
+msgid "Fake search engine bot User-Agent failed DNS verification."
+msgstr "فشل وكيل مستخدم روبوت بحث مزيف في التحقق من DNS."
+
+msgid "Too many failed login attempts from this IP address."
+msgstr "محاولات تسجيل دخول فاشلة كثيرة جداً من عنوان IP هذا."
+
+msgid "Too many password reset requests from this IP address."
+msgstr "طلبات إعادة تعيين كلمة المرور كثيرة جداً من عنوان IP هذا."
+
+msgid "Repeated checkout submissions exceeded the rate limit."
+msgstr "تجاوزت عمليات إرسال الدفع المتكررة الحد المسموح."
+
+msgid "Repeated file downloads exceeded the rate limit."
+msgstr "تجاوزت التنزيلات المتكررة للملفات الحد المسموح."
+
+msgid "User account was placed in quarantine and its sessions were revoked."
+msgstr "تم وضع حساب المستخدم في الحجر وإلغاء جلساته."
+
+msgid "User account was released from quarantine."
+msgstr "تم تحرير حساب المستخدم من الحجر."
+
+msgid "All trusted 2FA devices were revoked for this account."
+msgstr "تم إلغاء جميع الأجهزة الموثوقة لهذا الحساب."
+
+msgid "A modified WordPress core file was restored from official checksums."
+msgstr "تمت استعادة ملف نواة ووردبريس معدّل من التجزئة الرسمية."
+
+msgid "A modified plugin file was restored from official checksums."
+msgstr "تمت استعادة ملف إضافة معدّل من التجزئة الرسمية."

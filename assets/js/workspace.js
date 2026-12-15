@@ -114,4 +114,30 @@
 			}
 		});
 	}
+	const scanAuto = workspace.querySelector('[data-ag-scan-autotick]');
+	if (scanAuto) {
+		const statusEl = scanAuto.querySelector('[data-ag-scan-status]');
+		const ajaxUrl = scanAuto.dataset.ajaxUrl;
+		const nonce = scanAuto.dataset.nonce;
+		const tick = async () => {
+			try {
+				const body = new URLSearchParams({ action: 'aegivorn_scan_tick', nonce });
+				const res = await fetch(ajaxUrl, { method: 'POST', body, credentials: 'same-origin' });
+				if (!res.ok) return;
+				const json = await res.json();
+				if (!json || !json.success || !json.data) return;
+				if (statusEl) {
+					statusEl.textContent = `${json.data.status}: ${json.data.processed} / ${json.data.skipped}`;
+				}
+				if (json.data.active) {
+					window.setTimeout(tick, 1000);
+				} else {
+					window.location.reload();
+				}
+			} catch {
+				// Leave manual button available if offline.
+			}
+		};
+		window.setTimeout(tick, 800);
+	}
 })();

@@ -1668,3 +1668,186 @@ msgstr "ایمن"
 
 msgid "Test first"
 msgstr "ابتدا تست شود"
+
+msgid "Queue file, database and advisory scans and review the results."
+msgstr "اسکن‌های فایل، پایگاه داده و آسیب‌پذیری‌ها را در صف قرار دهید و نتایج را بررسی کنید."
+
+msgid "One active job is allowed per site. Jobs run through WordPress Cron or WP-CLI. An integrity baseline records local files and their hashes at scan time."
+msgstr "در هر سایت فقط یک اسکن فعال مجاز است. کارها با WP-Cron یا WP-CLI اجرا می‌شوند. اسکن مبنا، هش فایل‌های فعلی را برای مقایسه بعدی ثبت می‌کند."
+
+msgid "Firewall events"
+msgstr "رویدادهای فایروال"
+
+msgid "Compares up to 1,000 recorded firewall signals from the past seven days using the current rule shadow settings."
+msgstr "تا ۱٬۰۰۰ سیگنال ثبت‌شده فایروال در ۷ روز گذشته را با تنظیمات فعلی پایش قوانین مقایسه می‌کند."
+
+msgid "No comparable firewall signals for this period."
+msgstr "در این بازه زمانی سیگنال قابل مقایسه‌ای برای فایروال ثبت نشده است."
+
+msgid "Core and plugin file repair"
+msgstr "تعمیر فایل‌های هسته و افزونه‌ها"
+
+msgid "Restore a modified core or WordPress.org plugin file after verifying its official checksum."
+msgstr "بازگردانی فایل دستکاری‌شده هسته وردپرس یا افزونه‌های مخزن پس از تایید هش رسمی."
+
+msgid "Core relative path"
+msgstr "مسیر نسبی فایل هسته"
+
+msgid "Replace core file after checksum verification."
+msgstr "جایگزینی فایل هسته پس از تایید هش رسمی."
+
+msgid "Repair core file"
+msgstr "تعمیر فایل هسته"
+
+msgid "Plugin slug"
+msgstr "نامک افزونه (Slug)"
+
+msgid "Version"
+msgstr "نسخه"
+
+msgid "Relative path"
+msgstr "مسیر نسبی فایل"
+
+msgid "Replace plugin file after checksum verification."
+msgstr "جایگزینی فایل افزونه پس از تایید هش رسمی."
+
+msgid "Repair plugin file"
+msgstr "تعمیر فایل افزونه"
+
+msgid "Early pre-bootstrap WAF"
+msgstr "فایروال پیش از بارگذاری هسته (Early WAF)"
+
+msgid "Install the MU-Plugin loader to evaluate firewall rules before WordPress core loads."
+msgstr "بارگذار MU-Plugin را نصب کنید تا قوانین فایروال پیش از بارگذاری کامل وردپرس بررسی شوند."
+
+msgid "MU-Plugin early loader is installed and active before WordPress loads."
+msgstr "بارگذار پیش از بارگذاری (MU-Plugin) نصب و فعال است."
+
+msgid "Modify the MU-Plugin early firewall loader."
+msgstr "تغییر وضعیت بارگذار MU-Plugin فایروال."
+
+msgid "Install early WAF loader"
+msgstr "نصب بارگذار Early WAF"
+
+msgid "Remove early WAF loader"
+msgstr "حذف بارگذار Early WAF"
+
+msgid "Optional php.ini / .user.ini pre-bootstrap directive:"
+msgstr "دستور اختیاری php.ini / .user.ini برای اجرای پیش از بوت‌استرپ:"
+
+msgid "Firewall protection mode"
+msgstr "حالت حفاظت فایروال"
+
+msgid "Choose whether the firewall only logs suspicious requests or actively blocks them."
+msgstr "تعیین کنید فایروال فقط درخواست‌های مشکوک را ثبت کند یا آن‌ها را مسدود نماید."
+
+msgid "Save firewall mode"
+msgstr "ذخیره حالت فایروال"
+
+msgid "Scan in progress"
+msgstr "اسکن در حال انجام است"
+
+msgid "Running scan batches automatically… Processed: %1$s · Skipped: %2$s"
+msgstr "در حال اجرای خودکار مراحل اسکن… پردازش‌شده: %1$s · ردشده: %2$s"
+
+msgid "Manually process the next batch of files or records immediately instead of waiting for WP-Cron."
+msgstr "بلافاصله نوبت بعدی فایل‌ها یا رکوردها را بدون انتظار برای WP-Cron پردازش کنید."
+
+msgid "Plugin checksums and abandoned status"
+msgstr "چک‌سام افزونه‌ها و وضعیت رهاشدگی"
+
+msgid "Queued"
+msgstr "در صف انتظار"
+
+msgid "Running"
+msgstr "در حال اجرا"
+
+msgid "Paused"
+msgstr "متوقف موقت"
+
+msgid "Completed"
+msgstr "تکمیل‌شده"
+
+msgid "Limited"
+msgstr "محدودشده (بودجه)"
+
+msgid "Cancelled"
+msgstr "لغوشده"
+
+msgid "Failed"
+msgstr "ناموفق"
+
+msgid "Matched a temporary IP/path network block rule."
+msgstr "تطابق با یک قانون مسدودسازی موقت IP/مسیر."
+
+msgid "Request URL path exceeded the maximum allowed length (4096 bytes)."
+msgstr "طول نشانی URL درخواست از حد مجاز (۴۰۹۶ بایت) بیشتر بود."
+
+msgid "Attempted directory traversal (../) in the request URL path."
+msgstr "تلاش برای پیمایش مسیرهای غیرمجاز (../) در نشانی درخواست."
+
+msgid "Attempted access to a sensitive file (.env, .git, wp-config backup)."
+msgstr "تلاش برای دسترسی به فایل‌های حساس (.env، .git یا بکاپ wp-config)."
+
+msgid "Null byte or control character detected in the request path."
+msgstr "کاراکتر کنترلی یا Null Byte در مسیر درخواست شناسایی شد."
+
+msgid "Dangerous URI scheme (php:, phar:, data:, javascript:) in a URL parameter."
+msgstr "طرح‌واره خطرناک (php:، phar:، data:، javascript:) در پارامتر URL."
+
+msgid "Active HTML/script tag (<script>, <iframe>, <svg>) in a URL parameter."
+msgstr "تگ فعال اسکریپت یا HTML (<script>، <iframe>، <svg>) در پارامتر URL."
+
+msgid "Directory traversal (../) detected inside a file or path parameter."
+msgstr "پیمایش غیرمجاز پوشه (../) داخل پارامتر فایل یا مسیر."
+
+msgid "SQL injection pattern (UNION SELECT) detected in an ID parameter."
+msgstr "الگوی تزریق SQL (UNION SELECT) در پارامتر شناسه."
+
+msgid "Duplicate URL parameter (HTTP parameter pollution attempt)."
+msgstr "تکرار پارامتر در URL (تلاش برای آلوده‌سازی پارامتر HTTP)."
+
+msgid "SQL injection pattern detected in the request body."
+msgstr "الگوی تزریق کد SQL در بدنه درخواست (POST)."
+
+msgid "Active HTML/XSS markup detected in the request body."
+msgstr "کد فعال XSS/HTML در بدنه درخواست شناسایی شد."
+
+msgid "PHP code or command execution pattern detected in the request body."
+msgstr "الگوی تزریق کد PHP یا اجرای دستور در بدنه درخواست."
+
+msgid "Serialized PHP object injection pattern detected in the request body."
+msgstr "الگوی تزریق شیء سریال‌سازی‌شده PHP در بدنه درخواست."
+
+msgid "Request originated from a country code listed in Blocked Countries."
+msgstr "درخواست از کشوری ارسال شده که در فهرست کشورهای مسدودشده قرار دارد."
+
+msgid "Fake search engine bot User-Agent failed DNS verification."
+msgstr "ربات جعلی موتور جستجو (User-Agent تقلبی) در تایید DNS رد شد."
+
+msgid "Too many failed login attempts from this IP address."
+msgstr "تلاش‌های ناموفق بیش از حد برای ورود از این نشانی IP."
+
+msgid "Too many password reset requests from this IP address."
+msgstr "درخواست‌های مکرر بیش از حد برای بازیابی رمز عبور از این IP."
+
+msgid "Repeated checkout submissions exceeded the rate limit."
+msgstr "ارسال مکرر فرم پرداخت از حد مجاز فراتر رفت."
+
+msgid "Repeated file downloads exceeded the rate limit."
+msgstr "تعداد دانلودهای مکرر فایل از حد مجاز فراتر رفت."
+
+msgid "User account was placed in quarantine and its sessions were revoked."
+msgstr "حساب کاربری قرنطینه و تمام نشست‌های فعال آن باطل شدند."
+
+msgid "User account was released from quarantine."
+msgstr "حساب کاربری از قرنطینه آزاد شد."
+
+msgid "All trusted 2FA devices were revoked for this account."
+msgstr "تمام دستگاه‌های مورد اعتماد 2FA برای این حساب لغو شدند."
+
+msgid "A modified WordPress core file was restored from official checksums."
+msgstr "یک فایل دستکاری‌شده هسته وردپرس از روی هش رسمی بازگردانی شد."
+
+msgid "A modified plugin file was restored from official checksums."
+msgstr "یک فایل دستکاری‌شده افزونه از روی هش رسمی بازگردانی شد."
