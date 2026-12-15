@@ -2,6 +2,11 @@
   "name": "aegivorn-security",
   "version": "1.0.0-beta.7",
   "private": true,
+  "homepage": "https://github.com/MilMit/aegivorn-security",
+  "author": {
+    "name": "MilMit",
+    "url": "https://github.com/MilMit"
+  },
   "scripts": {
     "build": "bash tools/build.sh"
   },

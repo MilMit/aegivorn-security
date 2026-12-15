@@ -2,7 +2,7 @@
 
 **Independent Protection. Complete Control.**
 
-Aegivorn Security is a self-hosted WordPress security plugin by MilMit. The 1.0.0-beta.7 build is available for staging evaluation.
+Aegivorn Security is a self-hosted WordPress security plugin by [MilMit](https://github.com/MilMit). The 1.0.0-beta.7 build is available for staging evaluation at [MilMit/aegivorn-security](https://github.com/MilMit/aegivorn-security).
 
 - [Installation and recovery in English](docs/installation.md)
 - [راهنمای نصب، استفاده و بازیابی](docs/fa.md)

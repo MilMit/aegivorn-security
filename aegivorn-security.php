@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: Aegivorn Security
+ * Plugin URI: https://github.com/MilMit/aegivorn-security
  * Description: Local security monitoring, account protection, and read-only security scans.
  * Version: 1.0.0-beta.7
  * Requires at least: 6.9
  * Requires PHP: 8.3
  * Author: MilMit
+ * Author URI: https://github.com/MilMit
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain: aegivorn-security
