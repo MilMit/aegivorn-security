@@ -98,18 +98,10 @@ final class PluginRepair {
 			);
 		}
 		$tmp = $targetDir . '/.aegivorn-repair-' . bin2hex( random_bytes( 6 ) ) . '.tmp';
-		if ( file_put_contents( $tmp, $bytes, LOCK_EX ) === false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Atomic plugin file repair staging.
+		if ( ! self::writeAtomic( $tmp, $targetFile, $bytes ) ) {
 			return array(
 				'ok'     => false,
 				'status' => 'write_failed',
-				'path'   => $clean,
-			);
-		}
-		if ( ! rename( $tmp, $targetFile ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic replacement after digest verification.
-			wp_delete_file( $tmp );
-			return array(
-				'ok'     => false,
-				'status' => 'replace_failed',
 				'path'   => $clean,
 			);
 		}
@@ -119,6 +111,24 @@ final class PluginRepair {
 			'status' => 'repaired',
 			'path'   => $clean,
 		);
+	}
+
+	private static function writeAtomic( string $tmp, string $target, string $bytes ): bool {
+		global $wp_filesystem;
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		if ( ! WP_Filesystem() || ! is_object( $wp_filesystem ) ) {
+			return false;
+		}
+		if ( ! $wp_filesystem->put_contents( $tmp, $bytes, defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644 ) ) {
+			return false;
+		}
+		if ( ! $wp_filesystem->move( $tmp, $target, true ) ) {
+			$wp_filesystem->delete( $tmp );
+			return false;
+		}
+		return true;
 	}
 
 	public static function verifyEntryDigests( string $bytes, mixed $entry ): bool {

@@ -18,10 +18,12 @@ parameters:
         -
             identifier: requireOnce.fileNotFound
             reportUnmatched: false
-            message: '#/(?:wp-admin/includes/(?:upgrade|plugin)|wp-login)\.php#'
+            message: '#/(?:wp-admin/includes/(?:upgrade|plugin|file)|wp-login)\.php#'
             paths:
                 - src/Database/Schema.php
                 - src/Scan/BatchScanner.php
+                - src/Scan/CoreRepair.php
+                - src/Scan/PluginRepair.php
                 - src/Admin/UpdateInventory.php
                 - src/Admin/ComponentInventory.php
                 - src/AdminShield/LoginRoute.php
