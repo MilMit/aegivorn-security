@@ -104,11 +104,37 @@
 		print.hidden = false;
 		print.addEventListener('click', () => window.print());
 	}
+	const tabsRoot = workspace.querySelector('[data-ag-tabs]');
+	let activeTab = 'firewall';
+	const syncTabs = (showAll = false) => {
+		if (!tabsRoot) return;
+		const buttons = Array.from(tabsRoot.querySelectorAll('[data-ag-tab]'));
+		const panels = Array.from(workspace.querySelectorAll('[data-ag-tab-panel]'));
+		for (const btn of buttons) {
+			btn.setAttribute('aria-selected', String(!showAll && btn.dataset.agTab === activeTab));
+		}
+		for (const panel of panels) {
+			panel.hidden = !showAll && panel.dataset.agTabPanel !== activeTab;
+		}
+	};
+	if (tabsRoot) {
+		syncTabs(false);
+		tabsRoot.addEventListener('click', (event) => {
+			const btn = event.target.closest('[data-ag-tab]');
+			if (!btn) return;
+			activeTab = btn.dataset.agTab;
+			syncTabs(false);
+		});
+	}
+
 	const settingsSearch = workspace.querySelector('[data-ag-settings-search]');
 	if (settingsSearch) {
 		const rows = Array.from(workspace.querySelectorAll('[data-ag-setting-row]'));
 		settingsSearch.addEventListener('input', () => {
 			const term = settingsSearch.value.trim().toLocaleLowerCase();
+			if (tabsRoot) {
+				syncTabs(term !== '');
+			}
 			for (const row of rows) {
 				row.hidden = term !== '' && !row.textContent.toLocaleLowerCase().includes(term);
 			}

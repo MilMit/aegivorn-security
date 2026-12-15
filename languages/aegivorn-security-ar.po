@@ -290,3 +290,18 @@ msgstr "تمت استعادة ملف نواة ووردبريس معدّل من �
 
 msgid "A modified plugin file was restored from official checksums."
 msgstr "تمت استعادة ملف إضافة معدّل من التجزئة الرسمية."
+
+msgid "Firewall & Network"
+msgstr "جدار الحماية والشبكة"
+
+msgid "Auth & Accounts"
+msgstr "المصادقة والحسابات"
+
+msgid "WooCommerce & Uploads"
+msgstr "ووكومرس والملفات المرفوعة"
+
+msgid "Scans & Alerts"
+msgstr "الفحوصات والتنبيهات"
+
+msgid "Appearance & Backup"
+msgstr "المظهر والنسخ الاحتياطي"

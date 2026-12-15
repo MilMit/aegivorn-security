@@ -1183,37 +1183,96 @@ final class Center {
 	}
 
 	private function settings( array $settings ): void {
-		$this->appearance();
-		$labels = array(
-			'firewall'                  => array( __( 'Firewall rules', 'aegivorn-security' ), __( 'Evaluates path and query rules on incoming requests.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'firewall_inspect_body'     => array( __( 'Inspect bounded request bodies (POST/PUT/PATCH)', 'aegivorn-security' ), __( 'Checks form and JSON payloads up to 64 KiB for SQLi, XSS, and PHP injection.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
-			'verify_crawlers'           => array( __( 'Verify search crawlers via DNS (FCrDNS)', 'aegivorn-security' ), __( 'Blocks spoofed Googlebot/Bingbot/Yandex User-Agents using reverse+forward DNS.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
-			'authentication'            => array( __( 'Password sign-in and reset rate limits', 'aegivorn-security' ), __( 'Throttles repeated failed logins and password reset bursts per IP.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'lockout_invalid_usernames' => array( __( 'Immediately lock out non-existent login usernames', 'aegivorn-security' ), __( 'Blocks the client IP for 15 minutes on login attempts with unknown usernames.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
-			'trusted_devices'           => array( __( 'Allow users to trust a browser for 30 days in 2FA', 'aegivorn-security' ), __( 'Issues a signed HttpOnly cookie bound to the browser after TOTP verification.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'passkeys'                  => array( __( 'Enable passkeys for eligible single-site HTTPS accounts', 'aegivorn-security' ), __( 'Allows WebAuthn biometric or hardware security key sign-in over HTTPS.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'registration_proof'        => array( __( 'Require local proof of work or an email code on registration forms', 'aegivorn-security' ), __( 'Blocks automated account spam using self-hosted ALTCHA or email OTP.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
-			'registration'              => array( __( 'Registration monitoring and rules', 'aegivorn-security' ), __( 'Scores new account signups for disposable emails and bot patterns.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'uploads'                   => array( __( 'Upload guard', 'aegivorn-security' ), __( 'Inspects uploaded files for disguised executables and active markup.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'download_guard'            => array( __( 'Rate-limit and harden WooCommerce file downloads', 'aegivorn-security' ), __( 'Prevents download abuse and adds nosniff/noindex headers.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'antispam'                  => array( __( 'Comment burst detection', 'aegivorn-security' ), __( 'Detects and limits rapid automated comment submissions.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'checkout_guard'            => array( __( 'Limit repeated checkout submissions (WooCommerce)', 'aegivorn-security' ), __( 'Prevents card-testing bursts on Classic Checkout and Store API.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
-			'commerce'                  => array( __( 'WooCommerce activity monitoring', 'aegivorn-security' ), __( 'Logs order, refund, and My Account security events.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'outbound'                  => array( __( 'Private destination monitoring for WordPress HTTP requests', 'aegivorn-security' ), __( 'Flags outbound WordPress HTTP requests targeting private/loopback IPs.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'monitor_404'               => array( __( 'Record repeated frontend 404 requests', 'aegivorn-security' ), __( 'Tracks scanners probing missing PHP or backup paths.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'hardening'                 => array( __( 'Response headers and XML-RPC pingback restriction', 'aegivorn-security' ), __( 'Adds security headers and disables XML-RPC pingbacks.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'alerts'                    => array( __( 'Send critical activity counts to the WordPress administration email', 'aegivorn-security' ), __( 'Sends periodic summaries when high-severity events occur.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
-			'delete_data'               => array( __( 'Delete Aegivorn data, including encrypted quarantine, when uninstalling', 'aegivorn-security' ), __( 'Permanently removes all plugin tables and settings on uninstall.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+		$tabs         = array(
+			'firewall'   => __( 'Firewall & Network', 'aegivorn-security' ),
+			'auth'       => __( 'Auth & Accounts', 'aegivorn-security' ),
+			'commerce'   => __( 'WooCommerce & Uploads', 'aegivorn-security' ),
+			'scans'      => __( 'Scans & Alerts', 'aegivorn-security' ),
+			'appearance' => __( 'Appearance & Backup', 'aegivorn-security' ),
 		);
-		echo '<section class="aegivorn-panel">';
+		$labels       = array(
+			'firewall'                  => array( 'firewall', __( 'Firewall rules', 'aegivorn-security' ), __( 'Evaluates path and query rules on incoming requests.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'firewall_inspect_body'     => array( 'firewall', __( 'Inspect bounded request bodies (POST/PUT/PATCH)', 'aegivorn-security' ), __( 'Checks form and JSON payloads up to 64 KiB for SQLi, XSS, and PHP injection.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'verify_crawlers'           => array( 'firewall', __( 'Verify search crawlers via DNS (FCrDNS)', 'aegivorn-security' ), __( 'Blocks spoofed Googlebot/Bingbot/Yandex User-Agents using reverse+forward DNS.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'authentication'            => array( 'auth', __( 'Password sign-in and reset rate limits', 'aegivorn-security' ), __( 'Throttles repeated failed logins and password reset bursts per IP.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'lockout_invalid_usernames' => array( 'auth', __( 'Immediately lock out non-existent login usernames', 'aegivorn-security' ), __( 'Blocks the client IP for 15 minutes on login attempts with unknown usernames.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'trusted_devices'           => array( 'auth', __( 'Allow users to trust a browser for 30 days in 2FA', 'aegivorn-security' ), __( 'Issues a signed HttpOnly cookie bound to the browser after TOTP verification.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'passkeys'                  => array( 'auth', __( 'Enable passkeys for eligible single-site HTTPS accounts', 'aegivorn-security' ), __( 'Allows WebAuthn biometric or hardware security key sign-in over HTTPS.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'registration_proof'        => array( 'auth', __( 'Require local proof of work or an email code on registration forms', 'aegivorn-security' ), __( 'Blocks automated account spam using self-hosted ALTCHA or email OTP.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'registration'              => array( 'auth', __( 'Registration monitoring and rules', 'aegivorn-security' ), __( 'Scores new account signups for disposable emails and bot patterns.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'uploads'                   => array( 'commerce', __( 'Upload guard', 'aegivorn-security' ), __( 'Inspects uploaded files for disguised executables and active markup.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'download_guard'            => array( 'commerce', __( 'Rate-limit and harden WooCommerce file downloads', 'aegivorn-security' ), __( 'Prevents download abuse and adds nosniff/noindex headers.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'checkout_guard'            => array( 'commerce', __( 'Limit repeated checkout submissions (WooCommerce)', 'aegivorn-security' ), __( 'Prevents card-testing bursts on Classic Checkout and Store API.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'commerce'                  => array( 'commerce', __( 'WooCommerce activity monitoring', 'aegivorn-security' ), __( 'Logs order, refund, and My Account security events.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'antispam'                  => array( 'commerce', __( 'Comment burst detection', 'aegivorn-security' ), __( 'Detects and limits rapid automated comment submissions.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'outbound'                  => array( 'scans', __( 'Private destination monitoring for WordPress HTTP requests', 'aegivorn-security' ), __( 'Flags outbound WordPress HTTP requests targeting private/loopback IPs.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'monitor_404'               => array( 'scans', __( 'Record repeated frontend 404 requests', 'aegivorn-security' ), __( 'Tracks scanners probing missing PHP or backup paths.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'hardening'                 => array( 'scans', __( 'Response headers and XML-RPC pingback restriction', 'aegivorn-security' ), __( 'Adds security headers and disables XML-RPC pingbacks.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'alerts'                    => array( 'scans', __( 'Send critical activity counts to the WordPress administration email', 'aegivorn-security' ), __( 'Sends periodic summaries when high-severity events occur.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'delete_data'               => array( 'scans', __( 'Delete Aegivorn data, including encrypted quarantine, when uninstalling', 'aegivorn-security' ), __( 'Permanently removes all plugin tables and settings on uninstall.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+		);
+		$renderChecks = static function ( string $group ) use ( $labels, $settings ): void {
+			foreach ( $labels as $key => [$tabKey, $label, $help, $risk] ) {
+				if ( $tabKey !== $group ) {
+					continue;
+				}
+				echo '<p class="ag-setting-item" data-ag-setting-row><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( $settings[ $key ], true, false ) . '> <strong>' . esc_html( $label ) . '</strong></label><br><small>[' . esc_html( $risk ) . '] — ' . esc_html( $help ) . '</small></p>';
+			}
+		};
+
+		echo '<div class="ag-tabs" role="tablist" data-ag-tabs>';
+		foreach ( $tabs as $id => $title ) {
+			echo '<button type="button" class="ag-tab" role="tab" aria-selected="' . ( $id === 'firewall' ? 'true' : 'false' ) . '" data-ag-tab="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</button>';
+		}
+		echo '</div>';
 		echo '<p><label for="ag-settings-search"><strong>' . esc_html__( 'Search all settings', 'aegivorn-security' ) . '</strong></label><br><input id="ag-settings-search" class="regular-text" type="search" data-ag-settings-search placeholder="' . esc_attr__( 'Filter settings by keyword…', 'aegivorn-security' ) . '"></p>';
+
 		$this->startForm( 'save', 'settings' );
-		echo '<p><label for="aegivorn-mode">' . esc_html__( 'Protection mode', 'aegivorn-security' ) . '</label> <select name="mode" id="aegivorn-mode">';
+
+		echo '<section class="aegivorn-panel ag-tab-panel" data-ag-tab-panel="firewall"><h3>' . esc_html( $tabs['firewall'] ) . '</h3>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="aegivorn-mode"><strong>' . esc_html__( 'Protection mode', 'aegivorn-security' ) . '</strong></label> <select name="mode" id="aegivorn-mode">';
 		foreach ( array( 'monitor', 'learning', 'balanced', 'strict', 'custom', 'disabled' ) as $mode ) {
 			echo '<option value="' . esc_attr( $mode ) . '" ' . selected( $settings['mode'], $mode, false ) . '>' . esc_html( $this->modeLabel( $mode ) ) . '</option>';
 		}
-		echo '</select></p><p><label for="aegivorn-retention">' . esc_html__( 'Log and scan retention in days', 'aegivorn-security' ) . '</label> <input type="number" id="aegivorn-retention" name="retention" min="7" max="90" value="' . esc_attr( (string) $settings['retention'] ) . '"></p>';
-		echo '<p><label for="ag-scan-profile">' . esc_html__( 'Scan worker profile', 'aegivorn-security' ) . '</label> <select name="scan_profile" id="ag-scan-profile">';
+		echo '</select></p>';
+		$renderChecks( 'firewall' );
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-traffic-mode"><strong>' . esc_html__( 'Traffic recording mode', 'aegivorn-security' ) . '</strong></label> <select id="ag-traffic-mode" name="traffic_mode">';
+		foreach ( array(
+			'sampled' => __( 'Sampled (25%)', 'aegivorn-security' ),
+			'full'    => __( 'Full (100%)', 'aegivorn-security' ),
+			'off'     => __( 'Off', 'aegivorn-security' ),
+		) as $val => $lbl ) {
+			echo '<option value="' . esc_attr( $val ) . '" ' . selected( $settings['traffic_mode'], $val, false ) . '>' . esc_html( $lbl ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-proxy-header"><strong>' . esc_html__( 'Trusted proxy IP header', 'aegivorn-security' ) . '</strong></label> <select id="ag-proxy-header" name="trusted_proxy_header">';
+		foreach ( array( 'X-Forwarded-For', 'CF-Connecting-IP', 'X-Real-IP', 'True-Client-IP' ) as $hdr ) {
+			echo '<option value="' . esc_attr( $hdr ) . '" ' . selected( $settings['trusted_proxy_header'], $hdr, false ) . '>' . esc_html( $hdr ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-trusted-proxies"><strong>' . esc_html__( 'Trusted proxy CIDRs (one per line)', 'aegivorn-security' ) . '</strong></label><br><textarea class="large-text code" id="ag-trusted-proxies" name="trusted_proxies" rows="2" dir="ltr">' . esc_textarea( (string) $settings['trusted_proxies'] ) . '</textarea></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-country-header"><strong>' . esc_html__( 'Country header (requires trusted proxy)', 'aegivorn-security' ) . '</strong></label> <select id="ag-country-header" name="country_header">';
+		foreach ( CountryPolicy::HEADERS as $ch ) {
+			echo '<option value="' . esc_attr( $ch ) . '" ' . selected( $settings['country_header'], $ch, false ) . '>' . esc_html( $ch ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-blocked-countries"><strong>' . esc_html__( 'Blocked country ISO codes (comma-separated, e.g. XX,YY)', 'aegivorn-security' ) . '</strong></label><br><input class="regular-text code" id="ag-blocked-countries" name="blocked_countries" type="text" dir="ltr" value="' . esc_attr( (string) $settings['blocked_countries'] ) . '"></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-fw-exceptions"><strong>' . esc_html__( 'Firewall path/rule exceptions (one per line: /path or /path|rule)', 'aegivorn-security' ) . '</strong></label><br><textarea class="large-text code" id="ag-fw-exceptions" name="firewall_exceptions" rows="2" dir="ltr">' . esc_textarea( (string) $settings['firewall_exceptions'] ) . '</textarea></p>';
+		echo '</section>';
+
+		echo '<section class="aegivorn-panel ag-tab-panel" data-ag-tab-panel="auth"><h3>' . esc_html( $tabs['auth'] ) . '</h3>';
+		$renderChecks( 'auth' );
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-2fa-roles"><strong>' . esc_html__( 'Enforce 2FA for roles (comma-separated, e.g. administrator,editor)', 'aegivorn-security' ) . '</strong></label><br><input class="regular-text code" id="ag-2fa-roles" name="enforce_2fa_roles" type="text" dir="ltr" value="' . esc_attr( (string) $settings['enforce_2fa_roles'] ) . '"></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-2fa-grace"><strong>' . esc_html__( '2FA enforcement grace period (days, 0–30)', 'aegivorn-security' ) . '</strong></label> <input id="ag-2fa-grace" name="enforce_2fa_grace_days" type="number" min="0" max="30" value="' . esc_attr( (string) $settings['enforce_2fa_grace_days'] ) . '"></p>';
+		echo '</section>';
+
+		echo '<section class="aegivorn-panel ag-tab-panel" data-ag-tab-panel="commerce"><h3>' . esc_html( $tabs['commerce'] ) . '</h3>';
+		$renderChecks( 'commerce' );
+		echo '</section>';
+
+		echo '<section class="aegivorn-panel ag-tab-panel" data-ag-tab-panel="scans"><h3>' . esc_html( $tabs['scans'] ) . '</h3>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="aegivorn-retention"><strong>' . esc_html__( 'Log and scan retention in days', 'aegivorn-security' ) . '</strong></label> <input type="number" id="aegivorn-retention" name="retention" min="7" max="90" value="' . esc_attr( (string) $settings['retention'] ) . '"></p>';
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-scan-profile"><strong>' . esc_html__( 'Scan worker profile', 'aegivorn-security' ) . '</strong></label> <select name="scan_profile" id="ag-scan-profile">';
 		$profiles = array(
 			'adaptive' => __( 'Adaptive', 'aegivorn-security' ),
 			'low'      => __( 'Low resource', 'aegivorn-security' ),
@@ -1224,35 +1283,14 @@ final class Center {
 			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $settings['scan_profile'], $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select></p>';
-		foreach ( $labels as $key => [$label, $help, $risk] ) {
-			echo '<p data-ag-setting-row><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( $settings[ $key ], true, false ) . '> <strong>' . esc_html( $label ) . '</strong></label> <small>[' . esc_html( $risk ) . '] — ' . esc_html( $help ) . '</small></p>';
-		}
-		echo '<p><label for="ag-traffic-mode">' . esc_html__( 'Traffic recording mode', 'aegivorn-security' ) . '</label> <select id="ag-traffic-mode" name="traffic_mode">';
-		foreach ( array(
-			'sampled' => __( 'Sampled (25%)', 'aegivorn-security' ),
-			'full'    => __( 'Full (100%)', 'aegivorn-security' ),
-			'off'     => __( 'Off', 'aegivorn-security' ),
-		) as $val => $lbl ) {
-			echo '<option value="' . esc_attr( $val ) . '" ' . selected( $settings['traffic_mode'], $val, false ) . '>' . esc_html( $lbl ) . '</option>';
-		}
-		echo '</select></p>';
-		echo '<p><label for="ag-proxy-header">' . esc_html__( 'Trusted proxy IP header', 'aegivorn-security' ) . '</label> <select id="ag-proxy-header" name="trusted_proxy_header">';
-		foreach ( array( 'X-Forwarded-For', 'CF-Connecting-IP', 'X-Real-IP', 'True-Client-IP' ) as $hdr ) {
-			echo '<option value="' . esc_attr( $hdr ) . '" ' . selected( $settings['trusted_proxy_header'], $hdr, false ) . '>' . esc_html( $hdr ) . '</option>';
-		}
-		echo '</select></p>';
-		echo '<p><label for="ag-trusted-proxies">' . esc_html__( 'Trusted proxy CIDRs (one per line)', 'aegivorn-security' ) . '</label><br><textarea class="large-text code" id="ag-trusted-proxies" name="trusted_proxies" rows="2" dir="ltr">' . esc_textarea( (string) $settings['trusted_proxies'] ) . '</textarea></p>';
-		echo '<p><label for="ag-country-header">' . esc_html__( 'Country header (requires trusted proxy)', 'aegivorn-security' ) . '</label> <select id="ag-country-header" name="country_header">';
-		foreach ( CountryPolicy::HEADERS as $ch ) {
-			echo '<option value="' . esc_attr( $ch ) . '" ' . selected( $settings['country_header'], $ch, false ) . '>' . esc_html( $ch ) . '</option>';
-		}
-		echo '</select></p>';
-		echo '<p><label for="ag-blocked-countries">' . esc_html__( 'Blocked country ISO codes (comma-separated, e.g. XX,YY)', 'aegivorn-security' ) . '</label><br><input class="regular-text code" id="ag-blocked-countries" name="blocked_countries" type="text" dir="ltr" value="' . esc_attr( (string) $settings['blocked_countries'] ) . '"></p>';
-		echo '<p data-ag-setting-row><label for="ag-fw-exceptions">' . esc_html__( 'Firewall path/rule exceptions (one per line: /path or /path|rule)', 'aegivorn-security' ) . '</label><br><textarea class="large-text code" id="ag-fw-exceptions" name="firewall_exceptions" rows="2" dir="ltr">' . esc_textarea( (string) $settings['firewall_exceptions'] ) . '</textarea></p>';
-		echo '<p data-ag-setting-row><label for="ag-2fa-roles">' . esc_html__( 'Enforce 2FA for roles (comma-separated, e.g. administrator,editor)', 'aegivorn-security' ) . '</label><br><input class="regular-text code" id="ag-2fa-roles" name="enforce_2fa_roles" type="text" dir="ltr" value="' . esc_attr( (string) $settings['enforce_2fa_roles'] ) . '"></p>';
-		echo '<p data-ag-setting-row><label for="ag-2fa-grace">' . esc_html__( '2FA enforcement grace period (days, 0–30)', 'aegivorn-security' ) . '</label> <input id="ag-2fa-grace" name="enforce_2fa_grace_days" type="number" min="0" max="30" value="' . esc_attr( (string) $settings['enforce_2fa_grace_days'] ) . '"></p>';
-		echo '<p data-ag-setting-row><label for="ag-webhook-url">' . esc_html__( 'Alert webhook URL (HTTPS only, Slack/Telegram/custom)', 'aegivorn-security' ) . '</label><br><input class="regular-text code" id="ag-webhook-url" name="alert_webhook_url" type="url" dir="ltr" value="' . esc_attr( (string) $settings['alert_webhook_url'] ) . '"></p>';
-		echo '<button class="button button-primary">' . esc_html__( 'Save settings', 'aegivorn-security' ) . '</button></form></section>';
+		$renderChecks( 'scans' );
+		echo '<p class="ag-setting-item" data-ag-setting-row><label for="ag-webhook-url"><strong>' . esc_html__( 'Alert webhook URL (HTTPS only, Slack/Telegram/custom)', 'aegivorn-security' ) . '</strong></label><br><input class="regular-text code" id="ag-webhook-url" name="alert_webhook_url" type="url" dir="ltr" value="' . esc_attr( (string) $settings['alert_webhook_url'] ) . '"></p>';
+		echo '</section>';
+
+		echo '<p><button class="button button-primary">' . esc_html__( 'Save settings', 'aegivorn-security' ) . '</button></p></form>';
+
+		echo '<div class="ag-tab-panel" data-ag-tab-panel="appearance">';
+		$this->appearance();
 		echo '<section class="aegivorn-panel"><h3>' . esc_html__( 'Configuration and sessions', 'aegivorn-security' ) . '</h3>';
 		$this->button( 'export_settings', 'settings', __( 'Export settings', 'aegivorn-security' ) );
 		$this->startForm( 'import_settings', 'settings' );
@@ -1268,7 +1306,7 @@ final class Center {
 			$this->button( 'lockdown', 'settings', __( 'Pause public registration for one hour', 'aegivorn-security' ), 0, __( 'Pause WordPress and WooCommerce My Account registration. Checkout keeps operating.', 'aegivorn-security' ) );
 		}
 		$this->button( 'revoke', 'settings', __( 'Revoke other sessions', 'aegivorn-security' ), 0, __( 'Sign out my other WordPress sessions.', 'aegivorn-security' ) );
-		echo '</section>';
+		echo '</section></div>';
 	}
 
 	private function appearance(): void {

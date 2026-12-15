@@ -2436,3 +2436,18 @@ msgstr "تایید ثبت‌نام وردپرس"
 
 msgid "WordPress upload and sideload prefilters."
 msgstr "پیش‌فیلترهای آپلود و انتقال فایل وردپرس."
+
+msgid "Firewall & Network"
+msgstr "فایروال و شبکه"
+
+msgid "Auth & Accounts"
+msgstr "ورود، 2FA و حساب‌ها"
+
+msgid "WooCommerce & Uploads"
+msgstr "ووکامرس و آپلودها"
+
+msgid "Scans & Alerts"
+msgstr "اسکن‌ها، هشدارها و نگهداری"
+
+msgid "Appearance & Backup"
+msgstr "ظاهر، زبان و پشتیبان‌گیری"

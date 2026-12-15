@@ -704,3 +704,9 @@ body.aegivorn-full #wpbody-content > .update-nag { display: block; margin: 0; bo
 @media (max-width: 700px) {
 	.ag-chart { gap: 2px; grid-auto-columns: minmax(4px, 1fr); }
 }
+.ag-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; border-bottom: 1px solid var(--ag-border); padding-bottom: 10px; }
+.ag-tab { appearance: none; border: 1px solid var(--ag-border); background: var(--ag-surface); color: inherit; padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; }
+.ag-tab[aria-selected="true"] { background: var(--ag-primary); color: #fff; border-color: var(--ag-primary); }
+.ag-tab-panel[hidden] { display: none; }
+.ag-setting-item { padding: 8px 0; border-bottom: 1px solid var(--ag-border); margin: 0; }
+.ag-setting-item:last-of-type { border-bottom: 0; }

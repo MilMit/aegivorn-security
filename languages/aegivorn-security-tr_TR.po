@@ -290,3 +290,18 @@ msgstr "Değiştirilmiş bir WordPress çekirdek dosyası resmi sağlama toplaml
 
 msgid "A modified plugin file was restored from official checksums."
 msgstr "Değiştirilmiş bir eklenti dosyası resmi sağlama toplamlarından geri yüklendi."
+
+msgid "Firewall & Network"
+msgstr "Güvenlik Duvarı ve Ağ"
+
+msgid "Auth & Accounts"
+msgstr "Kimlik Doğrulama ve Hesaplar"
+
+msgid "WooCommerce & Uploads"
+msgstr "WooCommerce ve Yüklemeler"
+
+msgid "Scans & Alerts"
+msgstr "Taramalar ve Uyarılar"
+
+msgid "Appearance & Backup"
+msgstr "Görünüm ve Yedekleme"
