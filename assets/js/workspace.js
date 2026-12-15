@@ -104,4 +104,14 @@
 		print.hidden = false;
 		print.addEventListener('click', () => window.print());
 	}
+	const settingsSearch = workspace.querySelector('[data-ag-settings-search]');
+	if (settingsSearch) {
+		const rows = Array.from(workspace.querySelectorAll('[data-ag-setting-row]'));
+		settingsSearch.addEventListener('input', () => {
+			const term = settingsSearch.value.trim().toLocaleLowerCase();
+			for (const row of rows) {
+				row.hidden = term !== '' && !row.textContent.toLocaleLowerCase().includes(term);
+			}
+		});
+	}
 })();

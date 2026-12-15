@@ -1,5 +1,6 @@
 <?php
 
+use Aegivorn\Security\Admin\SetupWizard;
 use Aegivorn\Security\Core\Policy;
 use Aegivorn\Security\Core\Settings;
 use Aegivorn\Security\Crypto\Totp;
@@ -308,5 +309,22 @@ final class SecurityTest extends TestCase {
 		self::assertTrue( PluginRepair::verifyEntryDigests( 'abc', array( 'sha256' => hash( 'sha256', 'abc' ) ) ) );
 		self::assertTrue( PluginRepair::verifyEntryDigests( 'abc', array( 'md5' => array( md5( 'other' ), md5( 'abc' ) ) ) ) );
 		self::assertFalse( PluginRepair::verifyEntryDigests( 'abc', array( 'md5' => str_repeat( '0', 32 ) ) ) );
+	}
+
+	public function testSetupWizardPresetsConfigureExpectedProtectionModes(): void {
+		$safe = SetupWizard::presetSettings( 'safe', 'blog', Settings::DEFAULTS );
+		self::assertSame( 'monitor', $safe['mode'] );
+		self::assertFalse( $safe['firewall_inspect_body'] );
+
+		$balanced = SetupWizard::presetSettings( 'balanced', 'commerce', Settings::DEFAULTS );
+		self::assertSame( 'balanced', $balanced['mode'] );
+		self::assertTrue( $balanced['trusted_devices'] );
+		self::assertTrue( $balanced['checkout_guard'] );
+		self::assertTrue( $balanced['download_guard'] );
+
+		$strict = SetupWizard::presetSettings( 'strict', 'blog', Settings::DEFAULTS );
+		self::assertSame( 'strict', $strict['mode'] );
+		self::assertTrue( $strict['firewall_inspect_body'] );
+		self::assertTrue( $strict['monitor_404'] );
 	}
 }

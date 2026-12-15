@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aegivorn Security 1.0.0-beta.7\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Easy setup"
+msgstr "الإعداد السهل"
+
+msgid "Guided 4-step configuration for site type, language, and protection preset."
+msgstr "إعداد موجّه من 4 خطوات لنوع الموقع واللغة ومستوى الحماية."
+
+msgid "Easy 4-Step Security Setup"
+msgstr "الإعداد الأمني السهل في 4 خطوات"
+
+msgid "Configure Aegivorn Security in under two minutes using a safe preset tailored to your site. You can switch to Advanced Mode at any time to adjust every setting individually."
+msgstr "قم بتهيئة Aegivorn Security في أقل من دقيقتين باستخدام إعداد مسبق آمن مخصص لموقعك. يمكنك التبديل إلى الوضع المتقدم في أي وقت."
+
+msgid "Step 1: Site Type & Panel Language"
+msgstr "الخطوة 1: نوع الموقع ولغة اللوحة"
+
+msgid "What kind of site is this?"
+msgstr "ما نوع هذا الموقع؟"
+
+msgid "Blog, portfolio, or business site"
+msgstr "مدونة أو موقع تعريفي أو شركة"
+
+msgid "WooCommerce online store"
+msgstr "متجر ووكومرس الإلكتروني"
+
+msgid "Site behind Cloudflare / Reverse Proxy / CDN"
+msgstr "موقع خلف Cloudflare أو وكيل عكسي أو CDN"
+
+msgid "Preferred Security Center language"
+msgstr "اللغة المفضلة لمركز الأمان"
+
+msgid "Step 2: Choose Your Protection Level"
+msgstr "الخطوة 2: اختر مستوى الحماية"
+
+msgid "Safe Start (Recommended)"
+msgstr "بدء آمن (موصى به)"
+
+msgid "Balanced Protection"
+msgstr "حماية متوازنة"
+
+msgid "Maximum Security"
+msgstr "أقصى درجات الأمان"
+
+msgid "Step 3: Network, Environment & Emergency Recovery"
+msgstr "الخطوة 3: الشبكة والبيئة والاسترداد الطارئ"
+
+msgid "Step 4: Initial Scan & Finish"
+msgstr "الخطوة 4: الفحص الأولي والإنهاء"
+
+msgid "Queue an initial file integrity baseline scan after saving"
+msgstr "جدولة فحص أساسي لسلامة الملفات بعد الحفظ"
+
+msgid "Start in Simple Mode (recommended for non-technical users)"
+msgstr "البدء في الوضع البسيط (موصى به للمستخدمين غير التقنيين)"
+
+msgid "Apply Setup & Open Dashboard"
+msgstr "تطبيق الإعداد وفتح لوحة التحكم"
+
+msgid "Skip for now"
+msgstr "تخطي الآن"
+
+msgid "Advanced mode (All tools)"
+msgstr "الوضع المتقدم (جميع الأدوات)"
+
+msgid "Simple mode"
+msgstr "الوضع البسيط"
+
+msgid "Quick Start: Easy Setup Wizard"
+msgstr "البدء السريع: معالج الإعداد السهل"
+
+msgid "Launch Easy Setup"
+msgstr "بدء الإعداد السهل"
+
+msgid "Panel language"
+msgstr "لغة اللوحة"
+
+msgid "Search all settings"
+msgstr "البحث في جميع الإعدادات"
+
+msgid "Filter settings by keyword…"
+msgstr "تصفية الإعدادات بالكلمات المفتاحية…"
+
+msgid "Safe"
+msgstr "آمن"
+
+msgid "Test first"
+msgstr "اختبر أولاً"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Firewall"
+msgstr "جدار الحماية"
+
+msgid "Scans"
+msgstr "عمليات الفحص"
+
+msgid "Activity log"
+msgstr "سجل النشاط"
+
+msgid "Settings"
+msgstr "الإعدادات"
+

@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aegivorn Security 1.0.0-beta.7\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Easy setup"
+msgstr "Kolay Kurulum"
+
+msgid "Guided 4-step configuration for site type, language, and protection preset."
+msgstr "Site türü, dil ve koruma seviyesi için 4 adımlı rehberli kurulum."
+
+msgid "Easy 4-Step Security Setup"
+msgstr "4 Adımda Kolay Güvenlik Kurulumu"
+
+msgid "Configure Aegivorn Security in under two minutes using a safe preset tailored to your site. You can switch to Advanced Mode at any time to adjust every setting individually."
+msgstr "Sitenize uygun güvenli ön ayar ile Aegivorn Security'yi iki dakikadan kısa sürede yapılandırın. İstediğiniz zaman Gelişmiş Moda geçebilirsiniz."
+
+msgid "Step 1: Site Type & Panel Language"
+msgstr "Adım 1: Site Türü ve Panel Dili"
+
+msgid "What kind of site is this?"
+msgstr "Bu ne tür bir site?"
+
+msgid "Blog, portfolio, or business site"
+msgstr "Blog, portföy veya kurumsal site"
+
+msgid "WooCommerce online store"
+msgstr "WooCommerce çevrimiçi mağazası"
+
+msgid "Site behind Cloudflare / Reverse Proxy / CDN"
+msgstr "Cloudflare / Ters Vekil / CDN arkasındaki site"
+
+msgid "Preferred Security Center language"
+msgstr "Tercih edilen Güvenlik Merkezi dili"
+
+msgid "Step 2: Choose Your Protection Level"
+msgstr "Adım 2: Koruma Seviyenizi Seçin"
+
+msgid "Safe Start (Recommended)"
+msgstr "Güvenli Başlangıç (Önerilen)"
+
+msgid "Balanced Protection"
+msgstr "Dengeli Koruma"
+
+msgid "Maximum Security"
+msgstr "Maksimum Güvenlik"
+
+msgid "Step 3: Network, Environment & Emergency Recovery"
+msgstr "Adım 3: Ağ, Ortam ve Acil Kurtarma"
+
+msgid "Step 4: Initial Scan & Finish"
+msgstr "Adım 4: İlk Tarama ve Bitiş"
+
+msgid "Queue an initial file integrity baseline scan after saving"
+msgstr "Kaydettikten sonra ilk dosya bütünlüğü temel taramasını sıraya al"
+
+msgid "Start in Simple Mode (recommended for non-technical users)"
+msgstr "Basit Modda başlat (teknik olmayan kullanıcılar için önerilir)"
+
+msgid "Apply Setup & Open Dashboard"
+msgstr "Kurulumu Uygula ve Panoyu Aç"
+
+msgid "Skip for now"
+msgstr "Şimdilik atla"
+
+msgid "Advanced mode (All tools)"
+msgstr "Gelişmiş mod (Tüm araçlar)"
+
+msgid "Simple mode"
+msgstr "Basit mod"
+
+msgid "Quick Start: Easy Setup Wizard"
+msgstr "Hızlı Başlangıç: Kolay Kurulum Sihirbazı"
+
+msgid "Launch Easy Setup"
+msgstr "Kolay Kurulumu Başlat"
+
+msgid "Panel language"
+msgstr "Panel dili"
+
+msgid "Search all settings"
+msgstr "Tüm ayarlarda ara"
+
+msgid "Filter settings by keyword…"
+msgstr "Ayarları anahtar kelimeye göre filtrele…"
+
+msgid "Safe"
+msgstr "Güvenli"
+
+msgid "Test first"
+msgstr "Önce test et"
+
+msgid "Overview"
+msgstr "Genel Bakış"
+
+msgid "Firewall"
+msgstr "Güvenlik Duvarı"
+
+msgid "Scans"
+msgstr "Taramalar"
+
+msgid "Activity log"
+msgstr "Etkinlik günlüğü"
+
+msgid "Settings"
+msgstr "Ayarlar"
+

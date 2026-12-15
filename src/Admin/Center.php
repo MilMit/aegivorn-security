@@ -141,12 +141,15 @@ final class Center {
 					}
 					break;
 				case 'appearance':
-					$ok = Workspace::save(
+					$currentPrefs = Workspace::preferences();
+					$ok           = Workspace::save(
 						array(
 							'layout'  => Request::input( $_POST, 'layout', 20 ),
 							'theme'   => Request::input( $_POST, 'theme', 20 ),
 							'density' => Request::input( $_POST, 'density', 20 ),
 							'motion'  => Request::input( $_POST, 'motion', 20 ),
+							'locale'  => Request::input( $_POST, 'locale', 16 ),
+							'ui_mode' => $currentPrefs['ui_mode'],
 						)
 					);
 					break;
@@ -351,8 +354,30 @@ final class Center {
 					$relPath = Request::input( $_POST, 'relative_path', 255 );
 					$ok      = $confirmed && ( new PluginRepair( $this->log ) )->repair( $slug, $version, $relPath )['ok'];
 					break;
+				case 'toggle_ui_mode':
+					$prefs            = Workspace::preferences();
+					$prefs['ui_mode'] = Request::input( $_POST, 'ui_mode', 12 ) === 'advanced' ? 'advanced' : 'simple';
+					$ok               = Workspace::save( $prefs );
+					break;
+				case 'wizard_apply':
+					$preset   = Request::input( $_POST, 'preset', 16 );
+					$siteType = Request::input( $_POST, 'site_type', 16 );
+					$locale   = Request::input( $_POST, 'panel_locale', 16 );
+					$next     = SetupWizard::presetSettings( $preset, $siteType );
+					$ok       = $this->storage->synchronized( 'configuration', static fn () => Settings::save( $next ) );
+					if ( $ok ) {
+						update_option( 'aegivorn_setup_completed', time(), false );
+						$prefs            = Workspace::preferences();
+						$prefs['locale']  = $locale;
+						$prefs['ui_mode'] = Request::input( $_POST, 'ui_mode_simple', 1 ) === '1' ? 'simple' : 'advanced';
+						Workspace::save( $prefs );
+						if ( Request::input( $_POST, 'queue_baseline', 1 ) === '1' ) {
+							$this->jobs->start( 'baseline' );
+						}
+					}
+					break;
 			}
-			if ( $ok && in_array( $operation, array( 'save', 'rollback', 'pin', 'import_dataset', 'revoke', 'import_settings', 'restore_defaults', 'refresh_core', 'incident', 'lockdown', 'unlock', 'admin_ip_policy', 'admin_login_route', 'admin_reauth', 'admin_lock', 'admin_unlock', 'network_mode', 'firewall_shadow', 'firewall_add_network', 'firewall_remove_network', 'xmlrpc_policy', 'traffic_sampling', 'traffic_clear', 'early_waf_install', 'early_waf_remove', 'account_quarantine', 'account_release', 'core_repair', 'plugin_repair' ), true ) ) {
+			if ( $ok && in_array( $operation, array( 'save', 'rollback', 'pin', 'import_dataset', 'revoke', 'import_settings', 'restore_defaults', 'refresh_core', 'incident', 'lockdown', 'unlock', 'admin_ip_policy', 'admin_login_route', 'admin_reauth', 'admin_lock', 'admin_unlock', 'network_mode', 'firewall_shadow', 'firewall_add_network', 'firewall_remove_network', 'xmlrpc_policy', 'traffic_sampling', 'traffic_clear', 'early_waf_install', 'early_waf_remove', 'account_quarantine', 'account_release', 'core_repair', 'plugin_repair', 'wizard_apply' ), true ) ) {
 				$this->log->write( 'admin', 'admin_' . $operation, 'info', 'change', get_current_user_id() );
 			}
 		} catch ( \RuntimeException | \JsonException ) {
@@ -424,7 +449,11 @@ final class Center {
 			echo $notice === 'error' ? esc_html__( 'Action could not be completed. Check the target, prerequisites and confirmation.', 'aegivorn-security' ) : esc_html__( 'Action completed.', 'aegivorn-security' );
 			echo '</p></div>';
 		}
+		if ( $tab === 'overview' && ! get_option( 'aegivorn_setup_completed' ) ) {
+			echo '<section class="ag-panel" style="margin-bottom:16px"><h2>' . esc_html__( 'Quick Start: Easy Setup Wizard', 'aegivorn-security' ) . '</h2><p>' . esc_html__( 'Not sure where to start? Use the 4-step guided setup to choose a safe protection preset and language in under two minutes.', 'aegivorn-security' ) . '</p><p><a class="button button-primary" href="' . esc_url( Workspace::url( 'setup' ) ) . '">' . esc_html__( 'Launch Easy Setup', 'aegivorn-security' ) . '</a></p></section>';
+		}
 		match ( $tab ) {
+			'setup' => SetupWizard::render( $settings ),
 			'scans' => $this->scans(),
 			'antivirus' => $views->antivirus(),
 			'components' => ComponentInventory::render(),
@@ -1100,25 +1129,26 @@ final class Center {
 	private function settings( array $settings ): void {
 		$this->appearance();
 		$labels = array(
-			'firewall'              => __( 'Firewall rules', 'aegivorn-security' ),
-			'firewall_inspect_body' => __( 'Inspect bounded request bodies (POST/PUT/PATCH)', 'aegivorn-security' ),
-			'authentication'        => __( 'Password sign-in and reset rate limits', 'aegivorn-security' ),
-			'trusted_devices'       => __( 'Allow users to trust a browser for 30 days in 2FA', 'aegivorn-security' ),
-			'passkeys'              => __( 'Enable passkeys for eligible single-site HTTPS accounts', 'aegivorn-security' ),
-			'registration_proof'    => __( 'Require local proof of work or an email code on registration forms', 'aegivorn-security' ),
-			'registration'          => __( 'Registration monitoring and rules', 'aegivorn-security' ),
-			'uploads'               => __( 'Upload guard', 'aegivorn-security' ),
-			'download_guard'        => __( 'Rate-limit and harden WooCommerce file downloads', 'aegivorn-security' ),
-			'antispam'              => __( 'Comment burst detection', 'aegivorn-security' ),
-			'checkout_guard'        => __( 'Limit repeated checkout submissions (WooCommerce)', 'aegivorn-security' ),
-			'commerce'              => __( 'WooCommerce activity monitoring', 'aegivorn-security' ),
-			'outbound'              => __( 'Private destination monitoring for WordPress HTTP requests', 'aegivorn-security' ),
-			'monitor_404'           => __( 'Record repeated frontend 404 requests', 'aegivorn-security' ),
-			'hardening'             => __( 'Response headers and XML-RPC pingback restriction', 'aegivorn-security' ),
-			'alerts'                => __( 'Send critical activity counts to the WordPress administration email', 'aegivorn-security' ),
-			'delete_data'           => __( 'Delete Aegivorn data, including encrypted quarantine, when uninstalling', 'aegivorn-security' ),
+			'firewall'              => array( __( 'Firewall rules', 'aegivorn-security' ), __( 'Evaluates path and query rules on incoming requests.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'firewall_inspect_body' => array( __( 'Inspect bounded request bodies (POST/PUT/PATCH)', 'aegivorn-security' ), __( 'Checks form and JSON payloads up to 64 KiB for SQLi, XSS, and PHP injection.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'authentication'        => array( __( 'Password sign-in and reset rate limits', 'aegivorn-security' ), __( 'Throttles repeated failed logins and password reset bursts per IP.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'trusted_devices'       => array( __( 'Allow users to trust a browser for 30 days in 2FA', 'aegivorn-security' ), __( 'Issues a signed HttpOnly cookie bound to the browser after TOTP verification.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'passkeys'              => array( __( 'Enable passkeys for eligible single-site HTTPS accounts', 'aegivorn-security' ), __( 'Allows WebAuthn biometric or hardware security key sign-in over HTTPS.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'registration_proof'    => array( __( 'Require local proof of work or an email code on registration forms', 'aegivorn-security' ), __( 'Blocks automated account spam using self-hosted ALTCHA or email OTP.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'registration'          => array( __( 'Registration monitoring and rules', 'aegivorn-security' ), __( 'Scores new account signups for disposable emails and bot patterns.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'uploads'               => array( __( 'Upload guard', 'aegivorn-security' ), __( 'Inspects uploaded files for disguised executables and active markup.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'download_guard'        => array( __( 'Rate-limit and harden WooCommerce file downloads', 'aegivorn-security' ), __( 'Prevents download abuse and adds nosniff/noindex headers.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'antispam'              => array( __( 'Comment burst detection', 'aegivorn-security' ), __( 'Detects and limits rapid automated comment submissions.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'checkout_guard'        => array( __( 'Limit repeated checkout submissions (WooCommerce)', 'aegivorn-security' ), __( 'Prevents card-testing bursts on Classic Checkout and Store API.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
+			'commerce'              => array( __( 'WooCommerce activity monitoring', 'aegivorn-security' ), __( 'Logs order, refund, and My Account security events.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'outbound'              => array( __( 'Private destination monitoring for WordPress HTTP requests', 'aegivorn-security' ), __( 'Flags outbound WordPress HTTP requests targeting private/loopback IPs.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'monitor_404'           => array( __( 'Record repeated frontend 404 requests', 'aegivorn-security' ), __( 'Tracks scanners probing missing PHP or backup paths.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'hardening'             => array( __( 'Response headers and XML-RPC pingback restriction', 'aegivorn-security' ), __( 'Adds security headers and disables XML-RPC pingbacks.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'alerts'                => array( __( 'Send critical activity counts to the WordPress administration email', 'aegivorn-security' ), __( 'Sends periodic summaries when high-severity events occur.', 'aegivorn-security' ), __( 'Safe', 'aegivorn-security' ) ),
+			'delete_data'           => array( __( 'Delete Aegivorn data, including encrypted quarantine, when uninstalling', 'aegivorn-security' ), __( 'Permanently removes all plugin tables and settings on uninstall.', 'aegivorn-security' ), __( 'Test first', 'aegivorn-security' ) ),
 		);
 		echo '<section class="aegivorn-panel">';
+		echo '<p><label for="ag-settings-search"><strong>' . esc_html__( 'Search all settings', 'aegivorn-security' ) . '</strong></label><br><input id="ag-settings-search" class="regular-text" type="search" data-ag-settings-search placeholder="' . esc_attr__( 'Filter settings by keyword…', 'aegivorn-security' ) . '"></p>';
 		$this->startForm( 'save', 'settings' );
 		echo '<p><label for="aegivorn-mode">' . esc_html__( 'Protection mode', 'aegivorn-security' ) . '</label> <select name="mode" id="aegivorn-mode">';
 		foreach ( array( 'monitor', 'learning', 'balanced', 'strict', 'custom', 'disabled' ) as $mode ) {
@@ -1136,8 +1166,8 @@ final class Center {
 			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $settings['scan_profile'], $key, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select></p>';
-		foreach ( $labels as $key => $label ) {
-			echo '<p><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( $settings[ $key ], true, false ) . '> ' . esc_html( $label ) . '</label></p>';
+		foreach ( $labels as $key => [$label, $help, $risk] ) {
+			echo '<p data-ag-setting-row><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( $settings[ $key ], true, false ) . '> <strong>' . esc_html( $label ) . '</strong></label> <small>[' . esc_html( $risk ) . '] — ' . esc_html( $help ) . '</small></p>';
 		}
 		echo '<p><label for="ag-traffic-mode">' . esc_html__( 'Traffic recording mode', 'aegivorn-security' ) . '</label> <select id="ag-traffic-mode" name="traffic_mode">';
 		foreach ( array(
@@ -1212,6 +1242,10 @@ final class Center {
 					'system'  => __( 'System preference', 'aegivorn-security' ),
 					'reduced' => __( 'Reduced motion', 'aegivorn-security' ),
 				),
+			),
+			'locale'  => array(
+				__( 'Panel language', 'aegivorn-security' ),
+				Workspace::LOCALES,
 			),
 		);
 		echo '<section class="aegivorn-panel"><h3>' . esc_html__( 'Workspace appearance', 'aegivorn-security' ) . '</h3>';

@@ -1581,3 +1581,90 @@ msgstr "آخرین نتیجهٔ خوراک"
 
 msgid "Not configured"
 msgstr "پیکربندی نشده"
+
+msgid "Easy setup"
+msgstr "راه‌اندازی آسان"
+
+msgid "Guided 4-step configuration for site type, language, and protection preset."
+msgstr "پیکربندی ۴ مرحله‌ای هدایت‌شده برای نوع سایت، زبان و سطح حفاظت."
+
+msgid "Easy 4-Step Security Setup"
+msgstr "راه‌اندازی آسان امنیتی در ۴ مرحله"
+
+msgid "Configure Aegivorn Security in under two minutes using a safe preset tailored to your site. You can switch to Advanced Mode at any time to adjust every setting individually."
+msgstr "امنیت Aegivorn را در کمتر از دو دقیقه با پیش‌تنظیم ایمن متناسب با سایت خود راه‌اندازی کنید. هر زمان بخواهید می‌توانید به حالت پیشرفته بروید."
+
+msgid "Step 1: Site Type & Panel Language"
+msgstr "مرحله ۱: نوع سایت و زبان پنل"
+
+msgid "What kind of site is this?"
+msgstr "این سایت چه نوع سایتی است؟"
+
+msgid "Blog, portfolio, or business site"
+msgstr "سایت وبلاگی، شخصی یا شرکتی"
+
+msgid "WooCommerce online store"
+msgstr "فروشگاه آنلاین ووکامرس"
+
+msgid "Site behind Cloudflare / Reverse Proxy / CDN"
+msgstr "سایت پشت کلودفلر / Reverse Proxy / CDN"
+
+msgid "Preferred Security Center language"
+msgstr "زبان ترجیحی مرکز امنیت"
+
+msgid "Step 2: Choose Your Protection Level"
+msgstr "مرحله ۲: انتخاب سطح حفاظت"
+
+msgid "Safe Start (Recommended)"
+msgstr "شروع ایمن (پیشنهادی)"
+
+msgid "Balanced Protection"
+msgstr "حفاظت متعادل"
+
+msgid "Maximum Security"
+msgstr "حداکثر امنیت"
+
+msgid "Step 3: Network, Environment & Emergency Recovery"
+msgstr "مرحله ۳: شبکه، محیط سرور و بازیابی اضطراری"
+
+msgid "Step 4: Initial Scan & Finish"
+msgstr "مرحله ۴: اسکن اولیه و پایان"
+
+msgid "Queue an initial file integrity baseline scan after saving"
+msgstr "اجرای خودکار اسکن مبنای یکپارچگی فایل‌ها پس از ذخیره"
+
+msgid "Start in Simple Mode (recommended for non-technical users)"
+msgstr "شروع در حالت ساده (پیشنهادی برای کاربران غیرفنی)"
+
+msgid "Apply Setup & Open Dashboard"
+msgstr "اعمال تنظیمات و ورود به داشبورد"
+
+msgid "Skip for now"
+msgstr "فعلاً رد شو"
+
+msgid "Advanced mode (All tools)"
+msgstr "حالت پیشرفته (همه ابزارها)"
+
+msgid "Simple mode"
+msgstr "حالت ساده"
+
+msgid "Quick Start: Easy Setup Wizard"
+msgstr "شروع سریع: ویزارد راه‌اندازی آسان"
+
+msgid "Launch Easy Setup"
+msgstr "شروع راه‌اندازی آسان"
+
+msgid "Panel language"
+msgstr "زبان پنل"
+
+msgid "Search all settings"
+msgstr "جستجو در تمام تنظیمات"
+
+msgid "Filter settings by keyword…"
+msgstr "فیلتر تنظیمات با کلیدواژه…"
+
+msgid "Safe"
+msgstr "ایمن"
+
+msgid "Test first"
+msgstr "ابتدا تست شود"

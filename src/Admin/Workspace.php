@@ -3,7 +3,15 @@
 namespace Aegivorn\Security\Admin;
 
 final class Workspace {
-	private const META = '_aegivorn_workspace';
+	public const LOCALES       = array(
+		'site'  => 'Site default',
+		'en_US' => 'English',
+		'fa_IR' => 'فارسی',
+		'ar'    => 'العربية',
+		'tr_TR' => 'Türkçe',
+	);
+	private const SIMPLE_PAGES = array( 'overview', 'setup', 'scans', 'firewall', 'events', 'settings' );
+	private const META         = '_aegivorn_workspace';
 
 	public static function preferences(): array {
 		$saved = get_user_meta( get_current_user_id(), self::META, true );
@@ -17,6 +25,8 @@ final class Workspace {
 			'theme'   => in_array( $values['theme'] ?? null, array( 'light', 'dark', 'system', 'contrast' ), true ) ? $values['theme'] : 'light',
 			'density' => ( $values['density'] ?? '' ) === 'compact' ? 'compact' : 'comfortable',
 			'motion'  => ( $values['motion'] ?? '' ) === 'reduced' ? 'reduced' : 'system',
+			'ui_mode' => ( $values['ui_mode'] ?? '' ) === 'advanced' ? 'advanced' : 'simple',
+			'locale'  => array_key_exists( (string) ( $values['locale'] ?? '' ), self::LOCALES ) ? (string) $values['locale'] : 'site',
 		);
 	}
 
@@ -32,6 +42,7 @@ final class Workspace {
 	public static function pages(): array {
 		return array(
 			'overview'     => array( __( 'Overview', 'aegivorn-security' ), 'home', 'workspace', __( 'Protection status and recent security activity for this site.', 'aegivorn-security' ) ),
+			'setup'        => array( __( 'Easy setup', 'aegivorn-security' ), 'shield', 'workspace', __( 'Guided 4-step configuration for site type, language, and protection preset.', 'aegivorn-security' ) ),
 			'events'       => array( __( 'Activity log', 'aegivorn-security' ), 'pulse', 'workspace', __( 'Inspect recorded decisions and security events.', 'aegivorn-security' ) ),
 			'incidents'    => array( __( 'Incidents', 'aegivorn-security' ), 'target', 'workspace', __( 'Review related events and track investigations.', 'aegivorn-security' ) ),
 			'coverage'     => array( __( 'Coverage map', 'aegivorn-security' ), 'layers', 'workspace', __( 'See the scope and state of the controls on this site.', 'aegivorn-security' ) ),
@@ -145,7 +156,7 @@ final class Workspace {
 							<summary><?php echo esc_html( $label ); ?><?php self::icon( 'chevron' ); ?></summary>
 							<?php foreach ( $pages as $id => $entry ) : ?>
 								<?php
-								if ( $entry[2] !== $key ) {
+								if ( $entry[2] !== $key || ( $prefs['ui_mode'] === 'simple' && ! in_array( $id, self::SIMPLE_PAGES, true ) ) ) {
 									continue; }
 								?>
 								<a href="<?php echo esc_url( self::url( $id ) ); ?>" title="<?php echo esc_attr( $entry[0] ); ?>" 
@@ -169,6 +180,15 @@ final class Workspace {
 						<nav class="ag-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'aegivorn-security' ); ?>"><a href="<?php echo esc_url( self::url() ); ?>">Aegivorn</a><span aria-hidden="true">/</span><strong><?php echo esc_html( $current[0] ); ?></strong></nav>
 					</div>
 					<div class="ag-toolbar-actions">
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-flex;gap:6px;align-items:center">
+							<input type="hidden" name="action" value="aegivorn_action">
+							<input type="hidden" name="operation" value="toggle_ui_mode">
+							<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">
+							<?php wp_nonce_field( 'aegivorn_action' ); ?>
+							<button class="button" type="submit" name="ui_mode" value="<?php echo esc_attr( $prefs['ui_mode'] === 'simple' ? 'advanced' : 'simple' ); ?>">
+								<?php echo esc_html( $prefs['ui_mode'] === 'simple' ? __( 'Advanced mode (All tools)', 'aegivorn-security' ) : __( 'Simple mode', 'aegivorn-security' ) ); ?>
+							</button>
+						</form>
 						<button class="ag-search-button" type="button" data-ag-command hidden><?php self::icon( 'search' ); ?><span><?php esc_html_e( 'Search workspace', 'aegivorn-security' ); ?></span><kbd><?php esc_html_e( 'Ctrl K', 'aegivorn-security' ); ?></kbd></button>
 						<details class="ag-alerts">
 							<summary class="ag-icon-button" aria-label="<?php esc_attr_e( 'Recent alerts', 'aegivorn-security' ); ?>"><?php self::icon( 'bell' ); ?>

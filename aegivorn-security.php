@@ -32,3 +32,21 @@ add_action(
 	},
 	1
 );
+
+add_action(
+	'admin_init',
+	static function (): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page slug check for per-user panel locale.
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( $page !== 'aegivorn-security' || ! function_exists( 'switch_to_locale' ) ) {
+			return;
+		}
+		$prefs = Aegivorn\Security\Admin\Workspace::preferences();
+		if ( $prefs['locale'] !== 'site' && get_user_locale() !== $prefs['locale'] ) {
+			switch_to_locale( $prefs['locale'] );
+			unload_textdomain( 'aegivorn-security' );
+			load_plugin_textdomain( 'aegivorn-security', false, dirname( plugin_basename( AEGIVORN_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Per-admin panel language switcher.
+		}
+	},
+	1
+);
