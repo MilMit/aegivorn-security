@@ -59,8 +59,8 @@ aegivorn_test_assert( $jobs->transition( $job, 'resume' ) && $jobs->tick() && $j
 
 $user = new WP_User( wp_create_user( 'aegivorn-test-' . $scope, wp_generate_password(), $scope . '@example.test' ) );
 add_filter( 'pre_wp_mail', static function ( mixed $prior, array $mail ) use ( &$otp ): bool {
-	preg_match( '/\b[0-9]{6}\b/', $mail['message'], $matches );
-	$otp = $matches[0] ?? '';
+	preg_match( '/<p dir="ltr"[^>]*>([0-9]{6})<\/p>/', $mail['message'], $matches );
+	$otp = $matches[1] ?? '';
 	return true;
 }, 10, 2 );
 $identity = new IdentityVerification( $store, $rates, $log );
