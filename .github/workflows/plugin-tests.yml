@@ -55,7 +55,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: sodium, mysqli
-          ini-values: memory_limit=256M
+          ini-values: memory_limit=512M
           tools: wp-cli:3.0.1
           coverage: none
       - name: Build and install ZIP
@@ -99,6 +99,7 @@ jobs:
           done
           AEGIVORN_TEST_URL=http://127.0.0.1:8083 AEGIVORN_TEST_USER=qaadmin tests/http.sh
       - name: Run official Plugin Check
+        if: matrix.woo == ''
         run: |
           set -euo pipefail
           wp_path="$RUNNER_TEMP/wordpress"
