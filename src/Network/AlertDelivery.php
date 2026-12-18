@@ -65,7 +65,10 @@ final class AlertDelivery {
 							array(
 								'inline_keyboard' => array(
 									array(
-										array( 'text' => 'Open Aegivorn Security', 'url' => $panelUrl ),
+										array(
+											'text' => 'Open Aegivorn Security',
+											'url'  => $panelUrl,
+										),
 									),
 								),
 							)
@@ -90,7 +93,10 @@ final class AlertDelivery {
 							array(
 								'inline_keyboard' => array(
 									array(
-										array( 'text' => 'Open Aegivorn Security', 'url' => $panelUrl ),
+										array(
+											'text' => 'Open Aegivorn Security',
+											'url'  => $panelUrl,
+										),
 									),
 								),
 							)

@@ -119,10 +119,10 @@ final class ServerRules {
 			return false;
 		}
 		$file = ABSPATH . '.htaccess';
-		if ( ! is_file( $file ) || ! is_writable( $file ) ) {
+		if ( ! is_file( $file ) || ! wp_is_writable( $file ) ) {
 			return false;
 		}
-		$software = strtolower( (string) ( $_SERVER['SERVER_SOFTWARE'] ?? '' ) );
+		$software = strtolower( is_string( $_SERVER['SERVER_SOFTWARE'] ?? null ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '' );
 		if ( $software !== '' && str_contains( $software, 'nginx' ) && ! str_contains( $software, 'apache' ) && ! str_contains( $software, 'litespeed' ) ) {
 			return false;
 		}

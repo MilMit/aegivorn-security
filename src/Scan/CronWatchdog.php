@@ -74,10 +74,10 @@ final class CronWatchdog {
 
 				if ( $looksEvil || $orphaned ) {
 					$suspicious[] = array(
-						'hook'      => $hookName,
-						'reason'    => $looksEvil ? 'suspicious_hook_name' : 'unrecognized_orphaned_hook',
-						'next_run'  => is_numeric( $ts ) ? gmdate( 'Y-m-d H:i:s', (int) $ts ) : '',
-						'severity'  => $looksEvil ? 'critical' : 'medium',
+						'hook'     => $hookName,
+						'reason'   => $looksEvil ? 'suspicious_hook_name' : 'unrecognized_orphaned_hook',
+						'next_run' => is_numeric( $ts ) ? gmdate( 'Y-m-d H:i:s', (int) $ts ) : '',
+						'severity' => $looksEvil ? 'critical' : 'medium',
 					);
 				}
 			}

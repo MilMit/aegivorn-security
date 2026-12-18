@@ -18,8 +18,8 @@ final class EventLog {
 		if ( is_multisite() && ms_is_switched() && (int) get_option( 'aegivorn_schema' ) !== Schema::VERSION ) {
 			return 0;
 		}
-		$source    = $network ? Request::networkFingerprint() : '';
-		$ip        = Request::ip();
+		$source = $network ? Request::networkFingerprint() : '';
+		$ip     = Request::ip();
 		if ( in_array( $module, array( 'firewall', 'authentication', 'registration', 'antispam' ), true ) && ( $ip !== '' || $source !== '' ) ) {
 			$dedupKey = 'ev_dedup_' . md5( $module . '|' . $reason . '|' . ( $ip ?: $source ) );
 			if ( function_exists( 'wp_cache_get' ) ) {
@@ -29,12 +29,18 @@ final class EventLog {
 				wp_cache_set( $dedupKey, 1, 'aegivorn_stats', 10 );
 			}
 		}
-		$country   = '';
-		$method    = '';
-		$path      = '';
-		$uaRaw     = '';
-		$uaInfo    = array( 'kind' => 'unknown', 'label' => '' );
-		$netInfo   = array( 'kind' => 'unknown', 'provider' => '' );
+		$country = '';
+		$method  = '';
+		$path    = '';
+		$uaRaw   = '';
+		$uaInfo  = array(
+			'kind'  => 'unknown',
+			'label' => '',
+		);
+		$netInfo = array(
+			'kind'     => 'unknown',
+			'provider' => '',
+		);
 		if ( $ip !== '' ) {
 			$settings = function_exists( 'get_option' ) ? Settings::get() : array();
 			$country  = CountryPolicy::resolveCountry(
@@ -45,10 +51,10 @@ final class EventLog {
 			$netInfo  = IpIntel::networkType( $ip );
 		}
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ) {
-			$method = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', $_SERVER['REQUEST_METHOD'] ) ?? '', 0, 8 ) );
+			$method = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) ?? '', 0, 8 ) );
 		}
 		if ( isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
-			$parsedPath = wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+			$parsedPath = wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
 			if ( is_string( $parsedPath ) ) {
 				$path = substr( preg_replace( '/[\x00-\x1f\x7f]/', '', $parsedPath ) ?? '', 0, 191 );
 			}
@@ -74,7 +80,7 @@ final class EventLog {
 		}
 		$metaJson = $metaData ? substr( (string) wp_json_encode( $metaData ), 0, 900 ) : '';
 
-		$saved  = $this->storage->db->insert(
+		$saved = $this->storage->db->insert(
 			$this->storage->table( 'events' ),
 			array(
 				'created'    => time(),
@@ -95,7 +101,7 @@ final class EventLog {
 			),
 			array( '%d', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' )
 		);
-		$id     = $saved === 1 ? (int) $this->storage->db->insert_id : 0;
+		$id    = $saved === 1 ? (int) $this->storage->db->insert_id : 0;
 		if ( $id > 0 && function_exists( 'get_transient' ) ) {
 			$this->dispatchEventAlert( $module, $reason, $severity, $source );
 		}
@@ -246,9 +252,9 @@ final class EventLog {
 			'blocked'        => 0,
 		);
 		foreach ( $rows as $r ) {
-			$cnt = (int) ( $r['cnt'] ?? 0 );
-			$mod = (string) ( $r['module'] ?? '' );
-			$act = (string) ( $r['outcome'] ?? '' );
+			$cnt           = (int) ( $r['cnt'] ?? 0 );
+			$mod           = (string) ( $r['module'] ?? '' );
+			$act           = (string) ( $r['outcome'] ?? '' );
 			$out['total'] += $cnt;
 			if ( isset( $out[ $mod ] ) ) {
 				$out[ $mod ] += $cnt;

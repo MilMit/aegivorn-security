@@ -510,7 +510,14 @@ final class Center {
 					}
 					break;
 				case 'event_bulk_block_ips':
-					$rawIps = isset( $_POST['ips'] ) && is_array( $_POST['ips'] ) ? array_slice( $_POST['ips'], 0, 25 ) : array();
+					$rawIps     = isset( $_POST['ips'] ) && is_array( $_POST['ips'] ) ? array_slice(
+						array_map(
+							static fn ( mixed $ip ): string => is_string( $ip ) ? sanitize_text_field( $ip ) : '',
+							wp_unslash( $_POST['ips'] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is type-checked, sanitized, and IP-validated below.
+						),
+						0,
+						25
+					) : array();
 					$blockedAny = false;
 					foreach ( $rawIps as $candidateIp ) {
 						if ( is_string( $candidateIp ) && filter_var( $candidateIp, FILTER_VALIDATE_IP ) !== false ) {
@@ -549,7 +556,14 @@ final class Center {
 					$sentMail = function_exists( 'wp_mail' ) && SecurityMail::send( AlertDelivery::recipients( $settings ), __( 'Aegivorn Executive Security Digest', 'aegivorn-security' ), $summary );
 					$webhook  = is_string( $settings['alert_webhook_url'] ?? null ) ? $settings['alert_webhook_url'] : '';
 					if ( $webhook !== '' ) {
-						AlertDelivery::sendWebhook( $webhook, array( 'type' => 'executive_digest', 'site' => home_url(), 'text' => $summary ) );
+						AlertDelivery::sendWebhook(
+							$webhook,
+							array(
+								'type' => 'executive_digest',
+								'site' => home_url(),
+								'text' => $summary,
+							)
+						);
 					}
 					$ok = $sentMail || $webhook !== '';
 					break;
@@ -1288,7 +1302,7 @@ final class Center {
 		$htSyncOn  = ! empty( $settings['htaccess_ip_sync'] );
 		$htCount   = ServerRules::htaccessBlockedCount();
 		$htProxies = trim( (string) ( $settings['trusted_proxies'] ?? '' ) ) !== '';
-		$htWrite   = defined( 'ABSPATH' ) && is_file( ABSPATH . '.htaccess' ) && is_writable( ABSPATH . '.htaccess' );
+		$htWrite   = defined( 'ABSPATH' ) && is_file( ABSPATH . '.htaccess' ) && wp_is_writable( ABSPATH . '.htaccess' );
 		echo '<section class="ag-panel ag-section-gap"><h2>⚡ ' . esc_html__( 'Automatic .htaccess IP blocking (Zero-PHP CPU)', 'aegivorn-security' ) . '</h2>';
 		echo '<p>' . esc_html__( 'When enabled on Apache/LiteSpeed, whole-IP firewall blocks are automatically synced to root .htaccess so attackers are dropped before PHP starts.', 'aegivorn-security' ) . '</p>';
 		echo '<p><strong>' . esc_html__( 'Status:', 'aegivorn-security' ) . '</strong> ';
@@ -1297,7 +1311,7 @@ final class Center {
 		} elseif ( ! $htWrite ) {
 			echo '<span class="ag-ev-badge ag-ev-badge--high">' . esc_html__( '.htaccess not writable', 'aegivorn-security' ) . '</span>';
 		} elseif ( $htSyncOn ) {
-			echo '<span class="ag-ev-badge ag-ev-badge--low">' . esc_html( sprintf( __( 'Active (%d IPs in .htaccess)', 'aegivorn-security' ), $htCount ) ) . '</span>';
+			echo '<span class="ag-ev-badge ag-ev-badge--low">' . esc_html( sprintf( /* translators: %d: count of IP addresses in .htaccess. */ __( 'Active (%d IPs in .htaccess)', 'aegivorn-security' ), $htCount ) ) . '</span>';
 		} else {
 			echo '<span class="ag-ev-badge ag-ev-badge--info">' . esc_html__( 'Disabled', 'aegivorn-security' ) . '</span>';
 		}
@@ -1316,10 +1330,38 @@ final class Center {
 		$totalNet = max( 1, $ipCount + $patCount );
 		$this->renderScoutRings(
 			array(
-				array( 'label' => __( 'همه قوانین شبکه', 'aegivorn-security' ), 'count' => $ipCount + $patCount, 'pct' => 100, 'color' => '#2563eb', 'url' => '#ag-network-rules', 'active' => true ),
-				array( 'label' => __( 'IPهای مسدودشده', 'aegivorn-security' ), 'count' => $ipCount, 'pct' => (int) round( ( $ipCount / $totalNet ) * 100 ), 'color' => '#ef4444', 'url' => '#ag-network-rules', 'active' => false ),
-				array( 'label' => __( 'الگوهای مسدودشده (UA/Host)', 'aegivorn-security' ), 'count' => $patCount, 'pct' => (int) round( ( $patCount / $totalNet ) * 100 ), 'color' => '#f59e0b', 'url' => '#ag-network-rules', 'active' => false ),
-				array( 'label' => __( 'سپر Uploads PHP', 'aegivorn-security' ), 'count' => ServerRules::uploadsHardened() ? 1 : 0, 'pct' => ServerRules::uploadsHardened() ? 100 : 0, 'color' => '#10b981', 'url' => '#ag-network-rules', 'active' => false ),
+				array(
+					'label'  => __( 'همه قوانین شبکه', 'aegivorn-security' ),
+					'count'  => $ipCount + $patCount,
+					'pct'    => 100,
+					'color'  => '#2563eb',
+					'url'    => '#ag-network-rules',
+					'active' => true,
+				),
+				array(
+					'label'  => __( 'IPهای مسدودشده', 'aegivorn-security' ),
+					'count'  => $ipCount,
+					'pct'    => (int) round( ( $ipCount / $totalNet ) * 100 ),
+					'color'  => '#ef4444',
+					'url'    => '#ag-network-rules',
+					'active' => false,
+				),
+				array(
+					'label'  => __( 'الگوهای مسدودشده (UA/Host)', 'aegivorn-security' ),
+					'count'  => $patCount,
+					'pct'    => (int) round( ( $patCount / $totalNet ) * 100 ),
+					'color'  => '#f59e0b',
+					'url'    => '#ag-network-rules',
+					'active' => false,
+				),
+				array(
+					'label'  => __( 'سپر Uploads PHP', 'aegivorn-security' ),
+					'count'  => ServerRules::uploadsHardened() ? 1 : 0,
+					'pct'    => ServerRules::uploadsHardened() ? 100 : 0,
+					'color'  => '#10b981',
+					'url'    => '#ag-network-rules',
+					'active' => false,
+				),
 			)
 		);
 		echo '<section class="ag-panel ag-section-gap" id="ag-network-rules"><h2>' . esc_html__( 'Temporary network rules', 'aegivorn-security' ) . '</h2><p>' . esc_html__( 'A rule matches one IP network, HTTP method and exact request path. Balanced, Strict and Custom enforce matches. Monitor and Learning record matches for review.', 'aegivorn-security' ) . '</p>';
@@ -1464,9 +1506,9 @@ final class Center {
 			$totT   = max( 1, $okCnt + $errCnt );
 			$okPct  = (int) round( ( $okCnt / $totT ) * 100 );
 			$errPct = 100 - $okPct;
-			echo '<section class="ag-panel" style="margin-bottom:16px"><div class="ag-panel-header"><h2>' . esc_html__( 'Traffic Health vs Errors (4xx/5xx)', 'aegivorn-security' ) . '</h2><span class="ag-ev-badge ' . ( $slowCnt > 0 ? 'ag-ev-badge--high' : 'ag-ev-badge--low' ) . '">' . esc_html( sprintf( __( 'Slow PHP (>800ms): %d', 'aegivorn-security' ), $slowCnt ) ) . '</span></div>';
+			echo '<section class="ag-panel" style="margin-bottom:16px"><div class="ag-panel-header"><h2>' . esc_html__( 'Traffic Health vs Errors (4xx/5xx)', 'aegivorn-security' ) . '</h2><span class="ag-ev-badge ' . ( $slowCnt > 0 ? 'ag-ev-badge--high' : 'ag-ev-badge--low' ) . '">' . esc_html( sprintf( /* translators: %d: number of slow PHP requests. */ __( 'Slow PHP (>800ms): %d', 'aegivorn-security' ), $slowCnt ) ) . '</span></div>';
 			echo '<div class="ag-stacked-bar"><span class="is-ok" style="width:' . (int) $okPct . '%" title="2xx/3xx: ' . (int) $okCnt . '"></span><span class="is-err" style="width:' . (int) $errPct . '%" title="4xx/5xx: ' . (int) $errCnt . '"></span></div>';
-			echo '<p class="ag-caption">' . esc_html( sprintf( __( 'Healthy (2xx/3xx): %1$d (%2$d%%) · Errors/Blocked (4xx/5xx): %3$d (%4$d%%)', 'aegivorn-security' ), $okCnt, $okPct, $errCnt, $errPct ) ) . '</p>';
+			echo '<p class="ag-caption">' . esc_html( sprintf( /* translators: 1: successful request count, 2: success percentage, 3: error or blocked request count, 4: error percentage. */ __( 'Healthy (2xx/3xx): %1$d (%2$d%%) · Errors/Blocked (4xx/5xx): %3$d (%4$d%%)', 'aegivorn-security' ), $okCnt, $okPct, $errCnt, $errPct ) ) . '</p>';
 			echo '<div class="ag-quick-fixes"><a class="button button-small" href="' . esc_url( $this->url( 'traffic' ) ) . '">' . esc_html__( 'All', 'aegivorn-security' ) . '</a> ';
 			echo '<a class="button button-small" href="' . esc_url( $this->url( 'traffic', array( 'status_class' => 4 ) ) ) . '">' . esc_html__( '4xx Errors', 'aegivorn-security' ) . '</a> ';
 			echo '<a class="button button-small" href="' . esc_url( $this->url( 'traffic', array( 'status_class' => 5 ) ) ) . '">' . esc_html__( '5xx Errors', 'aegivorn-security' ) . '</a> ';
@@ -1741,7 +1783,7 @@ final class Center {
 		if ( $campaigns ) {
 			echo '<section class="ag-panel" style="margin-bottom:16px"><h2>🕸️ ' . esc_html__( 'Detected Registration Pattern Campaigns', 'aegivorn-security' ) . '</h2>';
 			foreach ( $campaigns as $ckey => $cusers ) {
-				echo '<details style="margin-bottom:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px"><summary><strong>' . esc_html( $ckey ) . '</strong> — ' . esc_html( sprintf( __( '%d matching accounts', 'aegivorn-security' ), count( $cusers ) ) ) . '</summary><ul>';
+				echo '<details style="margin-bottom:8px;padding:10px;border:1px solid #e2e8f0;border-radius:10px"><summary><strong>' . esc_html( $ckey ) . '</strong> — ' . esc_html( sprintf( /* translators: %d: number of accounts matching the registration pattern. */ __( '%d matching accounts', 'aegivorn-security' ), count( $cusers ) ) ) . '</summary><ul>';
 				foreach ( array_slice( $cusers, 0, 20 ) as $cu ) {
 					echo '<li><code>' . esc_html( (string) $cu->user_login ) . '</code> · ' . esc_html( (string) $cu->user_email ) . ' (' . esc_html( (string) $cu->user_registered ) . ')</li>';
 				}
@@ -2049,7 +2091,7 @@ final class Center {
 		$this->button( 'send_executive_digest', 'reports', __( 'Send Digest Now', 'aegivorn-security' ) );
 		echo '</div></div>';
 		echo '<form method="get" class="ag-filter-controls"><input type="hidden" name="page" value="aegivorn-security"><input type="hidden" name="section" value="reports"><label for="ag-rep-days">' . esc_html__( 'Period', 'aegivorn-security' ) . '</label> <select id="ag-rep-days" name="days"><option value="1" ' . selected( $days, 1, false ) . '>' . esc_html__( '1 day', 'aegivorn-security' ) . '</option><option value="7" ' . selected( $days, 7, false ) . '>' . esc_html__( '7 days', 'aegivorn-security' ) . '</option><option value="30" ' . selected( $days, 30, false ) . '>' . esc_html__( '30 days', 'aegivorn-security' ) . '</option></select> <button class="button">' . esc_html__( 'Apply', 'aegivorn-security' ) . '</button></form>';
-		echo '<p><strong>' . esc_html( sprintf( __( 'Overall Security Score: %d / 100', 'aegivorn-security' ), (int) $weighted['total'] ) ) . '</strong> · ' . esc_html( sprintf( /* translators: %s: number of UTC reporting days. */ __( 'Reporting period: %s days.', 'aegivorn-security' ), number_format_i18n( $days ) ) ) . '</p><div class="ag-metrics">';
+		echo '<p><strong>' . esc_html( sprintf( /* translators: %d: security score out of 100. */ __( 'Overall Security Score: %d / 100', 'aegivorn-security' ), (int) $weighted['total'] ) ) . '</strong> · ' . esc_html( sprintf( /* translators: %s: number of UTC reporting days. */ __( 'Reporting period: %s days.', 'aegivorn-security' ), number_format_i18n( $days ) ) ) . '</p><div class="ag-metrics">';
 		Workspace::metric( __( 'Actions taken (blocks)', 'aegivorn-security' ), $report['actions_taken'] === null ? '—' : number_format_i18n( $report['actions_taken'] ), '', 'lock', 'violet' );
 		Workspace::metric( __( 'Failed logins', 'aegivorn-security' ), $report['activity']['failed'] === null ? '—' : number_format_i18n( $report['activity']['failed'] ), '', 'pulse', 'blue' );
 		Workspace::metric( __( 'Open incidents', 'aegivorn-security' ), $report['open_incidents'] === null ? '—' : number_format_i18n( $report['open_incidents'] ), '', 'target', 'amber' );
@@ -2677,7 +2719,7 @@ final class Center {
 		header( 'Content-Disposition: attachment; filename="aegivorn-' . sanitize_file_name( $name ) . '-' . gmdate( 'Y-m-d' ) . '.csv"' );
 		$out = fopen( 'php://output', 'w' );
 		if ( $out !== false ) {
-			fwrite( $out, "\xEF\xBB\xBF" );
+			fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Write a CSV response to php://output; this is not a filesystem file.
 			$safe = static function ( string $v ): string {
 				if ( $v !== '' && in_array( $v[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
 					return "'" . $v;
@@ -2706,7 +2748,7 @@ final class Center {
 					)
 				);
 			}
-			fclose( $out );
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the CSV response stream.
 		}
 		exit;
 	}
@@ -2760,14 +2802,49 @@ final class Center {
 			.ag-ev-drawer-kv dt{font-weight:700;color:#475569}
 			.ag-ev-drawer-kv dd{margin:0;color:#0f172a;word-break:break-word}
 		</style>';
-		$evAll   = max( 1, (int) ( $evStats['total'] ?? 0 ) );
+		$evAll = max( 1, (int) ( $evStats['total'] ?? 0 ) );
 		$this->renderScoutRings(
 			array(
-				array( 'label' => __( 'همه رخدادها (۷ روز)', 'aegivorn-security' ), 'count' => (int) ( $evStats['total'] ?? 0 ), 'pct' => 100, 'color' => '#2563eb', 'url' => $this->url( 'events' ), 'active' => $filters['module'] === '' && $filters['outcome'] === '' ),
-				array( 'label' => __( 'فایروال و IP', 'aegivorn-security' ), 'count' => (int) ( $evStats['firewall'] ?? 0 ), 'pct' => (int) round( ( (int) ( $evStats['firewall'] ?? 0 ) / $evAll ) * 100 ), 'color' => '#ef4444', 'url' => $this->url( 'events', array( 'module' => 'firewall' ) ), 'active' => $filters['module'] === 'firewall' ),
-				array( 'label' => __( 'ورود و رمز', 'aegivorn-security' ), 'count' => (int) ( $evStats['authentication'] ?? 0 ), 'pct' => (int) round( ( (int) ( $evStats['authentication'] ?? 0 ) / $evAll ) * 100 ), 'color' => '#f59e0b', 'url' => $this->url( 'events', array( 'module' => 'authentication' ) ), 'active' => $filters['module'] === 'authentication' ),
-				array( 'label' => __( 'ثبت‌نام اسپم', 'aegivorn-security' ), 'count' => (int) ( $evStats['registration'] ?? 0 ), 'pct' => (int) round( ( (int) ( $evStats['registration'] ?? 0 ) / $evAll ) * 100 ), 'color' => '#8b5cf6', 'url' => $this->url( 'events', array( 'module' => 'registration' ) ), 'active' => $filters['module'] === 'registration' ),
-				array( 'label' => __( 'مسدودشده‌ها', 'aegivorn-security' ), 'count' => (int) ( $evStats['blocked'] ?? 0 ), 'pct' => (int) round( ( (int) ( $evStats['blocked'] ?? 0 ) / $evAll ) * 100 ), 'color' => '#10b981', 'url' => $this->url( 'events', array( 'outcome' => 'reject' ) ), 'active' => $filters['outcome'] === 'reject' ),
+				array(
+					'label'  => __( 'همه رخدادها (۷ روز)', 'aegivorn-security' ),
+					'count'  => (int) ( $evStats['total'] ?? 0 ),
+					'pct'    => 100,
+					'color'  => '#2563eb',
+					'url'    => $this->url( 'events' ),
+					'active' => $filters['module'] === '' && $filters['outcome'] === '',
+				),
+				array(
+					'label'  => __( 'فایروال و IP', 'aegivorn-security' ),
+					'count'  => (int) ( $evStats['firewall'] ?? 0 ),
+					'pct'    => (int) round( ( (int) ( $evStats['firewall'] ?? 0 ) / $evAll ) * 100 ),
+					'color'  => '#ef4444',
+					'url'    => $this->url( 'events', array( 'module' => 'firewall' ) ),
+					'active' => $filters['module'] === 'firewall',
+				),
+				array(
+					'label'  => __( 'ورود و رمز', 'aegivorn-security' ),
+					'count'  => (int) ( $evStats['authentication'] ?? 0 ),
+					'pct'    => (int) round( ( (int) ( $evStats['authentication'] ?? 0 ) / $evAll ) * 100 ),
+					'color'  => '#f59e0b',
+					'url'    => $this->url( 'events', array( 'module' => 'authentication' ) ),
+					'active' => $filters['module'] === 'authentication',
+				),
+				array(
+					'label'  => __( 'ثبت‌نام اسپم', 'aegivorn-security' ),
+					'count'  => (int) ( $evStats['registration'] ?? 0 ),
+					'pct'    => (int) round( ( (int) ( $evStats['registration'] ?? 0 ) / $evAll ) * 100 ),
+					'color'  => '#8b5cf6',
+					'url'    => $this->url( 'events', array( 'module' => 'registration' ) ),
+					'active' => $filters['module'] === 'registration',
+				),
+				array(
+					'label'  => __( 'مسدودشده‌ها', 'aegivorn-security' ),
+					'count'  => (int) ( $evStats['blocked'] ?? 0 ),
+					'pct'    => (int) round( ( (int) ( $evStats['blocked'] ?? 0 ) / $evAll ) * 100 ),
+					'color'  => '#10b981',
+					'url'    => $this->url( 'events', array( 'outcome' => 'reject' ) ),
+					'active' => $filters['outcome'] === 'reject',
+				),
 			)
 		);
 
@@ -2775,7 +2852,7 @@ final class Center {
 		$summary     = $this->log->topSummary( $summaryDays );
 		$hourly      = $summary['hourly'] ?? array();
 		$maxHour     = max( 1, ...( $hourly ?: array( 1 ) ) );
-		echo '<div class="ag-ev-spark-card"><div class="ag-ev-spark-head"><h4 class="ag-ev-spark-title">' . esc_html__( '24-hour attack & event wave', 'aegivorn-security' ) . '</h4><span class="ag-ev-badge ag-ev-badge--info">' . esc_html( sprintf( __( 'Peak: %s/hr', 'aegivorn-security' ), number_format_i18n( $maxHour ) ) ) . '</span></div><div class="ag-ev-spark-bars">';
+		echo '<div class="ag-ev-spark-card"><div class="ag-ev-spark-head"><h4 class="ag-ev-spark-title">' . esc_html__( '24-hour attack & event wave', 'aegivorn-security' ) . '</h4><span class="ag-ev-badge ag-ev-badge--info">' . esc_html( sprintf( /* translators: %s: peak requests per hour. */ __( 'Peak: %s/hr', 'aegivorn-security' ), number_format_i18n( $maxHour ) ) ) . '</span></div><div class="ag-ev-spark-bars">';
 		foreach ( $hourly as $idx => $cnt ) {
 			$hPct   = max( 6, (int) round( ( $cnt / $maxHour ) * 100 ) );
 			$isPeak = $cnt > 0 && $cnt >= ( $maxHour * 0.75 );
@@ -2873,7 +2950,7 @@ final class Center {
 				array( 'grouped' => $grouped ? '0' : '1' )
 			)
 		);
-		$liveToggleUrl = $this->url(
+		$liveToggleUrl  = $this->url(
 			'events',
 			array_merge(
 				$_GET, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only URL builder.
@@ -2897,7 +2974,10 @@ final class Center {
 			'country'   => $filters['country'],
 			'q'         => $filters['search'],
 		);
-		foreach ( array( 'export_events' => __( 'Export filtered JSON', 'aegivorn-security' ), 'export_events_csv' => __( 'Export filtered CSV', 'aegivorn-security' ) ) as $expOp => $expLbl ) {
+		foreach ( array(
+			'export_events'     => __( 'Export filtered JSON', 'aegivorn-security' ),
+			'export_events_csv' => __( 'Export filtered CSV', 'aegivorn-security' ),
+		) as $expOp => $expLbl ) {
 			$this->startForm( $expOp, 'events', 0, 'display:inline' );
 			foreach ( $exportHidden as $hk => $hv ) {
 				if ( $hv !== '' ) {
@@ -2977,12 +3057,18 @@ final class Center {
 				if ( $groups && $groups[ count( $groups ) - 1 ]['key'] === $key ) {
 					$groups[ count( $groups ) - 1 ]['items'][] = $r;
 				} else {
-					$groups[] = array( 'key' => $key, 'items' => array( $r ) );
+					$groups[] = array(
+						'key'   => $key,
+						'items' => array( $r ),
+					);
 				}
 			}
 		} else {
 			foreach ( $rows as $r ) {
-				$groups[] = array( 'key' => (string) $r['id'], 'items' => array( $r ) );
+				$groups[] = array(
+					'key'   => (string) $r['id'],
+					'items' => array( $r ),
+				);
 			}
 		}
 
@@ -3022,29 +3108,29 @@ final class Center {
 			$actor = (int) ( $row['actor'] ?? 0 );
 			$login = (string) ( $row['actor_login'] ?? '' );
 
-			$isBlocked   = $ip !== '' && $blockedIps && Settings::ipInNetworks( $ip, implode( "\n", $blockedIps ) );
-			$isAllowed   = $ip !== '' && $allowlistText !== '' && Settings::ipInNetworks( $ip, $allowlistText );
-			$relTime     = human_time_diff( (int) $row['created'], $now ) . ' ' . __( 'ago', 'aegivorn-security' );
-			$exactTime   = Workspace::formatTime( (int) $row['created'], true );
-			$riskColor   = $risk >= 75 ? '#ef4444' : ( $risk >= 45 ? '#f59e0b' : '#10b981' );
-			$drawerData  = wp_json_encode(
+			$isBlocked  = $ip !== '' && $blockedIps && Settings::ipInNetworks( $ip, implode( "\n", $blockedIps ) );
+			$isAllowed  = $ip !== '' && $allowlistText !== '' && Settings::ipInNetworks( $ip, $allowlistText );
+			$relTime    = human_time_diff( (int) $row['created'], $now ) . ' ' . __( 'ago', 'aegivorn-security' );
+			$exactTime  = Workspace::formatTime( (int) $row['created'], true );
+			$riskColor  = $risk >= 75 ? '#ef4444' : ( $risk >= 45 ? '#f59e0b' : '#10b981' );
+			$drawerData = wp_json_encode(
 				array(
-					'id'         => (int) $row['id'],
-					'time'       => $exactTime,
-					'ip'         => $ip ?: '—',
-					'country'    => $cc !== '' ? IpIntel::flag( $cc ) . ' ' . IpIntel::countryName( $cc ) : '—',
-					'provider'   => (string) ( $meta['provider'] ?? '' ),
-					'method'     => $meth ?: '—',
-					'path'       => $path ?: '—',
-					'user'       => $login !== '' ? $login . ' (#' . $actor . ')' : ( $actor > 0 ? '#' . $actor : '—' ),
-					'ua'         => $ua ?: '—',
-					'module'     => ReasonLabels::module( (string) $row['module'] ),
-					'reason'     => ReasonLabels::describe( $rsn ) . ' (' . $rsn . ')',
-					'severity'   => ReasonLabels::severity( $sev ),
-					'outcome'    => ReasonLabels::outcome( $out ),
-					'risk'       => $risk . '/100',
-					'reference'  => $ref,
-					'history7d'  => $ip !== '' ? $this->log->ipHistoryCount( $ip, 7 ) : 0,
+					'id'        => (int) $row['id'],
+					'time'      => $exactTime,
+					'ip'        => $ip ?: '—',
+					'country'   => $cc !== '' ? IpIntel::flag( $cc ) . ' ' . IpIntel::countryName( $cc ) : '—',
+					'provider'  => (string) ( $meta['provider'] ?? '' ),
+					'method'    => $meth ?: '—',
+					'path'      => $path ?: '—',
+					'user'      => $login !== '' ? $login . ' (#' . $actor . ')' : ( $actor > 0 ? '#' . $actor : '—' ),
+					'ua'        => $ua ?: '—',
+					'module'    => ReasonLabels::module( (string) $row['module'] ),
+					'reason'    => ReasonLabels::describe( $rsn ) . ' (' . $rsn . ')',
+					'severity'  => ReasonLabels::severity( $sev ),
+					'outcome'   => ReasonLabels::outcome( $out ),
+					'risk'      => $risk . '/100',
+					'reference' => $ref,
+					'history7d' => $ip !== '' ? $this->log->ipHistoryCount( $ip, 7 ) : 0,
 				)
 			);
 
@@ -3151,8 +3237,8 @@ final class Center {
 			var act=document.getElementById("ag-ev-drawer-actions");
 			act.innerHTML="";
 			if(d.ip && d.ip!=="—"){
-				act.innerHTML=\'<form method="post" action="' . $postUrl . '"><input type="hidden" name="action" value="aegivorn_action"><input type="hidden" name="operation" value="event_block_ip"><input type="hidden" name="section" value="events"><input type="hidden" name="_wpnonce" value="' . esc_js( $blockNonce ) . '"><input type="hidden" name="ip" value="\'+d.ip.replace(/"/g,"")+\'"><input type="hidden" name="minutes" value="1440"><button class="button button-primary">' . esc_js( __( 'Block IP (24h)', 'aegivorn-security' ) ) . '</button></form>\'
-				+\'<form method="post" action="' . $postUrl . '"><input type="hidden" name="action" value="aegivorn_action"><input type="hidden" name="operation" value="event_allowlist_ip"><input type="hidden" name="section" value="events"><input type="hidden" name="_wpnonce" value="' . esc_js( $blockNonce ) . '"><input type="hidden" name="ip" value="\'+d.ip.replace(/"/g,"")+\'"><button class="button">' . esc_js( __( 'Allowlist IP', 'aegivorn-security' ) ) . '</button></form>\';
+				act.innerHTML=\'<form method="post" action="' . esc_js( esc_url( $postUrl ) ) . '"><input type="hidden" name="action" value="aegivorn_action"><input type="hidden" name="operation" value="event_block_ip"><input type="hidden" name="section" value="events"><input type="hidden" name="_wpnonce" value="' . esc_js( $blockNonce ) . '"><input type="hidden" name="ip" value="\'+d.ip.replace(/"/g,"")+\'"><input type="hidden" name="minutes" value="1440"><button class="button button-primary">' . esc_js( __( 'Block IP (24h)', 'aegivorn-security' ) ) . '</button></form>\'
+				+\'<form method="post" action="' . esc_js( esc_url( $postUrl ) ) . '"><input type="hidden" name="action" value="aegivorn_action"><input type="hidden" name="operation" value="event_allowlist_ip"><input type="hidden" name="section" value="events"><input type="hidden" name="_wpnonce" value="' . esc_js( $blockNonce ) . '"><input type="hidden" name="ip" value="\'+d.ip.replace(/"/g,"")+\'"><button class="button">' . esc_js( __( 'Allowlist IP', 'aegivorn-security' ) ) . '</button></form>\';
 			}
 			document.getElementById("ag-ev-drawer-backdrop").style.display="flex";
 		}

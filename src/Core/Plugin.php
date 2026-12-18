@@ -99,8 +99,8 @@ final class Plugin {
 		( new RestPiiGuard( $policy, $log ) )->register();
 		( new SecurityHeaders( $policy, $log ) )->register();
 		( new AiScraperGuard( $policy, $log ) )->register();
-		$reqMethod  = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
-		$reqUri     = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+		$reqMethod     = strtoupper( is_string( $_SERVER['REQUEST_METHOD'] ?? null ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET' );
+		$reqUri        = is_string( $_SERVER['REQUEST_URI'] ?? null ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$isInteractive = is_admin()
 			|| $reqMethod === 'POST'
 			|| ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() )

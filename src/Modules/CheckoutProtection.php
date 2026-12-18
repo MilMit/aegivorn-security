@@ -94,7 +94,10 @@ final class CheckoutProtection {
 						'data'    => array( 'status' => 429 ),
 					),
 					429,
-					array( 'Retry-After' => (string) $cardRetry, 'Cache-Control' => 'no-store' )
+					array(
+						'Retry-After'   => (string) $cardRetry,
+						'Cache-Control' => 'no-store',
+					)
 				);
 			}
 		}

@@ -1,5 +1,23 @@
 name: Test Aegivorn
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths:
+      - '.github/workflows/plugin-tests.yml'
+      - 'assets/**'
+      - 'languages/**'
+      - 'resources/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'vendor/lbuchs/**'
+      - 'aegivorn-security.php'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'uninstall.php'
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

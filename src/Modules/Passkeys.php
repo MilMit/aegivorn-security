@@ -65,6 +65,7 @@ final class Passkeys {
 			<div class="ag-profile-head">
 				<h2 class="ag-profile-title">🔑 <?php echo esc_html__( 'Aegivorn passkeys', 'aegivorn-security' ); ?></h2>
 				<span class="ag-profile-badge <?php echo ! empty( $rows ) ? 'is-on' : 'is-off'; ?>">
+					<?php /* translators: %d: number of registered passkeys. */ ?>
 					<?php echo esc_html( sprintf( __( '%d کلید ثبت‌شده', 'aegivorn-security' ), count( $rows ) ) ); ?>
 				</span>
 			</div>

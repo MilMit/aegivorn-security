@@ -43,7 +43,7 @@ final class NetworkRules {
 			'path'    => $path,
 			'expires' => time() + $minutes * MINUTE_IN_SECONDS,
 		);
-		$saved = update_option( self::OPTION, $rules, false );
+		$saved        = update_option( self::OPTION, $rules, false );
 		if ( $saved ) {
 			\Aegivorn\Security\AdminShield\ServerRules::syncIpBlocks();
 		}

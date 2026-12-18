@@ -1,7 +1,19 @@
 name: CodeQL
 on:
   push:
+    paths:
+      - '.github/workflows/codeql.yml'
+      - 'assets/js/**'
+      - '**/*.js'
+      - '**/*.mjs'
+      - '**/*.cjs'
   pull_request:
+    paths:
+      - '.github/workflows/codeql.yml'
+      - 'assets/js/**'
+      - '**/*.js'
+      - '**/*.mjs'
+      - '**/*.cjs'
   workflow_dispatch:
   schedule:
     - cron: '11 2 * * 3'

@@ -48,7 +48,12 @@ final class MagicLinkLogin {
 					if ( is_wp_error( $res ) ) {
 						return $res;
 					}
-					return rest_ensure_response( array( 'sent' => true, 'message' => __( 'If an account matches that email, a sign-in link has been sent.', 'aegivorn-security' ) ) );
+					return rest_ensure_response(
+						array(
+							'sent'    => true,
+							'message' => __( 'If an account matches that email, a sign-in link has been sent.', 'aegivorn-security' ),
+						)
+					);
 				},
 			)
 		);
@@ -82,8 +87,8 @@ final class MagicLinkLogin {
 		// Step 1: Request magic link via POST.
 		$notice = '';
 		if ( isset( $_POST['aegivorn_magic_email'] ) && is_string( $_POST['aegivorn_magic_email'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$email = sanitize_email( wp_unslash( $_POST['aegivorn_magic_email'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$res   = $this->issueForEmail( $email );
+			$email  = sanitize_email( wp_unslash( $_POST['aegivorn_magic_email'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$res    = $this->issueForEmail( $email );
 			$notice = is_wp_error( $res ) ? $res->get_error_message() : __( 'If an account matches that email, a sign-in link has been sent.', 'aegivorn-security' );
 		}
 

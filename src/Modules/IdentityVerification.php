@@ -132,9 +132,23 @@ final class IdentityVerification {
 				exit;
 			}
 			if ( $code === '' ) {
-				return new WP_Error( 'aegivorn_2fa_required', __( 'Two-factor authentication code is required.', 'aegivorn-security' ), array( 'status' => 403, 'requires_2fa' => true ) );
+				return new WP_Error(
+					'aegivorn_2fa_required',
+					__( 'Two-factor authentication code is required.', 'aegivorn-security' ),
+					array(
+						'status'       => 403,
+						'requires_2fa' => true,
+					)
+				);
 			}
-			return new WP_Error( 'aegivorn_2fa_invalid', __( 'Sign-in requires a valid authenticator or recovery code.', 'aegivorn-security' ), array( 'status' => 403, 'requires_2fa' => true ) );
+			return new WP_Error(
+				'aegivorn_2fa_invalid',
+				__( 'Sign-in requires a valid authenticator or recovery code.', 'aegivorn-security' ),
+				array(
+					'status'       => 403,
+					'requires_2fa' => true,
+				)
+			);
 		} catch ( \RuntimeException | \JsonException ) {
 			return new WP_Error( 'aegivorn_factor_state', __( 'Security verification is unavailable.', 'aegivorn-security' ) );
 		}
@@ -163,9 +177,9 @@ final class IdentityVerification {
 				}
 			}
 		}
-		$ctype = isset( $_SERVER['CONTENT_TYPE'] ) && is_string( $_SERVER['CONTENT_TYPE'] ) ? strtolower( $_SERVER['CONTENT_TYPE'] ) : '';
+		$ctype = isset( $_SERVER['CONTENT_TYPE'] ) && is_string( $_SERVER['CONTENT_TYPE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['CONTENT_TYPE'] ) ) ) : '';
 		if ( str_contains( $ctype, 'application/json' ) ) {
-			$raw = @file_get_contents( 'php://input' );
+			$raw = file_get_contents( 'php://input' );
 			if ( is_string( $raw ) && $raw !== '' && strlen( $raw ) <= 65536 ) {
 				$json = json_decode( $raw, true );
 				if ( is_array( $json ) ) {
@@ -226,7 +240,12 @@ final class IdentityVerification {
 					if ( ! $user instanceof WP_User || ! $this->verifySensitiveAction( $user, $code ) ) {
 						return new WP_Error( 'aegivorn_2fa_invalid', __( 'Invalid or expired two-factor authentication code.', 'aegivorn-security' ), array( 'status' => 403 ) );
 					}
-					return rest_ensure_response( array( 'verified' => true, 'user_id' => $uid ) );
+					return rest_ensure_response(
+						array(
+							'verified' => true,
+							'user_id'  => $uid,
+						)
+					);
 				},
 			)
 		);
@@ -275,12 +294,26 @@ final class IdentityVerification {
 			$code = $this->extractSubmittedFactor();
 		}
 		if ( $code === '' ) {
-			return new WP_Error( 'aegivorn_2fa_required', __( 'Two-factor authentication code is required.', 'aegivorn-security' ), array( 'status' => 403, 'requires_2fa' => true ) );
+			return new WP_Error(
+				'aegivorn_2fa_required',
+				__( 'Two-factor authentication code is required.', 'aegivorn-security' ),
+				array(
+					'status'       => 403,
+					'requires_2fa' => true,
+				)
+			);
 		}
 		if ( $this->rates->consume( 'factor', (string) $user->ID, 8, 300 ) === 0 && $this->consumeFactor( $user->ID, $row, $code ) ) {
 			return true;
 		}
-		return new WP_Error( 'aegivorn_2fa_invalid', __( 'Invalid or expired two-factor authentication code.', 'aegivorn-security' ), array( 'status' => 403, 'requires_2fa' => true ) );
+		return new WP_Error(
+			'aegivorn_2fa_invalid',
+			__( 'Invalid or expired two-factor authentication code.', 'aegivorn-security' ),
+			array(
+				'status'       => 403,
+				'requires_2fa' => true,
+			)
+		);
 	}
 
 	private function shouldShowTwoStepChallenge(): bool {
@@ -503,15 +536,15 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 		foreach ( $pkUsers as $uid ) {
 			$passkeyIds[ (int) $uid ] = true;
 		}
-		$rolesRaw = is_string( $settings['enforce_2fa_roles'] ?? null ) ? $settings['enforce_2fa_roles'] : '';
-		$roles    = array_values( array_filter( array_map( 'trim', explode( ',', strtolower( $rolesRaw ) ) ) ) );
-		$admins   = get_users(
+		$rolesRaw  = is_string( $settings['enforce_2fa_roles'] ?? null ) ? $settings['enforce_2fa_roles'] : '';
+		$roles     = array_values( array_filter( array_map( 'trim', explode( ',', strtolower( $rolesRaw ) ) ) ) );
+		$admins    = get_users(
 			array(
 				'role'   => 'administrator',
 				'fields' => array( 'ID' ),
 			)
 		);
-		$eligible = $roles ? get_users(
+		$eligible  = $roles ? get_users(
 			array(
 				'role__in' => $roles,
 				'fields'   => array( 'ID' ),

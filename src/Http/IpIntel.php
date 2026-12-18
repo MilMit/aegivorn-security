@@ -75,17 +75,29 @@ final class IpIntel {
 	 */
 	public static function networkType( string $ip ): array {
 		if ( $ip === '' || filter_var( $ip, FILTER_VALIDATE_IP ) === false ) {
-			return array( 'kind' => 'unknown', 'provider' => '' );
+			return array(
+				'kind'     => 'unknown',
+				'provider' => '',
+			);
 		}
 		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) === false ) {
-			return array( 'kind' => 'local', 'provider' => 'Private/Local' );
+			return array(
+				'kind'     => 'local',
+				'provider' => 'Private/Local',
+			);
 		}
 		foreach ( self::DATACENTER_CIDRS as $provider => $cidrs ) {
 			if ( Settings::ipInNetworks( $ip, implode( "\n", $cidrs ) ) ) {
-				return array( 'kind' => 'datacenter', 'provider' => $provider );
+				return array(
+					'kind'     => 'datacenter',
+					'provider' => $provider,
+				);
 			}
 		}
-		return array( 'kind' => 'standard', 'provider' => '' );
+		return array(
+			'kind'     => 'standard',
+			'provider' => '',
+		);
 	}
 
 	/**
@@ -94,14 +106,23 @@ final class IpIntel {
 	public static function classifyUserAgent( string $ua ): array {
 		$ua = trim( preg_replace( '/[\x00-\x1f\x7f]/', '', $ua ) ?? '' );
 		if ( $ua === '' ) {
-			return array( 'kind' => 'unknown', 'label' => 'Empty UA' );
+			return array(
+				'kind'  => 'unknown',
+				'label' => 'Empty UA',
+			);
 		}
 		$lower = strtolower( $ua );
 		if ( preg_match( '/\b(curl|wget|python-requests|python-urllib|go-http-client|httpie|libwww-perl|nikto|sqlmap|nuclei|masscan|nmap|zgrab|wpscan|scrapy|aiohttp|axios)\b/i', $ua, $m ) ) {
-			return array( 'kind' => 'bot', 'label' => $m[1] );
+			return array(
+				'kind'  => 'bot',
+				'label' => $m[1],
+			);
 		}
 		if ( preg_match( '/\b(bot|crawler|spider|headlesschrome|phantomjs|slurp|ahrefs|semrush|mj12bot|dotbot|bytespider|gptbot)\b/i', $ua, $m ) ) {
-			return array( 'kind' => 'bot', 'label' => $m[1] );
+			return array(
+				'kind'  => 'bot',
+				'label' => $m[1],
+			);
 		}
 		$browser = 'Browser';
 		if ( str_contains( $lower, 'edg/' ) ) {
@@ -113,7 +134,7 @@ final class IpIntel {
 		} elseif ( str_contains( $lower, 'safari/' ) ) {
 			$browser = 'Safari';
 		}
-		$os = '';
+		$os   = '';
 		$kind = 'desktop';
 		if ( str_contains( $lower, 'android' ) ) {
 			$os   = 'Android';

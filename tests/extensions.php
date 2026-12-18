@@ -70,8 +70,8 @@ try {
 
 	$email = 'qa-' . bin2hex( random_bytes( 6 ) ) . '@example.test';
 	$capture = static function ( mixed $prior, array $mail ) use ( &$code ): bool {
-		preg_match( '/\b[0-9]{6}\b/', $mail['message'], $result );
-		$code = $result[0] ?? '';
+		preg_match( '/<p dir="ltr"[^>]*>([0-9]{6})<\/p>/', $mail['message'], $result );
+		$code = $result[1] ?? '';
 		return true;
 	};
 	add_filter( 'pre_wp_mail', $capture, 10, 2 );

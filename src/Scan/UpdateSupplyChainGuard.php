@@ -57,7 +57,7 @@ final class UpdateSupplyChainGuard {
 				if ( ++$count > 200 || $file->getSize() > 524288 ) {
 					continue;
 				}
-				$code = @file_get_contents( $file->getPathname() );
+				$code = file_get_contents( $file->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read a bounded local plugin file during an offline integrity scan.
 				if ( ! is_string( $code ) ) {
 					continue;
 				}
@@ -69,7 +69,8 @@ final class UpdateSupplyChainGuard {
 					);
 				}
 			}
-		} catch ( \Throwable ) {
+		} catch ( \Throwable $error ) {
+			do_action( 'aegivorn_scan_warning', 'update_supply_chain_incomplete' );
 		}
 		return $hits;
 	}

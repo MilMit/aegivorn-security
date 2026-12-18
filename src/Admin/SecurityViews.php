@@ -81,7 +81,7 @@ final class SecurityViews {
 			?>
 			<section class="ag-panel" style="margin-bottom:16px">
 				<div class="ag-panel-header">
-					<h2><?php echo esc_html( sprintf( __( 'Live Security Score: %d / 100', 'aegivorn-security' ), $wTotal ) ); ?></h2>
+					<h2><?php /* translators: %d: security score out of 100. */ echo esc_html( sprintf( __( 'Live Security Score: %d / 100', 'aegivorn-security' ), $wTotal ) ); ?></h2>
 					<a class="button" href="<?php echo esc_url( Workspace::url( 'reports' ) ); ?>"><?php esc_html_e( 'Executive Report', 'aegivorn-security' ); ?></a>
 				</div>
 				<div class="ag-score-bar-track"><div class="ag-score-bar-fill" style="width:<?php echo (int) $wTotal; ?>%;background:<?php echo esc_attr( $wColor ); ?>"></div></div>
@@ -105,7 +105,7 @@ final class SecurityViews {
 			<section class="ag-panel" style="margin-bottom:16px">
 				<div class="ag-panel-header">
 					<h2><?php esc_html_e( 'Weekly Attack Heatmap (7 days × 24 hours)', 'aegivorn-security' ); ?></h2>
-					<span class="ag-ev-badge ag-ev-badge--info"><?php echo esc_html( sprintf( __( 'Peak: %s/hr', 'aegivorn-security' ), number_format_i18n( (int) $heatmap['max'] ) ) ); ?></span>
+					<span class="ag-ev-badge ag-ev-badge--info"><?php /* translators: %s: peak requests per hour. */ echo esc_html( sprintf( __( 'Peak: %s/hr', 'aegivorn-security' ), number_format_i18n( (int) $heatmap['max'] ) ) ); ?></span>
 				</div>
 				<div class="ag-heatmap-wrap">
 					<?php
@@ -377,11 +377,17 @@ final class SecurityViews {
 		$avFilter  = Request::input( $_GET, 'av_filter', 16 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only antivirus queue filter.
 		$avFilter  = in_array( $avFilter, array( 'all', 'matched', 'suspicious', 'secrets' ), true ) ? $avFilter : 'all';
 		$hideCache = Request::input( $_GET, 'hide_cache', 2 ) === '1'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only antivirus queue filter.
-		$matches  = $this->data->findingCount( 'files', array( 'Matched Hash' ) );
-		$review   = $this->data->findingCount( 'files', array( 'Suspicious', 'Review Content' ) );
-		$secrets  = $this->data->findingCount( 'secrets', array( 'Sensitive Data Review' ) );
-		$filesUrl = static fn ( string $f, ?bool $hc = null ): string => Workspace::url( 'antivirus', array( 'av_filter' => $f, 'hide_cache' => ( $hc ?? $hideCache ) ? '1' : '0' ) );
-		$date     = $matches ? wp_date( 'M j, H:i', $matches['updated'] ) : __( 'Not checked', 'aegivorn-security' );
+		$matches   = $this->data->findingCount( 'files', array( 'Matched Hash' ) );
+		$review    = $this->data->findingCount( 'files', array( 'Suspicious', 'Review Content' ) );
+		$secrets   = $this->data->findingCount( 'secrets', array( 'Sensitive Data Review' ) );
+		$filesUrl  = static fn ( string $f, ?bool $hc = null ): string => Workspace::url(
+			'antivirus',
+			array(
+				'av_filter'  => $f,
+				'hide_cache' => ( $hc ?? $hideCache ) ? '1' : '0',
+			)
+		);
+		$date      = $matches ? wp_date( 'M j, H:i', $matches['updated'] ) : __( 'Not checked', 'aegivorn-security' );
 
 		echo '<div class="ag-metrics">';
 		Workspace::metric( __( 'File entries processed', 'aegivorn-security' ), self::number( $matches['processed'] ?? null ), $date, 'scan', 'violet', $filesUrl( 'all' ) );
@@ -481,7 +487,7 @@ final class SecurityViews {
 		$malware   = $this->data->findingCount( 'files', array( 'Suspicious', 'Matched Hash', 'Review Content' ) );
 		$users     = $this->data->findingCount( 'users', array( 'Review Account' ) );
 		$remaining = (int) ( $openInc ?? 0 ) + (int) ( $malware['count'] ?? 0 ) + (int) ( $users['count'] ?? 0 );
-		$rep = array(
+		$rep       = array(
 			'generated'       => gmdate( DATE_ATOM ),
 			'version'         => AEGIVORN_VERSION,
 			'period_days'     => $days,

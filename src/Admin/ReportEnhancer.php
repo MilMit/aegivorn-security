@@ -43,10 +43,10 @@ final class ReportEnhancer {
 			$auth += 10;
 		}
 
-		$integrity = 0;
-		$db        = $storage->db;
-		$jobsTable = $storage->table( 'scan_jobs' );
-		$completed = (int) $db->get_var( "SELECT COUNT(*) FROM {$jobsTable} WHERE status = 'completed'" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$integrity  = 0;
+		$db         = $storage->db;
+		$jobs_table = $storage->table( 'scan_jobs' );
+		$completed  = (int) $db->get_var( "SELECT COUNT(*) FROM {$jobs_table} WHERE status = 'completed'" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( $completed > 0 ) {
 			$integrity += 15;
 		}
@@ -65,25 +65,61 @@ final class ReportEnhancer {
 		$total = min( 100, $firewall + $auth + $integrity + $updates );
 		$fixes = array();
 		if ( $firewall < 25 ) {
-			$fixes[] = array( 'label' => __( 'Enable Balanced/Strict Firewall & Early WAF', 'aegivorn-security' ), 'section' => 'firewall', 'points' => 25 - $firewall );
+			$fixes[] = array(
+				'label'   => __( 'Enable Balanced/Strict Firewall & Early WAF', 'aegivorn-security' ),
+				'section' => 'firewall',
+				'points'  => 25 - $firewall,
+			);
 		}
 		if ( $auth < 25 ) {
-			$fixes[] = array( 'label' => __( 'Enable Login Check & Admin 2FA', 'aegivorn-security' ), 'section' => 'settings', 'points' => 25 - $auth );
+			$fixes[] = array(
+				'label'   => __( 'Enable Login Check & Admin 2FA', 'aegivorn-security' ),
+				'section' => 'settings',
+				'points'  => 25 - $auth,
+			);
 		}
 		if ( $integrity < 25 ) {
-			$fixes[] = array( 'label' => __( 'Run File & Integrity Baseline Scan', 'aegivorn-security' ), 'section' => 'scans', 'points' => 25 - $integrity );
+			$fixes[] = array(
+				'label'   => __( 'Run File & Integrity Baseline Scan', 'aegivorn-security' ),
+				'section' => 'scans',
+				'points'  => 25 - $integrity,
+			);
 		}
 		if ( $updates < 25 ) {
-			$fixes[] = array( 'label' => __( 'Harden File Editor & HTTPS Settings', 'aegivorn-security' ), 'section' => 'diagnostics', 'points' => 25 - $updates );
+			$fixes[] = array(
+				'label'   => __( 'Harden File Editor & HTTPS Settings', 'aegivorn-security' ),
+				'section' => 'diagnostics',
+				'points'  => 25 - $updates,
+			);
 		}
 
 		return array(
 			'total'   => $total,
 			'pillars' => array(
-				array( 'label' => __( 'Firewall & WAF', 'aegivorn-security' ), 'score' => $firewall, 'max' => 25, 'color' => '#2563eb' ),
-				array( 'label' => __( 'Authentication', 'aegivorn-security' ), 'score' => $auth, 'max' => 25, 'color' => '#8b5cf6' ),
-				array( 'label' => __( 'File Integrity', 'aegivorn-security' ), 'score' => $integrity, 'max' => 25, 'color' => '#10b981' ),
-				array( 'label' => __( 'Hardening & SSL', 'aegivorn-security' ), 'score' => $updates, 'max' => 25, 'color' => '#f59e0b' ),
+				array(
+					'label' => __( 'Firewall & WAF', 'aegivorn-security' ),
+					'score' => $firewall,
+					'max'   => 25,
+					'color' => '#2563eb',
+				),
+				array(
+					'label' => __( 'Authentication', 'aegivorn-security' ),
+					'score' => $auth,
+					'max'   => 25,
+					'color' => '#8b5cf6',
+				),
+				array(
+					'label' => __( 'File Integrity', 'aegivorn-security' ),
+					'score' => $integrity,
+					'max'   => 25,
+					'color' => '#10b981',
+				),
+				array(
+					'label' => __( 'Hardening & SSL', 'aegivorn-security' ),
+					'score' => $updates,
+					'max'   => 25,
+					'color' => '#f59e0b',
+				),
 			),
 			'fixes'   => $fixes,
 		);
@@ -123,7 +159,10 @@ final class ReportEnhancer {
 				}
 			}
 		}
-		$res = array( 'grid' => $grid, 'max' => $max );
+		$res = array(
+			'grid' => $grid,
+			'max'  => $max,
+		);
 		if ( function_exists( 'wp_cache_set' ) ) {
 			wp_cache_set( 'ev_heatmap_7d', $res, 'aegivorn_stats', 300 );
 		}
@@ -140,12 +179,20 @@ final class ReportEnhancer {
 		$allow  = (string) ( $settings['admin_ip_allowlist'] ?? '' );
 
 		if ( $ip !== '' && $allow !== '' && Settings::ipInNetworks( $ip, $allow ) ) {
-			return array( 'decision' => 'ALLOW', 'rule' => 'admin_ip_allowlist', 'detail' => __( 'Matches admin IP allowlist.', 'aegivorn-security' ) );
+			return array(
+				'decision' => 'ALLOW',
+				'rule'     => 'admin_ip_allowlist',
+				'detail'   => __( 'Matches admin IP allowlist.', 'aegivorn-security' ),
+			);
 		}
 		if ( $ip !== '' ) {
 			$netMatch = NetworkRules::match( $ip, $method, $path );
 			if ( $netMatch !== '' ) {
-				return array( 'decision' => 'BLOCK', 'rule' => 'waf_network_' . $netMatch, 'detail' => __( 'Matches an active temporary IP/path firewall rule.', 'aegivorn-security' ) );
+				return array(
+					'decision' => 'BLOCK',
+					'rule'     => 'waf_network_' . $netMatch,
+					'detail'   => __( 'Matches an active temporary IP/path firewall rule.', 'aegivorn-security' ),
+				);
 			}
 		}
 		$signals = Firewall::signals( $path, array(), '' );
@@ -160,7 +207,11 @@ final class ReportEnhancer {
 				'detail'   => ReasonLabels::describe( (string) $topRule ),
 			);
 		}
-		return array( 'decision' => 'ALLOW', 'rule' => 'clean', 'detail' => __( 'No firewall rules triggered for this request.', 'aegivorn-security' ) );
+		return array(
+			'decision' => 'ALLOW',
+			'rule'     => 'clean',
+			'detail'   => __( 'No firewall rules triggered for this request.', 'aegivorn-security' ),
+		);
 	}
 
 	/**
@@ -169,12 +220,24 @@ final class ReportEnhancer {
 	public static function fileConfidence( string $path, string $classification ): array {
 		$lower = strtolower( $path );
 		if ( str_contains( $lower, '/cache/' ) || str_contains( $lower, '/wpml/twig/' ) || str_contains( $lower, '/elementor/css/' ) || str_contains( $lower, '/litespeed/' ) ) {
-			return array( 'pct' => 25, 'label' => __( 'Likely Cache / Low', 'aegivorn-security' ), 'cls' => 'low' );
+			return array(
+				'pct'   => 25,
+				'label' => __( 'Likely Cache / Low', 'aegivorn-security' ),
+				'cls'   => 'low',
+			);
 		}
 		if ( $classification === 'Matched Hash' ) {
-			return array( 'pct' => 98, 'label' => __( 'Exact Match (98%)', 'aegivorn-security' ), 'cls' => 'critical' );
+			return array(
+				'pct'   => 98,
+				'label' => __( 'Exact Match (98%)', 'aegivorn-security' ),
+				'cls'   => 'critical',
+			);
 		}
-		return array( 'pct' => 78, 'label' => __( 'Suspicious (78%)', 'aegivorn-security' ), 'cls' => 'high' );
+		return array(
+			'pct'   => 78,
+			'label' => __( 'Suspicious (78%)', 'aegivorn-security' ),
+			'cls'   => 'high',
+		);
 	}
 
 	/**
@@ -204,7 +267,7 @@ final class ReportEnhancer {
 	 * Groups recent registrations into potential coordinated spam campaigns by domain or burst window.
 	 */
 	public static function registrationCampaigns( int $limit = 150 ): array {
-		$users = get_users(
+		$users     = get_users(
 			array(
 				'orderby' => 'registered',
 				'order'   => 'DESC',

@@ -56,11 +56,11 @@ final class ApiShield {
 		if ( Settings::safeMode() ) {
 			return;
 		}
-		$uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( ! str_contains( $uri, '/graphql' ) ) {
 			return;
 		}
-		$raw = @file_get_contents( 'php://input' );
+		$raw = file_get_contents( 'php://input' );
 		if ( ! is_string( $raw ) || $raw === '' || strlen( $raw ) > 262144 ) {
 			return;
 		}

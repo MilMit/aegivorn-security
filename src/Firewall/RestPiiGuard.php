@@ -19,7 +19,7 @@ final class RestPiiGuard {
 		add_filter( 'rest_pre_serve_request', array( $this, 'inspectResponse' ), 20, 4 );
 	}
 
-	public function inspectResponse( bool $served, mixed $result, WP_REST_Request $request, mixed $server ): bool {
+	public function inspectResponse( bool $served, mixed $result, WP_REST_Request $request ): bool {
 		if ( $served || Settings::safeMode() || is_user_logged_in() || $request->get_method() !== 'GET' ) {
 			return $served;
 		}
