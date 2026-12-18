@@ -3,10 +3,14 @@
 
 use Aegivorn\Security\Admin\ComponentInventory;
 use Aegivorn\Security\Core\EventLog;
+use Aegivorn\Security\Core\Policy;
+use Aegivorn\Security\Core\Settings;
 use Aegivorn\Security\Database\Store;
+use Aegivorn\Security\Http\RateLimiter;
 use Aegivorn\Security\Scan\BatchScanner;
 use Aegivorn\Security\Scan\FileInspector;
 use Aegivorn\Security\Scan\Jobs;
+use Aegivorn\Security\Modules\Monitoring;
 
 if ( ! defined( 'AEGIVORN_TEST_ENVIRONMENT' ) || ! AEGIVORN_TEST_ENVIRONMENT || is_multisite() ) {
 	throw new RuntimeException( 'Use a disposable single-site WordPress installation.' );
@@ -61,6 +65,8 @@ try {
 	}
 
 	$registration = get_option( 'users_can_register' );
+	// WP-CLI eval-file skips request-only modules; register the module whose hook this fixture exercises.
+	( new Monitoring( new Policy( Settings::get() ), new RateLimiter( $store ), $log ) )->register();
 	update_option( 'users_can_register', ! $registration );
 	update_option( 'users_can_register', $registration );
 	aegivorn_test_antivirus( ( $log->byModule( 'runtime', 1 )[0]['reason'] ?? '' ) === 'registration_setting_changed', 'Runtime captures the registration setting change' );
