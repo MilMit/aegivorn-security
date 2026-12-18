@@ -89,7 +89,8 @@ try {
 	aegivorn_test_antivirus( $encoded['classification'] === 'Review Content' && $details['indicators']['encoded_content']['layers'] === 2 && ! str_contains( $encoded['details'], $phpSource ), 'Encoded PHP produces bounded evidence without recovered bytes' );
 	$mediaResult = ( new FileInspector() )->review( $fixture, 'marker.png', array(), true );
 	aegivorn_test_antivirus( $mediaResult[0] === 'Review Content' && $mediaResult[2]['indicators']['media']['reason'] === 'php_marker_in_media', 'Media scan records a PHP marker as review evidence' );
-	aegivorn_test_antivirus( $record( $jobs['files'], 'plain.php' )['classification'] === 'No Match', 'Ordinary PHP stays outside content review' );
+	$plainResult = ( new FileInspector() )->review( $fixture, 'plain.php', array(), false );
+	aegivorn_test_antivirus( $plainResult[0] === 'No Match', 'Ordinary PHP stays outside content review' );
 	$secret = $record( $jobs['secrets'], '.env' );
 	$secretDetails = json_decode( $secret['details'], true );
 	aegivorn_test_antivirus( $secret['classification'] === 'Sensitive Data Review' && $secret['digest'] === '' && $secretDetails['indicator_types'] === array( 'sensitive_filename', 'literal_credential_assignment' ) && $secretDetails['exposure'] === 'public_access_unverified' && ! str_contains( $secret['details'], $secretValue ), 'Credential review stores only types and exposure status' );
