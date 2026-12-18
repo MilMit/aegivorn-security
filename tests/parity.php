@@ -109,8 +109,8 @@ try {
 		remove_filter( 'pre_wp_mail', $mailCapture );
 	}
 
-	$name = 'wp-admin/aegivorn-qa-' . bin2hex( random_bytes( 6 ) ) . '.txt';
-	file_put_contents( ABSPATH . $name, 'Inert parity regression fixture.' );
+	$name = 'wp-admin/aegivorn-qa-' . bin2hex( random_bytes( 6 ) ) . '.php';
+	file_put_contents( ABSPATH . $name, "<?php // Harmless parity regression fixture.\n" );
 	try {
 		$jobs = new Jobs( $storage, new BatchScanner( $storage, new FileInspector() ), $log );
 		$id = $jobs->start( 'core_extra' );
