@@ -36,6 +36,27 @@ final class AccountQuarantine {
 		return is_array( $meta ) && ! empty( $meta['active'] );
 	}
 
+	/** Determine spam cleanup eligibility without treating missing WooCommerce data as zero orders. */
+	public static function canCleanupUser( bool $isAdmin, bool $isCurrentUser, int $riskScore, ?int $orderCount, bool $requireKnownZeroOrders ): bool {
+		if ( $isAdmin || $isCurrentUser || $riskScore < 65 ) {
+			return false;
+		}
+		if ( $orderCount !== null && $orderCount > 0 ) {
+			return false;
+		}
+		if ( $requireKnownZeroOrders && $orderCount === null ) {
+			return false;
+		}
+		return true;
+	}
+
+	public static function orderCountOrNull( int $userId ): ?int {
+		if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_customer_order_count' ) ) {
+			return (int) wc_get_customer_order_count( $userId );
+		}
+		return null;
+	}
+
 	public function quarantine( int $userId, string $reason = 'manual_review', int $actorId = 0 ): bool {
 		if ( $userId <= 0 || ( $actorId > 0 && $userId === $actorId ) ) {
 			return false;

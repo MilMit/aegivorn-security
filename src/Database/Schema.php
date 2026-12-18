@@ -6,7 +6,7 @@ use Aegivorn\Security\Network\ChecksumRefresh;
 use Aegivorn\Security\Network\GitHubFeed;
 
 final class Schema {
-	public const VERSION = 5;
+	public const VERSION = 6;
 	public const TABLES  = array( 'events', 'rate_limits', 'scan_jobs', 'scan_results', 'state', 'file_quarantine', 'incidents', 'passkeys', 'traffic_samples' );
 
 	public static function activate(): void {
@@ -42,11 +42,21 @@ final class Schema {
 						actor bigint unsigned NOT NULL DEFAULT 0,
 						source varchar(64) NOT NULL DEFAULT '',
 						reference char(16) NOT NULL DEFAULT '',
+						ip varchar(45) NOT NULL DEFAULT '',
+						country char(2) NOT NULL DEFAULT '',
+						method varchar(8) NOT NULL DEFAULT '',
+						path varchar(191) NOT NULL DEFAULT '',
+						user_agent varchar(160) NOT NULL DEFAULT '',
+						risk_score tinyint unsigned NOT NULL DEFAULT 0,
+						meta text NOT NULL,
 						PRIMARY KEY  (id),
 						KEY created (created),
 						KEY request_reference (reference),
 						KEY reason_created (reason,created),
-						KEY actor_id (actor,id)",
+						KEY actor_id (actor,id),
+						KEY ip_created (ip,created),
+						KEY country_created (country,created),
+						KEY severity_created (severity,created)",
 					'traffic_samples' => "slot int unsigned NOT NULL,
 						observed bigint unsigned NOT NULL,
 						kind varchar(10) NOT NULL,
@@ -124,7 +134,7 @@ final class Schema {
 					$table = $wpdb->prefix . 'aegivorn_' . $name;
 					dbDelta( "CREATE TABLE $table ($definition) $tail;" );
 					$working = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Schema introspection and advisory locks must query the live connection.
-					if ( ! $working || ( $name === 'events' && ! in_array( 'reference', array_column( $working, 'Field' ), true ) ) ) {
+					if ( ! $working || ( $name === 'events' && ! in_array( 'ip', array_column( $working, 'Field' ), true ) ) ) {
 						return false;
 					}
 				}

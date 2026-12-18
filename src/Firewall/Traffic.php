@@ -38,6 +38,22 @@ final class Traffic {
 	}
 
 	public function capture(): void {
+		$settings = Settings::get();
+		if ( ! empty( $settings['traffic_ignore_users'] ) && function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) {
+			return;
+		}
+		$peer = Request::ip();
+		if ( $peer !== '' && ! empty( $settings['traffic_ignore_ips'] ) && Settings::adminIpAllowed( $peer, (string) $settings['traffic_ignore_ips'] ) ) {
+			return;
+		}
+		$ua = Request::input( $_SERVER, 'HTTP_USER_AGENT', 256 );
+		if ( $ua !== '' && ! empty( $settings['traffic_ignore_ua'] ) ) {
+			foreach ( preg_split( '/\R+/', (string) $settings['traffic_ignore_ua'], -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $pat ) {
+				if ( $pat !== '' && stripos( $ua, $pat ) !== false ) {
+					return;
+				}
+			}
+		}
 		$method = Request::input( $_SERVER, 'REQUEST_METHOD', 8 );
 		$status = http_response_code();
 		if ( ! in_array( $method, NetworkRules::METHODS, true ) || $status < 100 || $status > 599 ) {
@@ -105,5 +121,25 @@ final class Traffic {
 	public function clear(): bool {
 		$db = $this->storage->db;
 		return $db->query( $db->prepare( 'DELETE FROM %i', $this->storage->table( 'traffic_samples' ) ) ) !== false;
+	}
+
+	/**
+	 * Reports wp_options autoload size so administrators catch database bloat early.
+	 */
+	public static function autoloadHealth( \wpdb $db ): array {
+		$bytes = (int) $db->get_var(
+			$db->prepare(
+				'SELECT COALESCE(SUM(LENGTH(option_value)),0) FROM %i WHERE autoload IN (%s,%s,%s,%s)',
+				$db->options,
+				'yes',
+				'on',
+				'auto',
+				'auto-on'
+			)
+		);
+		return array(
+			'autoload_bytes' => $bytes,
+			'bloated'        => $bytes > 1048576,
+		);
 	}
 }

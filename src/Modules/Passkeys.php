@@ -60,14 +60,43 @@ final class Passkeys {
 
 	public function profile( WP_User $user ): void {
 		$rows = $this->keys( $user->ID );
-		echo '<h2>' . esc_html__( 'Aegivorn passkeys', 'aegivorn-security' ) . '</h2><section data-aegivorn-passkeys data-endpoint="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" data-nonce="' . esc_attr( wp_create_nonce( self::ACTION ) ) . '" data-error="' . esc_attr__( 'Passkey change rejected. Check your current password and authenticator code.', 'aegivorn-security' ) . '">';
-		echo '<p><label>' . esc_html__( 'Current password', 'aegivorn-security' ) . ' <input type="password" autocomplete="current-password" data-passkey-password></label></p>';
-		echo '<p><label>' . esc_html__( 'Authenticator or recovery code (if enrolled)', 'aegivorn-security' ) . ' <input type="text" autocomplete="one-time-code" maxlength="24" data-passkey-factor></label></p>';
-		echo '<p><button class="button" type="button" data-passkey-action="enroll" hidden>' . esc_html__( 'Add a passkey', 'aegivorn-security' ) . '</button></p><ul>';
-		foreach ( $rows as $item ) {
-			echo '<li>' . esc_html( gmdate( DATE_ATOM, (int) $item['created'] ) ) . ' <button class="button button-small" type="button" data-passkey-action="revoke" data-key="' . esc_attr( $item['credential_hash'] ) . '" hidden>' . esc_html__( 'Revoke passkey', 'aegivorn-security' ) . '</button></li>';
-		}
-		echo '</ul><p role="status"></p></section>';
+		?>
+		<div class="ag-profile-card">
+			<div class="ag-profile-head">
+				<h2 class="ag-profile-title">🔑 <?php echo esc_html__( 'Aegivorn passkeys', 'aegivorn-security' ); ?></h2>
+				<span class="ag-profile-badge <?php echo ! empty( $rows ) ? 'is-on' : 'is-off'; ?>">
+					<?php echo esc_html( sprintf( __( '%d کلید ثبت‌شده', 'aegivorn-security' ), count( $rows ) ) ); ?>
+				</span>
+			</div>
+			<p class="ag-profile-desc">
+				<?php echo esc_html__( 'ورود سریع و ضد‌فیشینگ با اثر انگشت، Face ID یا کلید امنیتی دستگاه (WebAuthn Passkeys). برای افزودن کلید جدید، رمز عبور فعلی خود را وارد کنید.', 'aegivorn-security' ); ?>
+			</p>
+			<section data-aegivorn-passkeys data-endpoint="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( self::ACTION ) ); ?>" data-error="<?php echo esc_attr__( 'Passkey change rejected. Check your current password and authenticator code.', 'aegivorn-security' ); ?>">
+				<div class="ag-profile-grid">
+					<div class="ag-profile-field">
+						<label for="ag-pk-pass"><?php echo esc_html__( 'Current password', 'aegivorn-security' ); ?></label>
+						<input id="ag-pk-pass" type="password" autocomplete="current-password" placeholder="••••••••" data-passkey-password>
+					</div>
+					<div class="ag-profile-field">
+						<label for="ag-pk-factor"><?php echo esc_html__( 'Authenticator or recovery code (if enrolled)', 'aegivorn-security' ); ?></label>
+						<input id="ag-pk-factor" type="text" autocomplete="one-time-code" maxlength="24" dir="ltr" placeholder="123456" data-passkey-factor>
+					</div>
+				</div>
+				<p style="margin:0;"><button class="button button-primary" type="button" data-passkey-action="enroll" hidden><?php echo esc_html__( 'Add a passkey', 'aegivorn-security' ); ?></button></p>
+				<?php if ( ! empty( $rows ) ) : ?>
+					<ul class="ag-profile-list">
+						<?php foreach ( $rows as $item ) : ?>
+							<li>
+								<span dir="ltr">🔐 <?php echo esc_html( gmdate( 'Y-m-d H:i', (int) $item['created'] ) ); ?> UTC</span>
+								<button class="button button-small" type="button" data-passkey-action="revoke" data-key="<?php echo esc_attr( $item['credential_hash'] ); ?>" hidden><?php echo esc_html__( 'Revoke passkey', 'aegivorn-security' ); ?></button>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+				<p role="status" style="margin:10px 0 0;font-size:12.5px;color:#475569;"></p>
+			</section>
+		</div>
+		<?php
 	}
 
 	public function ajax(): void {
@@ -108,7 +137,7 @@ final class Passkeys {
 	}
 
 	private function server(): WebAuthn {
-		return new WebAuthn( 'Aegivorn Security', (string) wp_parse_url( self::origin(), PHP_URL_HOST ), array( 'none' ), true );
+		return new WebAuthn( __( 'Aegivorn Security', 'aegivorn-security' ), (string) wp_parse_url( self::origin(), PHP_URL_HOST ), array( 'none' ), true );
 	}
 
 	private function keys( int $user ): array {

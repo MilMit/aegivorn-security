@@ -5,9 +5,10 @@ namespace Aegivorn\Security\Scan;
 use Aegivorn\Security\Modules\UploadGuard;
 
 final class FileInspector {
-	public const MAX_FILE    = 8388608;
-	private const PREFIX     = 262144;
-	private const PHP_PREFIX = 32768;
+	public const MAX_FILE          = 8388608;
+	private const PREFIX           = 262144;
+	private const PHP_PREFIX       = 32768;
+	private const MEDIA_EXTENSIONS = array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'ico', 'bmp', 'woff', 'woff2', 'ttf', 'otf', 'eot', 'mp4', 'webm', 'mp3', 'wav', 'ogg', 'pdf' );
 
 	public static function path( string $root, string $relative ): ?string {
 		if ( $relative === '' || strlen( $relative ) > 1024 || preg_match( '~(?:^|/)(?:\.{1,2}|)(?:/|$)|[\x00-\x1f\x7f\\\\:]~D', $relative ) ) {
@@ -50,14 +51,14 @@ final class FileInspector {
 		}
 		$after = fstat( $handle );
 		if ( ! $before || ! $after || $before['ino'] !== $after['ino'] || $before['dev'] !== $after['dev'] || ( $after['mode'] & 0170000 ) !== 0100000 ||
-			self::path( $root, $relative ) !== $path || realpath( $path ) !== $path ) {
+			realpath( $path ) !== $path ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the verified read-only stream.
 			return false;
 		}
 		return $handle;
 	}
 
-	public function review( string $root, string $relative, array $signatures ): array {
+	public function review( string $root, string $relative, array $signatures, bool $scanMedia = false ): array {
 		$handle = self::open( $root, $relative );
 		if ( $handle === false ) {
 			return array( 'Unreadable', '', array( 'reason' => 'path_unavailable' ) );
@@ -73,6 +74,19 @@ final class FileInspector {
 				'owner' => $info['uid'],
 				'mode'  => decoct( $info['mode'] & 0777 ),
 			);
+			$ext     = strtolower( pathinfo( $relative, PATHINFO_EXTENSION ) );
+			if ( ! $scanMedia && in_array( $ext, self::MEDIA_EXTENSIONS, true ) && ! self::looksLikeUploadExecutable( $relative ) ) {
+				$head      = fread( $handle, 2048 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Inspect only the media file header for embedded PHP tags.
+				$isFont    = in_array( $ext, array( 'woff', 'woff2', 'ttf', 'otf', 'eot' ), true );
+				$hasPhpTag = is_string( $head ) && ( stripos( $head, '<?php' ) !== false || ( ! $isFont && str_contains( $head, '<?=' ) ) );
+				if ( $hasPhpTag ) {
+					return array( 'Suspicious', hash( 'sha256', $head ), $details + array( 'reason' => 'polyglot_media_header' ) );
+				}
+				return array( 'Recorded', '', $details + array( 'media_fast_skip' => true ) );
+			}
+			if ( ! $scanMedia && in_array( $ext, array( 'map', 'po', 'mo', 'pot', 'txt', 'md', 'csv', 'xml', 'json', 'css', 'scss', 'less' ), true ) && ! self::looksLikeUploadExecutable( $relative ) ) {
+				return array( 'Recorded', '', $details + array( 'static_fast_skip' => true ) );
+			}
 			if ( $info['size'] > self::MAX_FILE ) {
 				return array( 'Not Scanned', '', $details + array( 'reason' => 'file_budget' ) );
 			}
@@ -96,9 +110,10 @@ final class FileInspector {
 			}
 			$hash      = hash_final( $context );
 			$extension = strtolower( pathinfo( $relative, PATHINFO_EXTENSION ) );
-			$php       = str_contains( $sample, '<?' );
-			$inspect   = $php || str_ends_with( $relative, '.htaccess' ) ||
-				in_array( $extension, array( 'php', 'phtml', 'inc', 'pht', 'js', 'html', 'htm', 'svg', 'xml', 'json', 'txt', 'ini' ), true );
+			$isPhpExt  = in_array( $extension, array( 'php', 'phtml', 'inc', 'pht', 'php5', 'php7', 'php8', 'phar' ), true ) || str_ends_with( $relative, '.htaccess' );
+			$php       = $isPhpExt && str_contains( $sample, '<?' );
+			$inspect   = $php ||
+				in_array( $extension, array( 'php', 'phtml', 'inc', 'pht', 'js', 'html', 'htm', 'svg', 'xml', 'json' ), true );
 
 			$evidence = array();
 			$class    = 'Review Content';
@@ -119,12 +134,14 @@ final class FileInspector {
 				$evidence['php_tokens'] = array(
 					'reason'     => 'php_behavior_combination',
 					'confidence' => 'medium',
+					'snippet'    => self::excerpt( $sample, '/(?:eval|assert|create_function|system|shell_exec|passthru|proc_open|exec|base64_decode|gzinflate|str_rot13)\s*\(/i' ),
 				);
 			}
 			if ( $inspect && self::htmlIndicators( $sample ) ) {
 				$evidence['markup'] = array(
 					'reason'     => 'hidden_remote_frame',
 					'confidence' => 'low',
+					'snippet'    => self::excerpt( $sample, '/<iframe[^>]+src\s*=|display\s*:\s*none|visibility\s*:\s*hidden/i' ),
 				);
 			}
 			if ( $class !== 'Matched Hash' && $evidence ) {
@@ -157,6 +174,15 @@ final class FileInspector {
 		} finally {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the verified read-only stream.
 		}
+	}
+
+	private static function excerpt( string $sample, string $pattern ): string {
+		if ( preg_match( $pattern, $sample, $m, PREG_OFFSET_CAPTURE ) !== 1 ) {
+			return '';
+		}
+		$pos = max( 0, (int) $m[0][1] - 30 );
+		$raw = substr( $sample, $pos, 160 );
+		return trim( preg_replace( '/\s+/', ' ', $raw ) ?? $raw );
 	}
 
 	public static function inertIndex( string $content ): bool {

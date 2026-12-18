@@ -4,10 +4,12 @@ use Aegivorn\Security\Admin\ReasonLabels;
 use Aegivorn\Security\Admin\SetupWizard;
 use Aegivorn\Security\Core\Policy;
 use Aegivorn\Security\Core\Settings;
+use Aegivorn\Security\Crypto\QrSvg;
 use Aegivorn\Security\Crypto\Totp;
 use Aegivorn\Security\Firewall\CountryPolicy;
 use Aegivorn\Security\Firewall\CrawlerVerifier;
 use Aegivorn\Security\Firewall\EarlyBootstrap;
+use Aegivorn\Security\Firewall\VirtualPatches;
 use Aegivorn\Security\Http\Request;
 use Aegivorn\Security\Modules\Dataset;
 use Aegivorn\Security\Modules\Firewall;
@@ -16,6 +18,7 @@ use Aegivorn\Security\Scan\CoreRepair;
 use Aegivorn\Security\Scan\PluginChecksums;
 use Aegivorn\Security\Scan\PluginHealth;
 use Aegivorn\Security\Scan\PluginRepair;
+use Aegivorn\Security\Scan\ThemeChecksums;
 use Aegivorn\Security\Scan\FileInspector;
 use Aegivorn\Security\Scan\EncodedContent;
 use Aegivorn\Security\Scan\MediaInspector;
@@ -374,5 +377,218 @@ final class SecurityTest extends TestCase {
 		self::assertStringContainsString( 'network block rule', ReasonLabels::describe( 'waf_network_abc' ) );
 		self::assertSame( 'Queued', ReasonLabels::jobStatus( 'queued' ) );
 		self::assertSame( 'Completed', ReasonLabels::jobStatus( 'completed' ) );
+	}
+
+	public function testVirtualPatchesQrSvgThemeChecksumsAndScheduledScan(): void {
+		$vp = VirtualPatches::signals( '/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php', '', 'Mozilla/5.0' );
+		self::assertArrayHasKey( 'waf_virtual_patch', $vp );
+		$sc = VirtualPatches::signals( '/index.php', '', 'WPScan v3.8.25' );
+		self::assertArrayHasKey( 'waf_scanner_probe', $sc );
+
+		$svg = QrSvg::render( 'otpauth://totp/MilMit:admin?secret=GEZDGNBVGY3TQOJQ&issuer=MilMit' );
+		self::assertStringStartsWith( '<svg ', $svg );
+		self::assertStringContainsString( '<path ', $svg );
+
+		$settings = Settings::normalize( array( 'scheduled_scan' => 'daily', 'rest_rate_limit' => true ) );
+		self::assertSame( 'daily', $settings['scheduled_scan'] );
+		self::assertTrue( $settings['rest_rate_limit'] );
+
+		$root = sys_get_temp_dir() . '/aegivorn-theme-' . bin2hex( random_bytes( 6 ) );
+		$dir  = $root . '/sample-theme';
+		mkdir( $dir, 0755, true );
+		file_put_contents( $dir . '/style.css', '/* Theme */' );
+		try {
+			$res = ThemeChecksums::verify(
+				'sample-theme',
+				'1.0.0',
+				$root,
+				array( 'files' => array( 'style.css' => array( 'sha256' => hash( 'sha256', '/* Theme */' ) ) ) )
+			);
+			self::assertTrue( $res['ok'] );
+			self::assertSame( 1, $res['verified'] );
+		} finally {
+			@unlink( $dir . '/style.css' );
+			@rmdir( $dir );
+			@rmdir( $root );
+		}
+	}
+
+	public function testIdentityRiskDetectsCryptoPromoSpamAndCampaignTokens(): void {
+		$spam = IdentityRisk::evaluate( 'USD 058 B BINGX COM PROMOCODE - 34B5JU', 'mvds3431@gmail.com' );
+		self::assertGreaterThanOrEqual( 85, $spam['score'] );
+		self::assertArrayHasKey( 'username_promo_spam', $spam['signals'] );
+		self::assertArrayHasKey( 'username_bot_promo_pattern', $spam['signals'] );
+		self::assertSame( 'suffix:34b5ju', IdentityRisk::campaignToken( 'USD 058 B BINGX COM PROMOCODE - 34B5JU' ) );
+
+		$custom = IdentityRisk::evaluate( 'promo_vip_user', 'user@gmail.com', array(), 'vip_user, bingx' );
+		self::assertGreaterThanOrEqual( 95, $custom['score'] );
+		self::assertArrayHasKey( 'username_blocked_keyword', $custom['signals'] );
+	}
+
+	public function testReleaseSettingsAndNetworkRulesAllMethodNormalization(): void {
+		$settings = Settings::normalize(
+			array(
+				'auto_spam_cleanup'      => 'quarantine',
+				'auto_spam_cleanup_days' => 14,
+				'auto_block_ip'          => true,
+				'auto_block_threshold'   => 25,
+				'weekly_digest'          => true,
+			)
+		);
+		self::assertSame( 'quarantine', $settings['auto_spam_cleanup'] );
+		self::assertSame( 14, $settings['auto_spam_cleanup_days'] );
+		self::assertTrue( $settings['auto_block_ip'] );
+		self::assertSame( 25, $settings['auto_block_threshold'] );
+		self::assertTrue( $settings['weekly_digest'] );
+		self::assertContains( 'ALL', \Aegivorn\Security\Firewall\NetworkRules::METHODS );
+
+		$blogspot = IdentityRisk::evaluate( 'urddbbs.blogspot.is - 39.369 EURO CO1NBASE', 'user@gmail.com' );
+		self::assertGreaterThanOrEqual( 85, $blogspot['score'] );
+
+		self::assertSame( 'subscriber', \Aegivorn\Security\Modules\Monitoring::safeDefaultRole( 'administrator' ) );
+		self::assertSame( 'customer', \Aegivorn\Security\Modules\Monitoring::safeDefaultRole( 'customer' ) );
+
+		$wfParity = Settings::normalize(
+			array(
+				'waf_allowlist_ips'  => '192.0.2.10',
+				'human_rate_limit'   => 120,
+				'crawler_rate_limit' => 60,
+				'rate_limit_action'  => 'block',
+				'scan_sensitivity'   => 'high',
+				'login_captcha'      => true,
+				'login_email_verify' => true,
+				'alert_events'       => 'privileged_login, ip_auto_blocked',
+			)
+		);
+		self::assertSame( '192.0.2.10/32', $wfParity['waf_allowlist_ips'] );
+		self::assertSame( 120, $wfParity['human_rate_limit'] );
+		self::assertSame( 60, $wfParity['crawler_rate_limit'] );
+		self::assertSame( 'block', $wfParity['rate_limit_action'] );
+		self::assertSame( 'high', $wfParity['scan_sensitivity'] );
+		self::assertTrue( $wfParity['login_captcha'] );
+		self::assertTrue( $wfParity['login_email_verify'] );
+		self::assertSame( 'privileged_login,ip_auto_blocked', $wfParity['alert_events'] );
+		self::assertTrue( \Aegivorn\Security\Scan\BatchScanner::hasSuspiciousDbUrl( '<script src="https://evil.example/x.js">' ) );
+		self::assertFalse( \Aegivorn\Security\Scan\BatchScanner::hasSuspiciousDbUrl( '<p>Hello world</p>' ) );
+		self::assertContains( 'user_agent', \Aegivorn\Security\Firewall\PatternRules::TYPES );
+
+		$wfMore = Settings::normalize(
+			array(
+				'mask_login_errors'        => true,
+				'disable_author_scan'      => true,
+				'hide_wp_version'          => true,
+				'block_admin_registration' => true,
+				'enforce_strong_passwords' => true,
+				'login_max_failures'       => 10,
+				'login_max_forgot'         => 3,
+				'login_fail_window_mins'   => 10,
+				'login_lockout_mins'       => 30,
+				'banned_urls'              => "/phpmyadmin\n/wp-login-old.php",
+				'block_custom_text'        => '<b>Blocked</b> by site policy',
+				'country_block_redirect'   => 'https://example.com/blocked',
+				'whitelisted_services'     => 'uptimerobot,cloudflare,unknown',
+				'alert_emails'             => 'sec@example.com, invalid',
+				'alert_max_hourly'         => 25,
+				'traffic_ignore_users'     => true,
+			)
+		);
+		self::assertTrue( $wfMore['mask_login_errors'] );
+		self::assertTrue( $wfMore['disable_author_scan'] );
+		self::assertTrue( $wfMore['hide_wp_version'] );
+		self::assertTrue( $wfMore['block_admin_registration'] );
+		self::assertTrue( $wfMore['enforce_strong_passwords'] );
+		self::assertSame( 10, $wfMore['login_max_failures'] );
+		self::assertSame( 3, $wfMore['login_max_forgot'] );
+		self::assertSame( 10, $wfMore['login_fail_window_mins'] );
+		self::assertSame( 30, $wfMore['login_lockout_mins'] );
+		self::assertSame( "/phpmyadmin\n/wp-login-old.php", $wfMore['banned_urls'] );
+		self::assertSame( 'Blocked by site policy', $wfMore['block_custom_text'] );
+		self::assertSame( 'https://example.com/blocked', $wfMore['country_block_redirect'] );
+		self::assertSame( 'uptimerobot,cloudflare', $wfMore['whitelisted_services'] );
+		self::assertSame( 'sec@example.com', $wfMore['alert_emails'] );
+		self::assertSame( 25, $wfMore['alert_max_hourly'] );
+		self::assertTrue( $wfMore['traffic_ignore_users'] );
+
+		$exact = array();
+		$cidrs = array();
+		\Aegivorn\Security\Network\ThreatIpFeed::parseLines( "# comment\n203.0.113.5 ; SBL123\n198.51.100.0/24\n", $exact, $cidrs );
+		$cached = array( 'exact' => $exact, 'cidrs' => $cidrs );
+		self::assertTrue( \Aegivorn\Security\Network\ThreatIpFeed::isBlocked( '203.0.113.5', $cached ) );
+		self::assertTrue( \Aegivorn\Security\Network\ThreatIpFeed::isBlocked( '198.51.100.42', $cached ) );
+		self::assertFalse( \Aegivorn\Security\Network\ThreatIpFeed::isBlocked( '192.0.2.1', $cached ) );
+	}
+
+	public function testRegressionFiveCriticalAccuracyFixes(): void {
+		// 1. Scan comparison: 30-file scans differing only on file #30, plus incomplete scan handling.
+		$older = array();
+		$newer = array();
+		for ( $i = 1; $i <= 30; $i++ ) {
+			$path           = 'file-' . $i . '.php';
+			$older[ $path ] = 'hash-' . $i;
+			$newer[ $path ] = $i === 30 ? 'hash-30-modified' : 'hash-' . $i;
+		}
+		$diff = \Aegivorn\Security\Scan\Jobs::diffMaps(
+			$older,
+			$newer,
+			array( 'kind' => 'files', 'status' => 'completed' ),
+			array( 'kind' => 'files', 'status' => 'completed' ),
+			1,
+			25
+		);
+		self::assertSame( 1, $diff['modified_count'] );
+		self::assertSame( array( 'file-30.php' ), $diff['modified'] );
+		self::assertFalse( $diff['newer_incomplete'] );
+
+		$incomplete = \Aegivorn\Security\Scan\Jobs::diffMaps(
+			$older,
+			array_slice( $newer, 0, 10, true ),
+			array( 'kind' => 'files', 'status' => 'completed' ),
+			array( 'kind' => 'files', 'status' => 'limited' )
+		);
+		self::assertTrue( $incomplete['newer_incomplete'] );
+		self::assertSame( 20, $incomplete['removed_count'] );
+
+		// 2. 2FA coverage across all admins & eligible users (including outside latest 20), plus passkey separation.
+		$now      = 1700000000;
+		$cov      = \Aegivorn\Security\Modules\IdentityVerification::summarizeCoverage(
+			array( 1, 25 ),
+			array( 1, 25, 42, 99 ),
+			array( 25 => true, 42 => true ),
+			array( 25 => true ),
+			array( 99 => $now - 10 * 86400 ),
+			array( 'enforce_2fa_grace_days' => 7, 'passkeys' => true ),
+			$now
+		);
+		self::assertSame( 2, $cov['admins_total'] );
+		self::assertSame( 1, $cov['admins_with_totp'] );
+		self::assertSame( 4, $cov['eligible_total'] );
+		self::assertSame( 2, $cov['eligible_with_totp'] );
+		self::assertSame( 1, $cov['in_grace'] );
+		self::assertSame( 1, $cov['grace_expired'] );
+		self::assertTrue( $cov['passkeys_enabled'] );
+		self::assertSame( 1, $cov['passkeys_enrolled_cnt'] );
+
+		// 3. Threat IP Feed: preserve healthy data on error/invalid, distinguish empty vs invalid, partial vs failed.
+		$okSrc  = \Aegivorn\Security\Network\ThreatIpFeed::processSourceResponse( 'spamhaus_drop', 200, "203.0.113.10\n", null, $now );
+		$errSrc = \Aegivorn\Security\Network\ThreatIpFeed::processSourceResponse( 'spamhaus_drop', 503, 'Service Unavailable', $okSrc, $now + 60 );
+		$invSrc = \Aegivorn\Security\Network\ThreatIpFeed::processSourceResponse( 'blocklist_de', 200, '<html>bad</html>', null, $now + 60 );
+		$empSrc = \Aegivorn\Security\Network\ThreatIpFeed::processSourceResponse( 'abuseipdb', 200, '{"data":[]}', null, $now + 60 );
+		self::assertSame( 'ok', $okSrc['status'] );
+		self::assertSame( 'error', $errSrc['status'] );
+		self::assertSame( 1, $errSrc['count'] );
+		self::assertSame( $now, $errSrc['last_success'] );
+		self::assertSame( 'invalid', $invSrc['status'] );
+		self::assertSame( 'empty', $empSrc['status'] );
+		$partial = \Aegivorn\Security\Network\ThreatIpFeed::mergeSources( array( 'spamhaus_drop' => $errSrc, 'abuseipdb' => $empSrc ), $now + 60 );
+		$failed  = \Aegivorn\Security\Network\ThreatIpFeed::mergeSources( array( 'spamhaus_drop' => $errSrc, 'blocklist_de' => $invSrc ), $now + 60 );
+		self::assertSame( 'partial', $partial['status'] );
+		self::assertSame( 'failed', $failed['status'] );
+
+		// 4. Bulk spam user cleanup: missing WooCommerce (null) is NOT 0 orders for deletion, order>0 is blocked.
+		self::assertTrue( \Aegivorn\Security\Modules\AccountQuarantine::canCleanupUser( false, false, 85, 0, true ) );
+		self::assertFalse( \Aegivorn\Security\Modules\AccountQuarantine::canCleanupUser( false, false, 85, null, true ) );
+		self::assertTrue( \Aegivorn\Security\Modules\AccountQuarantine::canCleanupUser( false, false, 85, null, false ) );
+		self::assertFalse( \Aegivorn\Security\Modules\AccountQuarantine::canCleanupUser( false, false, 85, 1, false ) );
+		self::assertFalse( \Aegivorn\Security\Modules\AccountQuarantine::canCleanupUser( true, false, 85, 0, true ) );
 	}
 }

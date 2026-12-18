@@ -11,6 +11,7 @@ final class RegistrationChallenge {
 	public function register(): void {
 		add_action( 'register_form', fn () => $this->render( 'core' ) );
 		add_action( 'woocommerce_register_form', fn () => $this->render( 'commerce' ) );
+		add_action( 'comment_form_after_fields', fn () => $this->render( 'comment' ) );
 	}
 
 	private function signature( string $payload ): string {
@@ -30,7 +31,7 @@ final class RegistrationChallenge {
 			return '';
 		}
 		$token = Request::input( $input, 'aegivorn_form', 120 );
-		if ( ! preg_match( '/\A(core|commerce):(\d{10}):([a-f0-9]{24}):([a-f0-9]{64})\z/D', $token, $parts ) ||
+		if ( ! preg_match( '/\A(core|commerce|comment):(\d{10}):([a-f0-9]{24}):([a-f0-9]{64})\z/D', $token, $parts ) ||
 			$parts[1] !== $form || (int) $parts[2] <= time() ) {
 			return 'registration_form_stale';
 		}

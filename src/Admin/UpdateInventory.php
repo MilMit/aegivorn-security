@@ -46,7 +46,7 @@ final class UpdateInventory {
 			if ( ! isset( $installed[ $file ] ) || ! self::validVersion( $entry->new_version ?? '' ) ) {
 				continue;
 			}
-			$name    = (string) $installed[ $file ]['Name'];
+			$name    = $file === plugin_basename( AEGIVORN_FILE ) ? __( 'Aegivorn Security', 'aegivorn-security' ) : (string) $installed[ $file ]['Name'];
 			$version = (string) $installed[ $file ]['Version'];
 			if ( $version !== '' && version_compare( $entry->new_version, $version, '>' ) ) {
 				$items[] = self::item( 'plugin', $file, $name, $version, $entry->new_version, (array) $entry );

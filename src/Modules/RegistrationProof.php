@@ -2,6 +2,7 @@
 
 namespace Aegivorn\Security\Modules;
 
+use Aegivorn\Security\Network\SecurityMail;
 use Aegivorn\Security\Core\Policy;
 use Aegivorn\Security\Crypto\Cipher;
 use Aegivorn\Security\Database\Store;
@@ -194,10 +195,11 @@ final class RegistrationProof {
 			)
 		);
 		if ( $this->storage->changeState( $key, $old, $value, time() + 600 ) ) {
-			wp_mail(
+			SecurityMail::send(
 				$email,
 				__( 'WordPress registration verification', 'aegivorn-security' ),
-				sprintf( /* translators: %s: six-digit registration code. */ __( 'Enter %s on the registration form. This code expires in ten minutes.', 'aegivorn-security' ), $code )
+				__( 'Enter this code on the registration form. It expires in 10 minutes.', 'aegivorn-security' ),
+				code: $code
 			);
 		}
 	}

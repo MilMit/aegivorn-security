@@ -155,8 +155,11 @@ final class BatchScanner {
 		$steps     = 0;
 		$stop      = microtime( true ) + $budget->seconds();
 		$iterators = array();
-		$size      = $budget->size( 36 );
-		while ( $cursor['stack'] && $steps++ < $size && microtime( true ) < $stop ) {
+		$size      = $budget->size( 75 );
+		$settings  = \Aegivorn\Security\Core\Settings::get();
+		$excludes  = preg_split( '/\R+/', (string) ( $settings['scan_exclude'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+		$scanMedia = ! empty( $settings['scan_images'] ) || in_array( $job['kind'], array( 'baseline', 'integrity' ), true );
+		while ( $cursor['stack'] && $steps < $size && microtime( true ) < $stop ) {
 			$last           = array_key_last( $cursor['stack'] );
 			[$dir, $offset] = $cursor['stack'][ $last ];
 			$absolute       = $dir === '' ? $root : FileInspector::path( $root, $dir );
@@ -193,6 +196,17 @@ final class BatchScanner {
 				continue;
 			}
 			$relative = ltrim( $dir . '/' . $name, '/' );
+			$excluded = false;
+			foreach ( $excludes as $ex ) {
+				if ( $ex !== '' && str_contains( $relative, $ex ) ) {
+					$excluded = true;
+					break;
+				}
+			}
+			if ( $excluded ) {
+				continue;
+			}
+			++$steps;
 			if ( $coreScope ) {
 				$cursor['entries'] = (int) ( $cursor['entries'] ?? 0 ) + 1;
 				if ( $cursor['entries'] > self::FILE_LIMIT ) {
@@ -212,7 +226,7 @@ final class BatchScanner {
 				continue;
 			}
 			++$processed;
-			[$class, $hash, $details] = $secretScope ? SecretInspector::review( $root, $relative ) : $this->files->review( $root, $relative, $hashes );
+			[$class, $hash, $details] = $secretScope ? SecretInspector::review( $root, $relative ) : $this->files->review( $root, $relative, $hashes, $scanMedia );
 			if ( $job['kind'] === 'files' && FindingReview::reviewableClass( $class ) ) {
 				$details['detector'] = $detector;
 			}
@@ -316,7 +330,8 @@ final class BatchScanner {
 			$cursor['id'] = (int) $row['row_id'];
 			$sample       = (string) $row['sample'];
 			$reason       = FileInspector::htmlIndicators( $sample ) ? 'hidden_remote_frame' :
-				( FileInspector::phpIndicators( $sample ) ? 'php_behavior_combination' : '' );
+				( FileInspector::phpIndicators( $sample ) ? 'php_behavior_combination' :
+				( self::hasSuspiciousDbUrl( $sample ) ? 'suspicious_url_or_script' : '' ) );
 			$encoded      = $reason === '' && str_contains( $sample, '<?' ) ? EncodedContent::inspect( $sample ) : null;
 			$target       = $table . '#' . $cursor['id'];
 			$partial      = (int) $row['content_length'] > 32768;
@@ -347,26 +362,40 @@ final class BatchScanner {
 		return array( $cursor['table'] >= count( $sources ), count( $rows ), $skipped, false );
 	}
 
+	public static function hasSuspiciousDbUrl( string $sample ): bool {
+		return (bool) preg_match( '~<\s*script\b[^>]*src=|String\.fromCharCode\s*\(|https?://[a-z0-9-]+\.blogspot\.[a-z]{2,12}/|\b(?:eval|atob)\s*\(\s*[\'"]~i', $sample );
+	}
+
 	private function userBatch( array &$cursor, callable $finding, ResourceBudget $budget ): array {
 		$db             = $this->storage->db;
 		$cursor['id'] ??= 0;
 		$size           = $budget->size( 50 );
 		$query          = is_multisite()
-			? $db->prepare( 'SELECT ID,user_login,user_email FROM %i users WHERE ID>%d AND EXISTS(SELECT 1 FROM %i meta WHERE meta.user_id=users.ID AND meta.meta_key=%s) ORDER BY ID LIMIT %d', $db->users, $cursor['id'], $db->usermeta, $db->prefix . 'capabilities', $size )
-			: $db->prepare( 'SELECT ID,user_login,user_email FROM %i WHERE ID>%d ORDER BY ID LIMIT %d', $db->users, $cursor['id'], $size );
+			? $db->prepare( 'SELECT ID,user_login,user_email,user_pass FROM %i users WHERE ID>%d AND EXISTS(SELECT 1 FROM %i meta WHERE meta.user_id=users.ID AND meta.meta_key=%s) ORDER BY ID LIMIT %d', $db->users, $cursor['id'], $db->usermeta, $db->prefix . 'capabilities', $size )
+			: $db->prepare( 'SELECT ID,user_login,user_email,user_pass FROM %i WHERE ID>%d ORDER BY ID LIMIT %d', $db->users, $cursor['id'], $size );
 		$rows           = $db->get_results( $query, ARRAY_A );
 		if ( $db->last_error ) {
 			throw new \RuntimeException( 'User scan failed' );
 		}
-		$dataset = Dataset::get();
+		$dataset  = Dataset::get();
+		$weakList = array( '123456', 'password', 'admin', 'admin123', '12345678', 'qwerty', '111111', '123123', 'letmein', 'welcome', 'pass123', 'root', 'test', '12345', '000000' );
+		$keywords = (string) ( \Aegivorn\Security\Core\Settings::get()['blocked_username_keywords'] ?? '' );
 		foreach ( $rows as $user ) {
 			$id           = (int) $user['ID'];
 			$cursor['id'] = $id;
-			$risk         = IdentityRisk::evaluate( $user['user_login'], $user['user_email'], $dataset['domains'] );
+			$risk         = IdentityRisk::evaluate( $user['user_login'], $user['user_email'], $dataset['domains'], $keywords );
 			if ( $risk['score'] >= 25 ) {
 				$risk['verified']         = false;
 				$risk['commerce_history'] = 'unknown';
 				$finding( 'user#' . $id, 'Review Account', '', $risk );
+			}
+			if ( user_can( $id, 'edit_others_posts' ) && ! empty( $user['user_pass'] ) ) {
+				foreach ( $weakList as $candidate ) {
+					if ( wp_check_password( $candidate, (string) $user['user_pass'], $id ) ) {
+						$finding( 'user#' . $id, 'Weak Password', '', array( 'reason' => 'weak_password' ) );
+						break;
+					}
+				}
 			}
 		}
 		return array( count( $rows ) < $size, count( $rows ), 0, false );
@@ -401,6 +430,33 @@ final class BatchScanner {
 					)
 				);
 			}
+		}
+		$checkedPlugins = 0;
+		foreach ( array_keys( get_plugins() ) as $pluginFile ) {
+			if ( $checkedPlugins >= 10 ) {
+				break;
+			}
+			$slug = str_contains( $pluginFile, '/' ) ? dirname( $pluginFile ) : '';
+			if ( $slug === '' || $slug === 'aegivorn-security' ) {
+				continue;
+			}
+			++$checkedPlugins;
+			$health = PluginHealth::checkWordPressOrg( $slug );
+			if ( ( $health['status'] ?? '' ) === 'abandoned' ) {
+				$finding( 'plugin:' . $slug, 'Abandoned Plugin', '', $health );
+			} elseif ( ( $health['status'] ?? '' ) === 'removed' ) {
+				$finding( 'plugin:' . $slug, 'Removed Plugin', '', $health );
+			}
+		}
+		$contentDir = defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR : ABSPATH . 'wp-content';
+		foreach ( array( ABSPATH . '.env', ABSPATH . '.git/HEAD', ABSPATH . 'wp-config.php~', ABSPATH . 'wp-config.php.bak', $contentDir . '/debug.log' ) as $exposed ) {
+			if ( is_file( $exposed ) ) {
+				$finding( $exposed, 'Exposed Sensitive File', '', array( 'reason' => 'exposed_sensitive_file' ) );
+			}
+		}
+		$free = function_exists( 'disk_free_space' ) && is_readable( ABSPATH ) ? disk_free_space( ABSPATH ) : false;
+		if ( is_float( $free ) && $free < 104857600.0 ) {
+			$finding( ABSPATH, 'Low Disk Space', '', array( 'reason' => 'low_disk_space' ) );
 		}
 		return array( true, count( $inventory ), 0, false );
 	}

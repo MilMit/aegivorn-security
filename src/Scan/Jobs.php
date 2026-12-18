@@ -7,11 +7,19 @@ use Aegivorn\Security\Core\Settings;
 use Aegivorn\Security\Database\Store;
 
 final class Jobs {
-	public const TYPES = array( 'files', 'baseline', 'integrity', 'database', 'users', 'advisories', 'core', 'core_extra', 'plugins', 'secrets' );
+	public const TYPES                 = array( 'files', 'baseline', 'integrity', 'database', 'users', 'advisories', 'core', 'core_extra', 'plugins', 'secrets' );
+	public const CLEAN_CLASSIFICATIONS = array( 'No Match', 'Hash Only', 'Verified Original', 'Outside Scope', 'Recorded', 'Clean', 'Verified', 'Baseline', 'Expected' );
+
+	private string $last_error = '';
 
 	public function __construct( private readonly Store $storage, private readonly BatchScanner $scanner, private readonly EventLog $log ) {}
 
+	public function lastError(): string {
+		return $this->last_error;
+	}
+
 	public function start( string $kind ): int {
+		$this->last_error = '';
 		if ( ! in_array( $kind, self::TYPES, true ) || ( is_multisite() && ! is_super_admin() ) ) {
 			return 0;
 		}
@@ -22,19 +30,40 @@ final class Jobs {
 				$table  = $this->storage->table( 'scan_jobs' );
 				$active = $db->get_var( $db->prepare( "SELECT id FROM %i WHERE status IN ('queued','running','paused') LIMIT 1", $table ) );
 				if ( $db->last_error || $active ) {
+					if ( $active ) {
+						$this->last_error = 'active_job';
+					}
 					return 0;
 				}
 				$count = $db->get_var( $db->prepare( 'SELECT COUNT(*) FROM %i', $table ) );
-				if ( $count === null || (int) $count >= 12 ) {
+				if ( $count === null ) {
 					return 0;
+				}
+				if ( (int) $count >= 12 ) {
+					$oldestId = (int) $db->get_var(
+						$db->prepare(
+							"SELECT id FROM %i WHERE status IN ('completed','cancelled','failed','limited') AND id<>%d ORDER BY id ASC LIMIT 1",
+							$table,
+							(int) get_option( 'aegivorn_baseline' )
+						)
+					);
+					if ( $oldestId > 0 ) {
+						$db->delete( $this->storage->table( 'scan_results' ), array( 'job_id' => $oldestId ), array( '%d' ) );
+						$db->delete( $table, array( 'id' => $oldestId ), array( '%d' ) );
+					} else {
+						$this->last_error = 'job_limit';
+						return 0;
+					}
 				}
 				$baseline = $kind === 'integrity' ? (int) get_option( 'aegivorn_baseline', 0 ) : 0;
 				if ( $kind === 'integrity' && ! $baseline ) {
+					$this->last_error = 'missing_baseline';
 					return 0;
 				}
 				$needsCore = in_array( $kind, array( 'core', 'core_extra' ), true );
 				$core      = $needsCore ? CoreChecksums::cached() : null;
 				if ( $needsCore && ! $core ) {
+					$this->last_error = 'missing_core_checksums';
 					return 0;
 				}
 				$result = $db->insert(
@@ -71,21 +100,32 @@ final class Jobs {
 		}
 	}
 
-	public function tick(): bool {
+	public function tick( bool $forceLease = false ): bool {
 		$completed = $this->storage->synchronized(
 			'scan-worker',
-			function (): bool {
+			function () use ( $forceLease ): bool {
 				$db    = $this->storage->db;
 				$table = $this->storage->table( 'scan_jobs' );
 				$now   = time();
-				$job   = $db->get_row(
-					$db->prepare(
-						"SELECT * FROM %i WHERE (status='queued' OR (status='running' AND lease_until<%d)) ORDER BY id LIMIT 1",
-						$table,
-						$now
-					),
-					ARRAY_A
-				);
+				$stale = $forceLease ? $now - 15 : 0;
+				$job   = $forceLease
+					? $db->get_row(
+						$db->prepare(
+							"SELECT * FROM %i WHERE (status='queued' OR (status='running' AND (lease_until<%d OR updated<%d))) ORDER BY id LIMIT 1",
+							$table,
+							$now,
+							$stale
+						),
+						ARRAY_A
+					)
+					: $db->get_row(
+						$db->prepare(
+							"SELECT * FROM %i WHERE (status='queued' OR (status='running' AND lease_until<%d)) ORDER BY id LIMIT 1",
+							$table,
+							$now
+						),
+						ARRAY_A
+					);
 				if ( ! $job ) {
 					return false;
 				}
@@ -111,7 +151,7 @@ final class Jobs {
 						"UPDATE %i SET status='running', lease=%s, lease_until=%d, attempts=attempts+1, updated=%d WHERE id=%d AND status=%s AND lease=%s",
 						$table,
 						$lease,
-						$now + 90,
+						$now + 30,
 						$now,
 						$id,
 						$job['status'],
@@ -121,13 +161,13 @@ final class Jobs {
 				if ( $leased !== 1 ) {
 					return false;
 				}
-				self::schedule( 95 );
+				self::schedule( 35 );
 				try {
 					$cursor                                 = json_decode( $job['scan_cursor'], true, 80, JSON_THROW_ON_ERROR );
 					$profile                                = Settings::get()['scan_profile'];
-					$budget                                 = ResourceBudget::runtime( $profile, (int) ( $cursor['batch_ms'] ?? 0 ) );
+					$budget                                 = ResourceBudget::runtime( $profile, (int) ( $cursor['batch_ms'] ?? 0 ), $forceLease );
 					$begin                                  = microtime( true );
-					[$done, $processed, $skipped, $limited] = $this->scanner->batch( $job, $cursor, fn ( string $target, string $classification, string $hash, array $metadata ) => $this->record( $id, $target, $classification, $hash, $metadata ), $budget );
+					[$done, $processed, $skipped, $limited] = $this->scanner->batch( $job, $cursor, fn ( string $target, string $classification, string $hash, array $metadata ) => $this->record( $id, $target, $classification, $hash, $metadata, (string) $job['kind'] ), $budget );
 					$cursor['batch_ms']                     = (int) round( ( microtime( true ) - $begin ) * 1000 );
 					$status                                 = $done ? ( $limited ? 'limited' : 'completed' ) : 'queued';
 					$updated                                = $db->update(
@@ -171,7 +211,61 @@ final class Jobs {
 		return $completed === true;
 	}
 
-	private function record( int $job, string $target, string $classification, string $hash, array $details ): void {
+	public function estimateTotal( array $job ): ?int {
+		$kind = (string) ( $job['kind'] ?? '' );
+		if ( in_array( $kind, array( 'core', 'core_extra' ), true ) ) {
+			$core = CoreChecksums::cached();
+			if ( is_array( $core ) && is_array( $core['files'] ?? null ) && $kind === 'core' ) {
+				return count( $core['files'] );
+			}
+		}
+		if ( $kind === 'plugins' && function_exists( 'get_plugins' ) ) {
+			return max( 1, count( get_plugins() ) );
+		}
+		if ( $kind === 'users' && function_exists( 'count_users' ) ) {
+			$cu = count_users();
+			return max( 1, (int) ( $cu['total_users'] ?? 0 ) );
+		}
+		$db   = $this->storage->db;
+		$prev = (int) $db->get_var(
+			$db->prepare(
+				"SELECT processed FROM %i WHERE kind=%s AND status IN ('completed','limited') AND id<>%d AND processed>0 ORDER BY id DESC LIMIT 1",
+				$this->storage->table( 'scan_jobs' ),
+				$kind,
+				(int) ( $job['id'] ?? 0 )
+			)
+		);
+		return $prev > 0 ? $prev : null;
+	}
+
+	public function threatCount( int $job ): int {
+		$db = $this->storage->db;
+		return (int) $db->get_var(
+			$db->prepare(
+				"SELECT COUNT(*) FROM %i WHERE job_id=%d AND classification NOT IN ('No Match','Hash Only','Verified Original','Outside Scope','Recorded','Clean','Verified','Baseline','Expected')",
+				$this->storage->table( 'scan_results' ),
+				$job
+			)
+		);
+	}
+
+	public function topThreats( int $job, int $limit = 5 ): array {
+		$db = $this->storage->db;
+		return $db->get_results(
+			$db->prepare(
+				"SELECT target, classification FROM %i WHERE job_id=%d AND classification NOT IN ('No Match','Hash Only','Verified Original','Outside Scope','Recorded','Clean','Verified','Baseline','Expected') ORDER BY id DESC LIMIT %d",
+				$this->storage->table( 'scan_results' ),
+				$job,
+				$limit
+			),
+			ARRAY_A
+		) ?: array();
+	}
+
+	private function record( int $job, string $target, string $classification, string $hash, array $details, string $kind = '' ): void {
+		if ( $kind === 'files' && in_array( $classification, self::CLEAN_CLASSIFICATIONS, true ) ) {
+			return;
+		}
 		$db            = $this->storage->db;
 		$encodedTarget = wp_check_invalid_utf8( $target, true );
 		$result        = $db->query(
@@ -257,5 +351,73 @@ final class Jobs {
 	public function finding( int $id ): ?array {
 		$db = $this->storage->db;
 		return $db->get_row( $db->prepare( 'SELECT * FROM %i WHERE id=%d', $this->storage->table( 'scan_results' ), $id ), ARRAY_A ) ?: null;
+	}
+
+	/** Compare all recorded targets/digests between two scan jobs in bounded batches. */
+	public function compare( int $olderId, int $newerId, int $page = 1, int $perPage = 25 ): ?array {
+		$jobA = $this->get( $olderId );
+		$jobB = $this->get( $newerId );
+		if ( ! $jobA || ! $jobB ) {
+			return null;
+		}
+		$mapA = $this->streamTargetDigests( $olderId );
+		$mapB = $this->streamTargetDigests( $newerId );
+		return self::diffMaps( $mapA, $mapB, $jobA, $jobB, $page, $perPage );
+	}
+
+	private function streamTargetDigests( int $jobId ): array {
+		$db     = $this->storage->db;
+		$table  = $this->storage->table( 'scan_results' );
+		$after  = 0;
+		$result = array();
+		do {
+			$rows = $db->get_results(
+				$db->prepare( 'SELECT id,target,digest FROM %i WHERE job_id=%d AND id>%d ORDER BY id ASC LIMIT 500', $table, $jobId, $after ),
+				ARRAY_A
+			) ?: array();
+			foreach ( $rows as $row ) {
+				$after                             = (int) $row['id'];
+				$result[ (string) $row['target'] ] = (string) $row['digest'];
+			}
+			$rowCount = count( $rows );
+		} while ( $rowCount === 500 );
+		return $result;
+	}
+
+	/** Pure diff calculator for two target=>digest maps with completeness and pagination. */
+	public static function diffMaps( array $older, array $newer, array $jobA, array $jobB, int $page = 1, int $perPage = 25 ): array {
+		$page        = max( 1, $page );
+		$perPage     = max( 1, min( 100, $perPage ) );
+		$addedAll    = array_keys( array_diff_key( $newer, $older ) );
+		$removedAll  = array_keys( array_diff_key( $older, $newer ) );
+		$modifiedAll = array();
+		foreach ( $newer as $target => $digest ) {
+			if ( isset( $older[ $target ] ) && $older[ $target ] !== $digest ) {
+				$modifiedAll[] = (string) $target;
+			}
+		}
+		sort( $addedAll );
+		sort( $removedAll );
+		sort( $modifiedAll );
+		$offset     = ( $page - 1 ) * $perPage;
+		$maxItems   = max( count( $addedAll ), count( $removedAll ), count( $modifiedAll ), 1 );
+		$totalPages = (int) ceil( $maxItems / $perPage );
+		return array(
+			'kind_a'           => (string) ( $jobA['kind'] ?? '' ),
+			'kind_b'           => (string) ( $jobB['kind'] ?? '' ),
+			'status_a'         => (string) ( $jobA['status'] ?? '' ),
+			'status_b'         => (string) ( $jobB['status'] ?? '' ),
+			'same_kind'        => ( $jobA['kind'] ?? '' ) === ( $jobB['kind'] ?? '' ),
+			'older_incomplete' => ( $jobA['status'] ?? '' ) !== 'completed',
+			'newer_incomplete' => ( $jobB['status'] ?? '' ) !== 'completed',
+			'added_count'      => count( $addedAll ),
+			'removed_count'    => count( $removedAll ),
+			'modified_count'   => count( $modifiedAll ),
+			'added'            => array_slice( $addedAll, $offset, $perPage ),
+			'removed'          => array_slice( $removedAll, $offset, $perPage ),
+			'modified'         => array_slice( $modifiedAll, $offset, $perPage ),
+			'page'             => $page,
+			'total_pages'      => $totalPages,
+		);
 	}
 }

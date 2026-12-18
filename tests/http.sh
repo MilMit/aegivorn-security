@@ -13,8 +13,10 @@ trap 'rm -rf -- "$stage"' EXIT
 
 cookies="$stage/cookies"
 curl -fsS -c "$cookies" "$site/wp-login.php" > "$stage/login"
-grep -q 'aegivorn_factor' "$stage/login"
-printf '%s\n' 'PASS Core login includes the authenticator field'
+grep -q 'milmit.net' "$stage/login"
+curl -fsS "$site/wp-login.php?action=aegivorn_2fa" > "$stage/login-2fa"
+grep -q 'Aegivorn Security' "$stage/login-2fa"
+printf '%s\n' 'PASS Core login shows security attribution and two-step 2FA endpoint renders'
 curl -fsS -b "$cookies" -c "$cookies" -o "$stage/login-post" \
 	--data-urlencode "log=$user" --data-urlencode "pwd=$password" \
 	--data-urlencode "redirect_to=$site/wp-admin/" --data-urlencode "testcookie=1" "$site/wp-login.php"

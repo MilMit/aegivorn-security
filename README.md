@@ -3,7 +3,7 @@
 **Independent Protection. Complete Control.**  
 *Self-hosted WordPress & WooCommerce security suite by [MilMit](https://milmit.net).*
 
-[![Version](https://img.shields.io/badge/version-1.0.0--beta.7-blue.svg)](https://github.com/MilMit/aegivorn-security/releases/tag/v1.0.0-beta.7)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/MilMit/aegivorn-security/releases/tag/v1.0.0)
 [![WordPress](https://img.shields.io/badge/WordPress-6.9%2B-21759b.svg)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777bb4.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green.svg)](LICENSE)
@@ -38,7 +38,7 @@ Aegivorn Security is an offline-capable, privacy-preserving WordPress security p
 
 ### From Release Package
 1. Back up your WordPress database and files, and test on a staging environment first.
-2. Download `aegivorn-security-1.0.0-beta.7.zip` from [Releases](https://github.com/MilMit/aegivorn-security/releases) (or build locally with `npm run build`).
+2. Download `aegivorn-security-1.0.0.zip` from [Releases](https://github.com/MilMit/aegivorn-security/releases) (or build locally with `npm run build`).
 3. In WordPress admin, go to **Plugins → Add Plugin → Upload Plugin**, upload the ZIP, and activate **Aegivorn Security**.
 4. *(Recommended)* Define a dedicated 32+ byte secret key in `wp-config.php` so encrypted quarantine and TOTP records remain independent of WordPress salt rotation:
    ```php
@@ -51,7 +51,7 @@ Aegivorn Security is an offline-capable, privacy-preserving WordPress security p
 composer install
 npm ci --ignore-scripts
 npm run build
-cd dist && sha256sum -c aegivorn-security-1.0.0-beta.7.zip.sha256
+cd dist && sha256sum -c aegivorn-security-1.0.0.zip.sha256
 ```
 
 ---

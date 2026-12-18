@@ -1,10 +1,18 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: Aegivorn Security 1.0.0-beta.7\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-18 15:13+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr_TR\n"
+"Language-Team: tr_TR <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
 
 msgid "Easy setup"
 msgstr "Kolay Kurulum"
@@ -305,3 +313,76 @@ msgstr "Taramalar ve Uyarılar"
 
 msgid "Appearance & Backup"
 msgstr "Görünüm ve Yedekleme"
+
+msgid "Security check"
+msgstr "Güvenlik doğrulaması"
+
+msgid "Enter your answer"
+msgstr "Yanıtı girin"
+
+msgid "2FA is active"
+msgstr "2FA etkin"
+
+msgid "2FA inactive"
+msgstr "2FA devre dışı"
+
+msgid "Enabling two-factor authentication (TOTP or recovery codes) protects your account and mobile app login against password theft."
+msgstr "İki faktörlü kimlik doğrulamayı (TOTP veya kurtarma kodları) etkinleştirmek, hesabınızı ve mobil uygulama girişinizi şifre hırsızlığına karşı korur."
+
+msgid "Two-factor authentication code is required."
+msgstr "İki faktörlü kimlik doğrulama kodu gereklidir."
+
+msgid "Invalid or expired two-factor authentication code."
+msgstr "Geçersiz veya süresi dolmuş iki faktörlü kimlik doğrulama kodu."
+
+msgid "Too many login attempts. Please wait and try again."
+msgstr "Çok fazla giriş denemesi. Lütfen bekleyin ve tekrar deneyin."
+
+msgid "Username and password are required."
+msgstr "Kullanıcı adı ve şifre gereklidir."
+
+msgid "Enter this code to verify your email address. It expires in 10 minutes."
+msgstr "E-posta adresinizi doğrulamak için bu kodu girin. 10 dakika içinde süresi dolar."
+
+msgid "24-hour attack & event wave"
+msgstr "24 saatlik saldırı ve olay dalgası"
+
+#, python-format
+msgid "Peak: %s/hr"
+msgstr "Zirve: %s/saat"
+
+msgid "Top Countries"
+msgstr "En Çok Saldıran Ülkeler"
+
+msgid "Top Attacking IPs"
+msgstr "En Çok Saldıran IP'ler"
+
+msgid "Top Targeted Paths"
+msgstr "En Çok Hedeflenen Yollar"
+
+msgid "Group repeated events"
+msgstr "Tekrarlanan olayları grupla"
+
+msgid "Live monitor (10s)"
+msgstr "Canlı izleme (10 sn)"
+
+msgid "Export filtered JSON"
+msgstr "Filtrelenmiş JSON dışa aktar"
+
+msgid "Export filtered CSV"
+msgstr "Filtrelenmiş CSV dışa aktar"
+
+msgid "Block selected IPs (24h)"
+msgstr "Seçili IP'leri engelle (24 sa)"
+
+msgid "Details"
+msgstr "Detaylar"
+
+msgid "Event forensics"
+msgstr "Olay teknik incelemesi"
+
+msgid "Block IP (24h)"
+msgstr "IP Engelle (24 sa)"
+
+msgid "Allowlist IP"
+msgstr "IP Beyaz Listeye Ekle"

@@ -59,6 +59,13 @@ final class LoginRoute {
 		return home_url( '/' . $slug . '/' );
 	}
 
+	public static function shortcode(): string {
+		if ( is_user_logged_in() ) {
+			return '';
+		}
+		return function_exists( 'wp_login_form' ) ? wp_login_form( array( 'echo' => false ) ) : '';
+	}
+
 	public function register(): void {
 		if ( $this->slug === '' || Settings::safeMode() || ! self::supported() ) {
 			return;

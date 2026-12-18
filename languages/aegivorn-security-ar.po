@@ -1,10 +1,18 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: Aegivorn Security 1.0.0-beta.7\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-18 15:13+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ar\n"
+"Language-Team: ar <LL@li.org>\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
 
 msgid "Easy setup"
 msgstr "الإعداد السهل"
@@ -305,3 +313,76 @@ msgstr "الفحوصات والتنبيهات"
 
 msgid "Appearance & Backup"
 msgstr "المظهر والنسخ الاحتياطي"
+
+msgid "Security check"
+msgstr "فحص أمني"
+
+msgid "Enter your answer"
+msgstr "أدخل الإجابة"
+
+msgid "2FA is active"
+msgstr "المصادقة الثنائية مفعلة"
+
+msgid "2FA inactive"
+msgstr "المصادقة الثنائية غير مفعلة"
+
+msgid "Enabling two-factor authentication (TOTP or recovery codes) protects your account and mobile app login against password theft."
+msgstr "تفعيل المصادقة الثنائية (TOTP أو رموز الاسترداد) يحمي حسابك وتسجيل الدخول عبر التطبيق من سرقة كلمة المرور."
+
+msgid "Two-factor authentication code is required."
+msgstr "رمز المصادقة الثنائية مطلوب."
+
+msgid "Invalid or expired two-factor authentication code."
+msgstr "رمز المصادقة الثنائية غير صالح أو منتهي الصلاحية."
+
+msgid "Too many login attempts. Please wait and try again."
+msgstr "محاولات تسجيل دخول كثيرة جداً. يرجى الانتظار والمحاولة مرة أخرى."
+
+msgid "Username and password are required."
+msgstr "اسم المستخدم وكلمة المرور مطلوبان."
+
+msgid "Enter this code to verify your email address. It expires in 10 minutes."
+msgstr "أدخل هذا الرمز للتحقق من بريدك الإلكتروني. تنتهي صلاحيته خلال 10 دقائق."
+
+msgid "24-hour attack & event wave"
+msgstr "موجة الهجمات والأحداث خلال ٢٤ ساعة"
+
+#, python-format
+msgid "Peak: %s/hr"
+msgstr "الذروة: %s/ساعة"
+
+msgid "Top Countries"
+msgstr "أكثر الدول هجوماً"
+
+msgid "Top Attacking IPs"
+msgstr "أكثر عناوين IP هجوماً"
+
+msgid "Top Targeted Paths"
+msgstr "أكثر المسارات استهدافاً"
+
+msgid "Group repeated events"
+msgstr "تجميع الأحداث المتكررة"
+
+msgid "Live monitor (10s)"
+msgstr "مراقبة مباشرة (١٠ ثوانٍ)"
+
+msgid "Export filtered JSON"
+msgstr "تصدير JSON المفلتر"
+
+msgid "Export filtered CSV"
+msgstr "تصدير CSV المفلتر"
+
+msgid "Block selected IPs (24h)"
+msgstr "حظر عناوين IP المحددة (٢٤ ساعة)"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Event forensics"
+msgstr "التفاصيل التقنية للحدث"
+
+msgid "Block IP (24h)"
+msgstr "حظر IP (٢٤ ساعة)"
+
+msgid "Allowlist IP"
+msgstr "إضافة للقائمة البيضاء"

@@ -61,9 +61,9 @@ jobs:
             wp --path="$wp_path" plugin install woocommerce --version="$WOO_VERSION" --activate
             wp --path="$wp_path" option update woocommerce_custom_orders_table_enabled yes
           fi
-          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" --activate || true
+          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" --activate || true
           if [[ ! -d "$wp_path/wp-content/plugins/aegivorn-security" ]]; then
-            unzip -q "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" -d "$wp_path/wp-content/plugins"
+            unzip -q "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" -d "$wp_path/wp-content/plugins"
           fi
           wp --path="$wp_path" plugin activate aegivorn-security
           wp --path="$wp_path" plugin is-active aegivorn-security
@@ -89,4 +89,4 @@ jobs:
           python3 tools/check-plugin-report.py "$RUNNER_TEMP/plugin-check.txt"
       - name: Validate deactivation and uninstall
         run: |
-          AEGIVORN_TEST_WP_PATH="$RUNNER_TEMP/wordpress" AEGIVORN_TEST_ARCHIVE="$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0-beta.7.zip" tests/lifecycle.sh
+          AEGIVORN_TEST_WP_PATH="$RUNNER_TEMP/wordpress" AEGIVORN_TEST_ARCHIVE="$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" tests/lifecycle.sh

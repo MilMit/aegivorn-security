@@ -116,7 +116,7 @@ final class EarlyBootstrap {
 		$target     = rtrim( WPMU_PLUGIN_DIR, '/\\' ) . '/' . self::MU_PLUGIN_FILENAME;
 		$autoload   = '\'' . addcslashes( $pluginRoot . '/src/autoload.php', "\\'" ) . '\'';
 		$code       = "<?php\n"
-			. "/**\n * Plugin Name: Aegivorn Early WAF Loader\n * Description: Pre-bootstrap firewall loader for Aegivorn Security.\n */\n"
+			. "/**\n * Plugin Name: Aegivorn Early WAF Loader\n * Description: Pre-bootstrap firewall loader for Aegivorn Security.\n * Text Domain: aegivorn-security\n */\n"
 			. "defined( 'ABSPATH' ) || exit;\n"
 			. 'if ( file_exists( ' . $autoload . " ) ) {\n"
 			. "\trequire_once " . $autoload . ";\n"

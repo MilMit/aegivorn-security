@@ -60,6 +60,9 @@ final class XmlRpc {
 			$peer  = Request::ip();
 			$retry = $peer === '' ? null : $this->rates->consume( 'xmlrpc-requests', $peer, 30, 60 );
 			if ( $retry !== null && $retry > 0 ) {
+				if ( ! empty( Settings::get()['auto_block_ip'] ) && NetworkRules::blockIp( $peer, 60 ) !== '' ) {
+					$this->log->write( 'firewall', 'ip_auto_blocked', 'high', 'block', 0, true );
+				}
 				header( 'Retry-After: ' . $retry );
 				$this->reject( 'xmlrpc_rate_limit', 429 );
 			}

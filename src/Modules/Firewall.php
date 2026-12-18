@@ -4,11 +4,16 @@ namespace Aegivorn\Security\Modules;
 
 use Aegivorn\Security\Core\EventLog;
 use Aegivorn\Security\Core\Policy;
+use Aegivorn\Security\Core\Settings;
+use Aegivorn\Security\Firewall\BlockPage;
 use Aegivorn\Security\Firewall\CountryPolicy;
 use Aegivorn\Security\Firewall\CrawlerVerifier;
 use Aegivorn\Security\Firewall\NetworkRules;
+use Aegivorn\Security\Firewall\PatternRules;
+use Aegivorn\Security\Firewall\VirtualPatches;
 use Aegivorn\Security\Http\RateLimiter;
 use Aegivorn\Security\Http\Request;
+use Aegivorn\Security\Network\ThreatIpFeed;
 
 final class Firewall {
 	public const CONFIDENCE   = array(
@@ -27,6 +32,9 @@ final class Firewall {
 		'waf_body_object_injection'  => 90,
 		'waf_blocked_country'        => 95,
 		'waf_spoofed_crawler'        => 95,
+		'waf_virtual_patch'          => 100,
+		'waf_scanner_probe'          => 95,
+		'waf_threat_ip_feed'         => 95,
 	);
 	private const BODY_BUDGET = 65536;
 	private const URL_FIELDS  = array( 'redirect_to', 'return_url', 'file', 'path' );
@@ -133,16 +141,46 @@ final class Firewall {
 		if ( $this->policy->firewallDecision( 0 ) === 'allow' || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
+		$peer         = Request::ip();
+		$wafAllowlist = (string) ( $this->policy->settings['waf_allowlist_ips'] ?? '' );
+		if ( $peer !== '' && $wafAllowlist !== '' && Settings::adminIpAllowed( $peer, $wafAllowlist ) ) {
+			return;
+		}
+		$ua = Request::input( $_SERVER, 'HTTP_USER_AGENT', 512 );
+		if ( $this->isWhitelistedService( $ua, $peer ) ) {
+			return;
+		}
+		if ( $peer !== '' && $this->policy->enabled( 'threat_ip_feed' ) && ThreatIpFeed::isBlocked( $peer ) ) {
+			$this->record( 'waf_threat_ip_feed', $this->policy->firewallDecision( self::CONFIDENCE['waf_threat_ip_feed'], 'waf_threat_ip_feed' ), $this->canRecord() );
+		}
 		$rawTarget = $_SERVER['REQUEST_URI'] ?? '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Bounded and parsed as request syntax below.
 		if ( ! is_string( $rawTarget ) ) {
 			return;
 		}
-		$path = explode( '?', wp_unslash( substr( $rawTarget, 0, 4097 ) ), 2 )[0];
-		$rule = NetworkRules::match( Request::ip(), Request::input( $_SERVER, 'REQUEST_METHOD', 8 ), $path );
+		$path       = explode( '?', wp_unslash( substr( $rawTarget, 0, 4097 ) ), 2 )[0];
+		$bannedUrls = preg_split( '/\R+/', (string) ( $this->policy->settings['banned_urls'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+		foreach ( $bannedUrls as $trap ) {
+			if ( $trap !== '' && str_starts_with( strtolower( $path ), strtolower( $trap ) ) ) {
+				$outcome = $this->policy->enforceControls() ? 'reject' : 'log';
+				if ( $outcome === 'reject' && $peer !== '' && $this->policy->enabled( 'auto_block_ip' ) ) {
+					NetworkRules::blockIp( $peer, 60 );
+				}
+				$this->record( 'waf_banned_url', $outcome, $this->canRecord() );
+			}
+		}
+		$rule = NetworkRules::match( $peer, Request::input( $_SERVER, 'REQUEST_METHOD', 8 ), $path );
 		if ( $rule !== '' ) {
 			$outcome = $this->policy->enforceControls() ? 'reject' : 'log';
 			$this->record( 'waf_network_' . $rule, $outcome, $this->canRecord() );
 		}
+		$referer = Request::input( $_SERVER, 'HTTP_REFERER', 512 );
+		$host    = Request::input( $_SERVER, 'HTTP_HOST', 256 );
+		$patId   = PatternRules::match( $ua, $referer, $host );
+		if ( $patId !== '' ) {
+			$outcome = $this->policy->enforceControls() ? 'reject' : 'log';
+			$this->record( 'waf_pattern_' . $patId, $outcome, $this->canRecord() );
+		}
+		$this->enforceHumanCrawlerRate( $peer, $ua );
 		$blockedCountries = is_string( $this->policy->settings['blocked_countries'] ?? null ) ? $this->policy->settings['blocked_countries'] : '';
 		if ( $blockedCountries !== '' ) {
 			$country = CountryPolicy::resolveCountry(
@@ -151,7 +189,16 @@ final class Firewall {
 				is_string( $this->policy->settings['country_header'] ?? null ) ? $this->policy->settings['country_header'] : 'CF-IPCountry'
 			);
 			if ( CountryPolicy::isBlocked( $country, $blockedCountries ) && ! $this->policy->isFirewallException( $path, 'waf_blocked_country' ) ) {
-				$this->record( 'waf_blocked_country', $this->policy->firewallDecision( self::CONFIDENCE['waf_blocked_country'], 'waf_blocked_country' ), $this->canRecord() );
+				$decision = $this->policy->firewallDecision( self::CONFIDENCE['waf_blocked_country'], 'waf_blocked_country' );
+				$redir    = (string) ( $this->policy->settings['country_block_redirect'] ?? '' );
+				if ( $decision === 'reject' && $redir !== '' && function_exists( 'wp_redirect' ) ) {
+					if ( $this->canRecord() ) {
+						$this->log->write( 'firewall', 'waf_blocked_country', 'high', 'reject', 0, true );
+					}
+					wp_redirect( $redir, 302 ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Administrator-configured external/custom country block redirect URL.
+					exit;
+				}
+				$this->record( 'waf_blocked_country', $decision, $this->canRecord() );
 			}
 		}
 		// WordPress has already applied its request slashing at init.
@@ -159,9 +206,17 @@ final class Firewall {
 		foreach ( array_merge( self::URL_FIELDS, self::ID_FIELDS ) as $key ) {
 			$params[ $key ] = Request::input( $_GET, $key, 2048 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only input.
 		}
-		$query   = Request::input( $_SERVER, 'QUERY_STRING', 8192 );
-		$signals = self::signals( $path, $params, $query );
-		$method  = strtoupper( Request::input( $_SERVER, 'REQUEST_METHOD', 8 ) );
+		$query    = Request::input( $_SERVER, 'QUERY_STRING', 8192 );
+		$signals  = self::signals( $path, $params, $query );
+		$ua       = Request::input( $_SERVER, 'HTTP_USER_AGENT', 512 );
+		$signals += VirtualPatches::signals(
+			$path,
+			$query,
+			$ua,
+			$this->policy->enabled( 'virtual_patching' ),
+			$this->policy->enabled( 'scanner_blocking' )
+		);
+		$method   = strtoupper( Request::input( $_SERVER, 'REQUEST_METHOD', 8 ) );
 		if ( $this->policy->enabled( 'firewall_inspect_body' ) && in_array( $method, array( 'POST', 'PUT', 'PATCH' ), true ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Bounded read-only WAF inspection.
 			$post    = array_filter( $_POST, 'is_string' );
@@ -217,6 +272,53 @@ final class Firewall {
 		}
 	}
 
+	private function isWhitelistedService( string $ua, string $peer ): bool {
+		$svcs = array_filter( explode( ',', (string) ( $this->policy->settings['whitelisted_services'] ?? '' ) ) );
+		if ( ! $svcs ) {
+			return false;
+		}
+		if ( in_array( 'uptimerobot', $svcs, true ) && stripos( $ua, 'UptimeRobot' ) !== false ) {
+			return true;
+		}
+		if ( in_array( 'jetpack', $svcs, true ) && stripos( $ua, 'Jetpack' ) !== false ) {
+			return true;
+		}
+		if ( in_array( 'cloudflare', $svcs, true ) && $peer !== '' && ( Settings::adminIpAllowed( $peer, "173.245.48.0/20\n103.21.244.0/22\n103.22.200.0/22\n103.31.4.0/22\n141.101.64.0/18\n108.162.192.0/18\n190.93.240.0/20\n188.114.96.0/20\n197.234.240.0/22\n198.41.128.0/17\n162.158.0.0/15\n104.16.0.0/13\n104.24.0.0/14\n172.64.0.0/13\n131.0.72.0/22" ) ) ) {
+			return true;
+		}
+		return false;
+	}
+
+	private function enforceHumanCrawlerRate( string $peer, string $ua ): void {
+		if ( $peer === '' || $this->rates === null ) {
+			return;
+		}
+		$isCrawler = $ua !== '' && (bool) preg_match( '/\b(?:bot|crawl|spider|slurp|mediapartners|bingpreview|duckduck)\b/i', $ua );
+		$limit     = (int) ( $this->policy->settings[ $isCrawler ? 'crawler_rate_limit' : 'human_rate_limit' ] ?? 0 );
+		if ( $limit <= 0 ) {
+			return;
+		}
+		$scope = $isCrawler ? 'waf-crawler-rate' : 'waf-human-rate';
+		$retry = $this->rates->consume( $scope, $peer, $limit, 60 );
+		if ( $retry === null || $retry === 0 ) {
+			return;
+		}
+		$enforce = $this->policy->enforceControls();
+		$reason  = $isCrawler ? 'waf_crawler_rate_limit' : 'waf_human_rate_limit';
+		$action  = ( $this->policy->settings['rate_limit_action'] ?? 'throttle' ) === 'block' ? 403 : 503;
+		if ( $this->canRecord() ) {
+			$this->log->write( 'firewall', $reason, 'medium', $enforce ? 'reject' : 'log', 0, true );
+		}
+		if ( $enforce ) {
+			BlockPage::render(
+				$action,
+				__( 'Request rate limit exceeded. Please slow down and try again shortly.', 'aegivorn-security' ),
+				'',
+				$action === 503 ? $retry : 0
+			);
+		}
+	}
+
 	private function canRecord(): bool {
 		return $this->rates === null || $this->rates->consume( 'firewall-audit', 'site', 120, 60 ) === 0;
 	}
@@ -232,8 +334,6 @@ final class Firewall {
 			/* translators: %s: The reference to provide to the site administrator. */
 			$message .= ' ' . sprintf( __( 'Reference %s.', 'aegivorn-security' ), $reference );
 		}
-		nocache_headers();
-		status_header( 403 );
-		wp_die( esc_html( $message ), '', array( 'response' => 403 ) );
+		BlockPage::render( 403, $message, $reference );
 	}
 }

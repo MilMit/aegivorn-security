@@ -1,15 +1,18 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: Aegivorn Security 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 15:13+0330\n"
 "PO-Revision-Date: 2026-12-12 00:00+0330\n"
 "Last-Translator: MilMit\n"
-"Language-Team: Persian\n"
 "Language: fa_IR\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: Persian\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
 
 msgid "Access denied."
 msgstr "دسترسی رد شد."
@@ -30,16 +33,16 @@ msgid "Advisory dataset"
 msgstr "دیتاست اطلاعیه‌ها"
 
 msgid "Aegivorn Security"
-msgstr "امنیت Aegivorn"
+msgstr "امنیت اگیورن"
 
 msgid "Aegivorn Security Center"
-msgstr "مرکز امنیت Aegivorn"
+msgstr "مرکز امنیت اگیورن"
 
 msgid "Aegivorn account security"
-msgstr "امنیت حساب Aegivorn"
+msgstr "امنیت حساب اگیورن"
 
 msgid "Aegivorn email verification"
-msgstr "تأیید ایمیل Aegivorn"
+msgstr "تأیید ایمیل اگیورن"
 
 msgid "Authenticator"
 msgstr "برنامهٔ رمزساز"
@@ -371,6 +374,7 @@ msgstr "تأیید ایمیل"
 msgid "WordPress request hooks"
 msgstr "هوک‌های درخواست وردپرس"
 
+#, python-format
 msgid "Your verification code is %s. It expires in 10 minutes."
 msgstr "کد تأیید شما %s است. این کد تا ۱۰ دقیقه اعتبار دارد."
 
@@ -384,7 +388,7 @@ msgid "Revoke passkey"
 msgstr "ابطال کلید عبور"
 
 msgid "Aegivorn passkeys"
-msgstr "کلیدهای عبور Aegivorn"
+msgstr "کلیدهای عبور اگیورن"
 
 msgid "Enable passkeys for eligible single-site HTTPS accounts"
 msgstr "فعال‌کردن کلید عبور برای حساب‌های وردپرس تک‌سایتهٔ HTTPS"
@@ -596,6 +600,7 @@ msgstr "بررسی"
 msgid "Review selection"
 msgstr "بررسی موارد انتخاب‌شده"
 
+#, python-format
 msgid "Select %s"
 msgstr "انتخاب %s"
 
@@ -909,7 +914,7 @@ msgid "Migration readiness"
 msgstr "آمادگی مهاجرت"
 
 msgid "Check the checksum worker and manage Aegivorn network access."
-msgstr "وضعیت دریافت چک‌سام و دسترسی شبکهٔ Aegivorn را بررسی کنید."
+msgstr "وضعیت دریافت چک‌سام و دسترسی شبکهٔ اگیورن را بررسی کنید."
 
 msgid "Review existing Wordfence installation and loader indicators."
 msgstr "اطلاعات نصب Wordfence و نشانه‌های بارگذار را ببینید."
@@ -927,7 +932,7 @@ msgid "Network mode"
 msgstr "حالت شبکه"
 
 msgid "Aegivorn checksum requests"
-msgstr "درخواست‌های چک‌سام Aegivorn"
+msgstr "درخواست‌های چک‌سام اگیورن"
 
 msgid "WordPress.org checksums"
 msgstr "چک‌سام‌های WordPress.org"
@@ -942,7 +947,7 @@ msgid "Checksum connection settings"
 msgstr "تنظیمات اتصال چک‌سام"
 
 msgid "This policy controls Aegivorn checksum downloads. WordPress updates and the site mail transport have their own network settings."
-msgstr "این سیاست دریافت چک‌سام Aegivorn را کنترل می‌کند. به‌روزرسانی وردپرس و ارسال ایمیل سایت تنظیمات شبکهٔ خود را دارند."
+msgstr "این سیاست دریافت چک‌سام اگیورن را کنترل می‌کند. به‌روزرسانی وردپرس و ارسال ایمیل سایت تنظیمات شبکهٔ خود را دارند."
 
 msgid "Save network mode"
 msgstr "ذخیرهٔ حالت شبکه"
@@ -1020,7 +1025,7 @@ msgid "Standard Wordfence loader filename in the WordPress root"
 msgstr "نام استاندارد بارگذار Wordfence در ریشهٔ وردپرس"
 
 msgid "Aegivorn Monitor or Learning mode"
-msgstr "حالت پایش یا یادگیری Aegivorn"
+msgstr "حالت پایش یا یادگیری اگیورن"
 
 msgid "Not detected"
 msgstr "شناسایی نشد"
@@ -1086,7 +1091,7 @@ msgid "No mail summary recorded"
 msgstr "خلاصهٔ ایمیلی ثبت نشده است"
 
 msgid "Aegivorn network settings"
-msgstr "تنظیمات شبکهٔ Aegivorn"
+msgstr "تنظیمات شبکهٔ اگیورن"
 
 msgid "This policy controls Aegivorn checksum downloads and opt-in critical email summaries. WordPress updates and account verification email use their own settings."
 msgstr "این سیاست دریافت چک‌سام و ارسال خلاصهٔ اختیاری رخدادهای بحرانی را کنترل می‌کند. به‌روزرسانی وردپرس و ایمیل تأیید حساب تنظیمات خود را دارند."
@@ -1136,6 +1141,7 @@ msgstr "اسکن و بازیابی"
 msgid "Recent runtime changes"
 msgstr "تغییرات اخیر وردپرس"
 
+#, python-format
 msgid "%s entries were skipped in the last completed file scan."
 msgstr "در آخرین اسکن کامل، %s مورد رد یا ناقص بررسی شد."
 
@@ -1212,7 +1218,7 @@ msgid "Administrative access controls"
 msgstr "کنترل‌های دسترسی مدیریت"
 
 msgid "Require the account password for sensitive Aegivorn actions"
-msgstr "درخواست رمز حساب برای عملیات حساس Aegivorn"
+msgstr "درخواست رمز حساب برای عملیات حساس اگیورن"
 
 msgid "Limit public account lookup through numeric author queries, core REST user routes and common sign-in errors"
 msgstr "محدود کردن شناسایی حساب از طریق شناسهٔ عددی نویسنده، مسیرهای REST کاربران و خطاهای رایج ورود"
@@ -1254,7 +1260,7 @@ msgid "WordPress and plugin handlers retain their existing permissions."
 msgstr "مجوزهای فعلی پردازشگرهای وردپرس و افزونه‌ها برقرار می‌ماند."
 
 msgid "Admin Shield applies to Aegivorn changes. Other handlers keep their own permissions."
-msgstr "سپر مدیریت روی تغییرات Aegivorn اعمال می‌شود. پردازشگرهای دیگر مجوزهای خود را دارند."
+msgstr "سپر مدیریت روی تغییرات اگیورن اعمال می‌شود. پردازشگرهای دیگر مجوزهای خود را دارند."
 
 msgid "Existing endpoint permissions apply. The optional lookup control limits public core REST user reads."
 msgstr "مجوزهای فعلی مسیرها اعمال می‌شوند. کنترل اختیاری شناسایی، خواندن عمومی کاربران در REST هسته را محدود می‌کند."
@@ -1298,6 +1304,7 @@ msgstr "در میان ۱۰ رویداد اخیر مدیریت"
 msgid "Maximum admin session age"
 msgstr "حداکثر عمر نشست مدیریت"
 
+#, python-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s ساعت"
@@ -1450,6 +1457,7 @@ msgstr "شناسهٔ پیگیری درخواست"
 msgid "This request was blocked by the site security policy. Contact the site administrator if you need access."
 msgstr "این درخواست طبق سیاست امنیتی سایت مسدود شد. برای بررسی با مدیر سایت تماس بگیرید."
 
+#, python-format
 msgid "Reference %s."
 msgstr "شناسهٔ پیگیری %s."
 
@@ -1592,7 +1600,7 @@ msgid "Easy 4-Step Security Setup"
 msgstr "راه‌اندازی آسان امنیتی در ۴ مرحله"
 
 msgid "Configure Aegivorn Security in under two minutes using a safe preset tailored to your site. You can switch to Advanced Mode at any time to adjust every setting individually."
-msgstr "امنیت Aegivorn را در کمتر از دو دقیقه با پیش‌تنظیم ایمن متناسب با سایت خود راه‌اندازی کنید. هر زمان بخواهید می‌توانید به حالت پیشرفته بروید."
+msgstr "امنیت اگیورن را در کمتر از دو دقیقه با پیش‌تنظیم ایمن متناسب با سایت خود راه‌اندازی کنید. هر زمان بخواهید می‌توانید به حالت پیشرفته بروید."
 
 msgid "Step 1: Site Type & Panel Language"
 msgstr "مرحله ۱: نوع سایت و زبان پنل"
@@ -1853,8 +1861,9 @@ msgid "A modified plugin file was restored from official checksums."
 msgstr "یک فایل دستکاری‌شده افزونه از روی هش رسمی بازگردانی شد."
 
 msgid "%1$s critical events from %2$s to %3$s. Sign in to Aegivorn Security Center to review them."
-msgstr "%1$s رویداد بحرانی از %2$s تا %3$s ثبت شده است. برای بررسی وارد مرکز امنیت Aegivorn شوید."
+msgstr "%1$s رویداد بحرانی از %2$s تا %3$s ثبت شده است. برای بررسی وارد مرکز امنیت اگیورن شوید."
 
+#, python-format
 msgid "%s accounts flagged for review in the latest completed scan."
 msgstr "%s حساب در آخرین اسکن تکمیل‌شده برای بررسی علامت‌گذاری شده‌اند."
 
@@ -1912,6 +1921,7 @@ msgstr "شبکه‌های IP مجاز مدیریت"
 msgid "Administrative access is restricted by the site security policy."
 msgstr "دسترسی مدیریتی توسط سیاست امنیتی سایت محدود شده است."
 
+#, python-format
 msgid "Advisory dataset dated %s"
 msgstr "تاریخ دیتاست آسیب‌پذیری: %s"
 
@@ -1919,22 +1929,22 @@ msgid "Advisory matches are limited to the exact products and version ranges in 
 msgstr "تطبیق آسیب‌پذیری‌ها به محصولات و بازه‌های نسخه موجود در دیتاست محدود است."
 
 msgid "Aegivorn could not initialize its storage. Check database permissions and retry."
-msgstr "Aegivorn نتوانست فضای ذخیره‌سازی خود را بسازد. دسترسی‌های پایگاه داده را بررسی کنید."
+msgstr "اگیورن نتوانست فضای ذخیره‌سازی خود را بسازد. دسترسی‌های پایگاه داده را بررسی کنید."
 
 msgid "Aegivorn critical security activity"
-msgstr "فعالیت امنیتی بحرانی Aegivorn"
+msgstr "فعالیت امنیتی بحرانی اگیورن"
 
 msgid "Aegivorn groups related activity during maintenance. Review the event sequence before deciding how to respond."
-msgstr "Aegivorn رویدادهای مرتبط را گروه‌بندی می‌کند؛ پیش از واکنش، توالی رویدادها را بررسی کنید."
+msgstr "اگیورن رویدادهای مرتبط را گروه‌بندی می‌کند؛ پیش از واکنش، توالی رویدادها را بررسی کنید."
 
 msgid "Aegivorn is offline because security storage is unavailable."
-msgstr "Aegivorn به‌دلیل در دسترس نبودن ذخیره‌سازی امنیتی غیرفعال است."
+msgstr "اگیورن به‌دلیل در دسترس نبودن ذخیره‌سازی امنیتی غیرفعال است."
 
 msgid "Aegivorn scan and maintenance worker state."
-msgstr "وضعیت پردازشگر اسکن و نگهداری Aegivorn."
+msgstr "وضعیت پردازشگر اسکن و نگهداری اگیورن."
 
 msgid "Aegivorn security events"
-msgstr "رویدادهای امنیتی Aegivorn"
+msgstr "رویدادهای امنیتی اگیورن"
 
 msgid "Alert webhook URL (HTTPS only, Slack/Telegram/custom)"
 msgstr "نشانی Webhook هشدارها (فقط HTTPS، مناسب Slack/Telegram/سفارشی)"
@@ -2021,7 +2031,7 @@ msgid "Data table"
 msgstr "جدول داده"
 
 msgid "Delete Aegivorn data, including encrypted quarantine, when uninstalling"
-msgstr "حذف تمام داده‌های Aegivorn (از جمله قرنطینه) هنگام پاک‌کردن افزونه"
+msgstr "حذف تمام داده‌های اگیورن (از جمله قرنطینه) هنگام پاک‌کردن افزونه"
 
 msgid "Detects and limits rapid automated comment submissions."
 msgstr "ارسال رگباری و خودکار دیدگاه‌ها را تشخیص داده و محدود می‌کند."
@@ -2044,6 +2054,7 @@ msgstr "اجباری‌کردن تایید دو مرحله‌ای برای نق�
 msgid "Enrollment requires a code at password sign-in and disables WordPress application passwords for this account."
 msgstr "فعال‌سازی، کد تایید را هنگام ورود الزامی و رمزهای برنامه را برای این حساب غیرفعال می‌کند."
 
+#, python-format
 msgid "Enter %s on the registration form. This code expires in ten minutes."
 msgstr "کد %s را در فرم ثبت‌نام وارد کنید. این کد تا ۱۰ دقیقه معتبر است."
 
@@ -2116,6 +2127,7 @@ msgstr "بررسی تصمیم‌های ثبت‌شده و رویدادهای ا�
 msgid "Inspects uploaded files for disguised executables and active markup."
 msgstr "فایل‌های آپلودشده را برای کدهای اجرایی پنهان و اسکریپت‌ها بررسی می‌کند."
 
+#, python-format
 msgid "Insufficient evidence for %s recorded signals."
 msgstr "شواهد کافی برای %s سیگنال ثبت‌شده وجود ندارد."
 
@@ -2257,6 +2269,7 @@ msgstr "تایید ثبت‌نام موقتاً در دسترس نیست."
 msgid "Release"
 msgstr "آزادسازی"
 
+#, python-format
 msgid "Reporting period: %s UTC calendar days."
 msgstr "بازه گزارش: %s روز تقویمی (UTC)."
 
@@ -2284,6 +2297,7 @@ msgstr "بازگردانی تنظیمات پیش‌فرض حفاظت برای ا
 msgid "Restricted"
 msgstr "محدودشده"
 
+#, python-format
 msgid "Reverse proxy / CDN header detected (%s). Make sure your proxy CIDR is listed in Trusted Proxies so real visitor IPs are used."
 msgstr "هدر پروکسی/CDN (%s) تشخیص داده شد. رنج CIDR پروکسی را در Trusted Proxies ثبت کنید تا IP واقعی بازدیدکننده استفاده شود."
 
@@ -2327,7 +2341,7 @@ msgid "Security verification is unavailable."
 msgstr "تایید امنیتی در دسترس نیست."
 
 msgid "Selected authorization errors and Aegivorn route checks."
-msgstr "خطاهای مجوز انتخاب‌شده و بررسی مسیرهای Aegivorn."
+msgstr "خطاهای مجوز انتخاب‌شده و بررسی مسیرهای اگیورن."
 
 msgid "Selected paths and structured URL fields in WordPress."
 msgstr "مسیرهای انتخاب‌شده و فیلدهای ساختاریافته URL در وردپرس."
@@ -2389,6 +2403,7 @@ msgstr "هدر IP پروکسی مجاز"
 msgid "Two-factor authentication is required for your account role. Contact an administrator to reset your grace period."
 msgstr "تایید دو مرحله‌ای برای نقش کاربری شما اجباری است. با مدیر سایت تماس بگیرید."
 
+#, python-format
 msgid "Two-factor authentication is required for your role. Please enroll in Profile within %s day(s)."
 msgstr "تایید دو مرحله‌ای برای نقش شما اجباری است. لطفاً ظرف %s روز آینده از بخش پروفایل فعالش کنید."
 
@@ -2451,3 +2466,2400 @@ msgstr "اسکن‌ها، هشدارها و نگهداری"
 
 msgid "Appearance & Backup"
 msgstr "ظاهر، زبان و پشتیبان‌گیری"
+
+msgid "Administrator exported a security report or configuration file."
+msgstr "مدیر یک گزارش امنیتی یا فایل تنظیمات را خروجی گرفت."
+
+msgid "Failed WordPress login attempt recorded."
+msgstr "تلاش ناموفق برای ورود به وردپرس ثبت شد."
+
+msgid "An administrator or privileged user signed in."
+msgstr "یک مدیر یا کاربر دارای سطح دسترسی وارد شد."
+
+msgid "Unauthorized REST API request was denied."
+msgstr "یک درخواست غیرمجاز به REST API رد شد."
+
+msgid "A WebAuthn Passkey was added to a user account."
+msgstr "یک کلید عبور (Passkey) به حساب کاربری اضافه شد."
+
+msgid "A WebAuthn Passkey was removed from a user account."
+msgstr "یک کلید عبور (Passkey) از حساب کاربری حذف شد."
+
+msgid "User signed in using a WebAuthn Passkey."
+msgstr "کاربر با کلید عبور (Passkey) وارد شد."
+
+msgid "Blocked an upload containing executable or active markup."
+msgstr "آپلود فایل دارای کد اجرایی یا اسکریپت فعال مسدود شد."
+
+msgid "A flagged file was moved to encrypted quarantine."
+msgstr "یک فایل مشکوک به قرنطینه رمزنگاری‌شده منتقل شد."
+
+msgid "A quarantined file was restored to its original path."
+msgstr "یک فایل قرنطینه‌شده به مسیر اصلی خود بازگردانده شد."
+
+msgid "Repeated 404 Not Found probing detected from this network."
+msgstr "پویش مکرر صفحات ناموجود (۴۰۴) از این شبکه شناسایی شد."
+
+msgid "Rapid automated comment burst detected."
+msgstr "ارسال رگباری و خودکار دیدگاه شناسایی شد."
+
+msgid "WordPress attempted an outbound HTTP request to a private IP."
+msgstr "وردپرس تلاش کرد درخواست HTTP خروجی به یک IP خصوصی بفرستد."
+
+msgid "XML-RPC request observed."
+msgstr "یک درخواست XML-RPC مشاهده شد."
+
+msgid "A WooCommerce order refund was processed."
+msgstr "یک بازپرداخت سفارش ووکامرس ثبت شد."
+
+msgid "WooCommerce Store API checkout order was processed."
+msgstr "یک سفارش از طریق Store API ووکامرس ثبت شد."
+
+msgid "WooCommerce Classic Checkout order was processed."
+msgstr "یک سفارش از طریق تسویه‌حساب کلاسیک ووکامرس ثبت شد."
+
+msgid "A WordPress plugin was activated."
+msgstr "یک افزونه وردپرس فعال شد."
+
+msgid "A WordPress plugin was deactivated."
+msgstr "یک افزونه وردپرس غیرفعال شد."
+
+msgid "A WordPress plugin installation completed."
+msgstr "نصب یک افزونه وردپرس تکمیل شد."
+
+msgid "A WordPress plugin update completed."
+msgstr "به‌روزرسانی یک افزونه وردپرس تکمیل شد."
+
+msgid "A WordPress theme installation completed."
+msgstr "نصب یک پوسته وردپرس تکمیل شد."
+
+msgid "A WordPress theme update completed."
+msgstr "به‌روزرسانی یک پوسته وردپرس تکمیل شد."
+
+msgid "A security scan was queued."
+msgstr "یک اسکن امنیتی در صف قرار گرفت."
+
+msgid "A running security scan was paused."
+msgstr "یک اسکن در حال اجرا متوقف شد."
+
+msgid "A paused security scan was resumed."
+msgstr "یک اسکن متوقف‌شده از سر گرفته شد."
+
+msgid "A security scan was cancelled."
+msgstr "یک اسکن امنیتی لغو شد."
+
+msgid "A security scan completed."
+msgstr "یک اسکن امنیتی با موفقیت تکمیل شد."
+
+msgid "Scan stopped after reaching the configured resource budget."
+msgstr "اسکن پس از رسیدن به سقف بودجه منابع متوقف شد."
+
+msgid "Scan batch was interrupted and rescheduled."
+msgstr "یک نوبت اسکن قطع و دوباره زمان‌بندی شد."
+
+msgid "Easy Setup Wizard configuration was applied."
+msgstr "تنظیمات ویزارد راه‌اندازی آسان اعمال شد."
+
+msgid "Security settings were saved by an administrator."
+msgstr "تنظیمات امنیتی توسط مدیر ذخیره شد."
+
+msgid "Firewall protection mode was updated."
+msgstr "حالت حفاظت فایروال به‌روزرسانی شد."
+
+msgid "Firewall rule shadow settings were updated."
+msgstr "تنظیمات پایش قوانین فایروال به‌روزرسانی شد."
+
+msgid "Early WAF MU-Plugin loader was installed."
+msgstr "بارگذار پیش از بارگذاری هسته (Early WAF) نصب شد."
+
+msgid "Early WAF MU-Plugin loader was removed."
+msgstr "بارگذار Early WAF حذف شد."
+
+msgid "An account was quarantined by an administrator."
+msgstr "یک حساب کاربری توسط مدیر قرنطینه شد."
+
+msgid "An account was released from quarantine by an administrator."
+msgstr "یک حساب کاربری توسط مدیر از قرنطینه آزاد شد."
+
+msgid "Signed threat intelligence dataset was imported."
+msgstr "دیتاست امضاشده هوش تهدید وارد شد."
+
+msgid "Threat intelligence dataset was rolled back."
+msgstr "دیتاست هوش تهدید به نسخه قبلی بازگردانده شد."
+
+msgid "Security incident"
+msgstr "رخداد امنیتی"
+
+msgid "Critical"
+msgstr "بحرانی"
+
+msgid "High"
+msgstr "بالا"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Low"
+msgstr "کم"
+
+msgid "Info"
+msgstr "اطلاع"
+
+msgid "Blocked"
+msgstr "مسدودشده"
+
+msgid "Logged"
+msgstr "ثبت‌شده"
+
+msgid "Changed"
+msgstr "تغییریافته"
+
+msgid "Allowed"
+msgstr "مجاز"
+
+msgid "Held"
+msgstr "متوقف‌شده"
+
+msgid "Quarantined"
+msgstr "قرنطینه‌شده"
+
+msgid "Released"
+msgstr "آزادشده"
+
+msgid "Repaired"
+msgstr "تعمیرشده"
+
+msgid "Exported"
+msgstr "خروجی‌گرفته"
+
+msgid "Revoked"
+msgstr "لغوشده"
+
+msgid "Authentication"
+msgstr "احراز هویت"
+
+msgid "Privilege"
+msgstr "سطح دسترسی"
+
+msgid "Runtime"
+msgstr "زمان اجرا"
+
+msgid "Admin"
+msgstr "مدیریت"
+
+msgid "Scanner"
+msgstr "اسکنر"
+
+msgid "WooCommerce"
+msgstr "ووکامرس"
+
+msgid "Accounts"
+msgstr "حساب‌ها"
+
+msgid "Anti-spam"
+msgstr "ضداسپم"
+
+msgid "Outbound HTTP"
+msgstr "HTTP خروجی"
+
+msgid "XML-RPC"
+msgstr "XML-RPC"
+
+msgid "Investigating"
+msgstr "در حال بررسی"
+
+msgid "Contained"
+msgstr "مهارشده"
+
+msgid "Resolved"
+msgstr "حل‌شده"
+
+msgid "Archived"
+msgstr "بایگانی‌شده"
+
+msgid "REST API rate limit exceeded. Please try again shortly."
+msgstr "تعداد درخواست‌های REST API از حد مجاز گذشت. لطفاً کمی بعد تلاش کنید."
+
+msgid "wp-config.php permissions"
+msgstr "مجوزهای دسترسی فایل wp-config.php"
+
+msgid "Theme & plugin file editor disabled (DISALLOW_FILE_EDIT)"
+msgstr "غیرفعالسازی ویرایشگر فایل پوسته و افزونه (DISALLOW_FILE_EDIT)"
+
+msgid "Not set"
+msgstr "تنظیم نشده"
+
+msgid "Public wp-content/debug.log absent"
+msgstr "عدم وجود فایل عمومی wp-content/debug.log"
+
+msgid "Present"
+msgstr "موجود (نیاز به بررسی)"
+
+msgid "Absent"
+msgstr "موجود نیست"
+
+msgid "WP_DEBUG_DISPLAY disabled"
+msgstr "غیرفعالسازی نمایش خطا (WP_DEBUG_DISPLAY)"
+
+msgid "Non-default database table prefix"
+msgstr "پیشوند غیرپیش‌فرض جدول‌های دیتابیس"
+
+msgid "Switch Firewall mode from Monitor to Balanced or Strict"
+msgstr "حالت فایروال را از نظارت به متعادل یا سخت‌گیرانه تغییر دهید"
+
+msgid "Enable login rate limiting and registration protection"
+msgstr "محدودیت نرخ ورود و محافظت ثبت‌نام را فعال کنید"
+
+msgid "Enforce 2FA for administrator accounts or enable Passkeys"
+msgstr "تایید دو مرحله‌ای را برای مدیران اجباری یا Passkeys را فعال کنید"
+
+msgid "Run and pin an Integrity Baseline scan"
+msgstr "یک اسکن مبنای یکپارچگی فایل‌ها اجرا و ثبت کنید"
+
+msgid "Install the Early Pre-Bootstrap WAF MU-Plugin"
+msgstr "بارگذار Early WAF را در صفحه فایروال نصب کنید"
+
+msgid "Enable HTTPS on your WordPress site"
+msgstr "گواهی HTTPS را روی سایت وردپرس خود فعال کنید"
+
+msgid "Review WordPress hardening & file permissions in Diagnostics"
+msgstr "بررسی‌های امنیتی وردپرس و مجوزهای فایل را در بخش عیب‌یابی چک کنید"
+
+msgid "Security Score: %1$s / 100 (Grade %2$s)"
+msgstr "امتیاز امنیتی سایت: %1$s از ۱۰۰ (رتبه %2$s)"
+
+msgid "Printable report"
+msgstr "گزارش قابل چاپ"
+
+msgid "Top next actions to improve your score:"
+msgstr "اقدامات پیشنهادی بعدی برای افزایش امتیاز امنیتی:"
+
+msgid "All recommended baseline security controls are active."
+msgstr "تمام کنترل‌های امنیتی پیشنهادی پایه فعال هستند."
+
+msgid "Aegivorn Security test email"
+msgstr "ایمیل آزمایشی امنیت اگیورن"
+
+msgid "This is a test message from Aegivorn Security confirming WordPress mail delivery."
+msgstr "این یک پیام آزمایشی از امنیت اگیورن برای تایید ارسال ایمیل وردپرس است."
+
+msgid "Learned firewall exceptions"
+msgstr "استثناهای یادگرفته‌شده فایروال"
+
+msgid "Paths recorded during Learning mode that can be added to your firewall exceptions."
+msgstr "مسیرهایی که در حالت یادگیری ثبت شده‌اند و می‌توانید به استثناهای فایروال اضافه کنید."
+
+msgid "Apply all learned exceptions"
+msgstr "اعمال تمام استثناهای یادگرفته‌شده"
+
+msgid "Clear learned list"
+msgstr "پاک‌کردن لیست یادگیری"
+
+msgid "Recent user logins & session control"
+msgstr "تاریخچه ورود کاربران و کنترل نشست‌ها"
+
+msgid "Last login"
+msgstr "آخرین ورود"
+
+msgid "Force logout"
+msgstr "خروج اجباری"
+
+msgid "Terminate all active sessions for this user?"
+msgstr "آیا تمام نشست‌های فعال این کاربر بسته شوند؟"
+
+msgid "Login history is recorded automatically on new sign-in attempts."
+msgstr "تاریخچه ورود به‌صورت خودکار در تلاش‌های ورود جدید ثبت می‌شود."
+
+msgid "Allowlist rule (Shadow)"
+msgstr "افزودن به استثناها (Shadow)"
+
+msgid "Virtual patching rules for common plugin vulnerabilities"
+msgstr "قوانین پچ مجازی برای آسیب‌پذیری‌های رایج افزونه‌ها"
+
+msgid "Blocks known exploit patterns targeting Elementor, File Manager, RevSlider, and CF7."
+msgstr "الگوهای اکسپلویت معروف علیه Elementor، File Manager، RevSlider و CF7 را مسدود می‌کند."
+
+msgid "Automated vulnerability scanner detection"
+msgstr "تشخیص و مسدودسازی اسکنرهای خودکار آسیب‌پذیری"
+
+msgid "Blocks WPScan, Nuclei, SQLmap, and sensitive backup/git probing."
+msgstr "ابزارهای WPScan، Nuclei، SQLmap و پویش فایل‌های بکاپ/.git را مسدود می‌کند."
+
+msgid "Rate-limit anonymous REST API (/wp/v2/) requests"
+msgstr "محدودیت نرخ درخواست‌های ناشناس REST API (/wp/v2/)"
+
+msgid "Limits unauthenticated REST API bursts to 60 requests/minute per IP."
+msgstr "درخواست‌های ناشناس REST API را به ۶۰ درخواست در دقیقه به ازای هر IP محدود می‌کند."
+
+msgid "Scheduled automatic file scan"
+msgstr "زمان‌بندی اسکن خودکار فایل‌ها"
+
+msgid "Off (Manual only)"
+msgstr "خاموش (فقط دستی)"
+
+msgid "Daily"
+msgstr "روزانه"
+
+msgid "Weekly"
+msgstr "هفتگی"
+
+msgid "Send test email"
+msgstr "ارسال ایمیل آزمایشی"
+
+msgid "Send test webhook"
+msgstr "ارسال پیام تست به Webhook"
+
+msgid "WordPress hardening & permissions check"
+msgstr "بررسی امنیت پیکربندی و مجوزهای وردپرس"
+
+msgid "OK"
+msgstr "مناسب"
+
+msgid "Detail"
+msgstr "جزئیات"
+
+msgid "Autoload options auditor (Top 10)"
+msgstr "ممیزی گزینه‌های سنگین Autoload (۱۰ مورد اول)"
+
+#, python-format
+msgid "Total autoloaded options size: %s"
+msgstr "حجم کل گزینه‌های Autoload در دیتابیس: %s"
+
+msgid "Option name"
+msgstr "نام گزینه"
+
+msgid "Size"
+msgstr "حجم"
+
+msgid "Matched a virtual patch rule for a known plugin exploit pattern."
+msgstr "تطابق با قانون پچ مجازی برای یک الگوی اکسپلویت افزونه."
+
+msgid "Automated vulnerability scanner or sensitive backup probe was blocked."
+msgstr "اسکنر خودکار آسیب‌پذیری یا پویش فایل‌های حساس مسدود شد."
+
+msgid "Anonymous REST API requests exceeded the rate limit."
+msgstr "درخواست‌های ناشناس REST API از حد مجاز گذشت."
+
+msgid "Compare two scans (Diff Viewer)"
+msgstr "مقایسه دو اسکن (Diff Viewer)"
+
+msgid "Older scan"
+msgstr "اسکن قدیمی‌تر"
+
+msgid "Newer scan"
+msgstr "اسکن جدیدتر"
+
+msgid "Compare scans"
+msgstr "مقایسه اسکن‌ها"
+
+msgid "Added: %1$s · Removed: %2$s · Modified: %3$s"
+msgstr "اضافه‌شده: %1$s · حذف‌شده: %2$s · تغییریافته: %3$s"
+
+msgid "Spam customer cleanup (0 orders)"
+msgstr "پاکسازی حساب‌های مشتری اسپم (بدون سفارش)"
+
+#, python-format
+msgid "Detected %s customer/subscriber account(s) matching promo/bot spam patterns with zero WooCommerce orders."
+msgstr "%s حساب مشتری/مشترک بدون سفارش ووکامرس با الگوی اسپم تبلیغاتی/رباتی شناسایی شد."
+
+msgid "Quarantine matching spam accounts"
+msgstr "قرنطینه تمام حساب‌های اسپم شناسایی‌شده"
+
+msgid "Quarantine all detected spam accounts with zero orders."
+msgstr "تمام حساب‌های اسپم بدون سفارش را قرنطینه کن."
+
+msgid "Delete matching spam accounts"
+msgstr "حذف دائمی حساب‌های اسپم شناسایی‌شده"
+
+msgid "Permanently delete detected spam accounts that have zero orders."
+msgstr "تمام حساب‌های اسپم بدون سفارش را به‌طور کامل حذف کن."
+
+msgid "Blocked registration username keywords (comma-separated, e.g. PROMOCODE, BINGX)"
+msgstr "کلمات ممنوعه در نام کاربری ثبت‌نام (با کاما جدا کنید، مثلاً PROMOCODE, BINGX)"
+
+msgid "Registration blocked: promo/crypto spam keywords detected in username."
+msgstr "ثبت‌نام مسدود شد: کلمات اسپم تبلیغاتی/رمزارز در نام کاربری شناسایی شد."
+
+msgid "Registration blocked: automated bot promo code pattern in username."
+msgstr "ثبت‌نام مسدود شد: الگوی رباتی کد تبلیغاتی در نام کاربری."
+
+msgid "Registration blocked: matched custom blocked username keyword."
+msgstr "ثبت‌نام مسدود شد: تطابق با کلمه ممنوعه تنظیم‌شده در نام کاربری."
+
+msgid "Registration blocked: repeated spam campaign pattern detected."
+msgstr "ثبت‌نام مسدود شد: الگوی تکراری کمپین اسپم شناسایی شد."
+
+msgid "Bypassed spam account was automatically quarantined upon creation."
+msgstr "حساب اسپم که فرم استاندارد را دور زده بود بلافاصله پس از ساخت قرنطینه شد."
+
+msgid "Anonymous AJAX form/registration burst was rate-limited."
+msgstr "موج درخواست‌های ناشناس AJAX فرم/ثبت‌نام محدود شد."
+
+msgid "Auto-block threshold (404 / REST 401-403 hits in 10 min)"
+msgstr "آستانهٔ مسدودسازی خودکار IP (تعداد خطای ۴۰۴ یا REST 401/403 در ۱۰ دقیقه)"
+
+msgid "Auto-delete matching spam accounts"
+msgstr "حذف خودکار حساب‌های اسپم منطبق"
+
+msgid "Auto-quarantine matching spam accounts"
+msgstr "قرنطینهٔ خودکار حساب‌های اسپم منطبق"
+
+msgid "Automatically block abusive IPs (60 min)"
+msgstr "مسدودسازی خودکار IPهای مهاجم (۶۰ دقیقه)"
+
+msgid "Browser"
+msgstr "مرورگر"
+
+msgid "Comment blocked: hidden honeypot field was filled by a bot."
+msgstr "دیدگاه مسدود شد: فیلد تلهٔ مخفی (Honeypot) توسط ربات پر شده بود."
+
+msgid "Comment blocked: promotional or bot spam pattern detected."
+msgstr "دیدگاه مسدود شد: الگوی اسپم تبلیغاتی یا ربات شناسایی شد."
+
+msgid "Delivers a 7-day digest of blocks, failed logins, and spam actions."
+msgstr "ارسال خلاصهٔ ۷ روزه از مسدودسازی‌ها، ورودهای ناموفق و اقدامات ضداسپم."
+
+msgid "Elementor form submission blocked by anti-spam rules."
+msgstr "ارسال فرم المنتور توسط قوانین ضداسپم مسدود شد."
+
+msgid "IP / Network"
+msgstr "آی‌پی / شبکه"
+
+msgid "IP address was temporarily blocked automatically after repeated abuse."
+msgstr "نشانی IP پس از تکرار رفتار مخرب به‌صورت خودکار و موقت مسدود شد."
+
+msgid "Minimum account age (days)"
+msgstr "حداقل سن حساب کاربری (روز)"
+
+msgid "Repeated failed payment attempts detected (possible card testing)."
+msgstr "تکرار تلاش‌های ناموفق پرداخت شناسایی شد (احتمال تست کارت)."
+
+msgid "Repeated invalid WooCommerce coupon attempts detected."
+msgstr "تکرار تلاش برای کدهای تخفیف نامعتبر ووکامرس شناسایی شد."
+
+msgid "Scheduled Cron cleaned up unverified 0-order spam accounts."
+msgstr "پاک‌سازی زمان‌بندی‌شده حساب‌های اسپم بدون سفارش را پردازش کرد."
+
+msgid "Scheduled automatic spam account cleanup (0 orders)"
+msgstr "پاک‌سازی زمان‌بندی‌شدهٔ خودکار حساب‌های اسپم (۰ سفارش)"
+
+msgid "Send weekly security summary via email and webhook/Telegram"
+msgstr "ارسال گزارش خلاصهٔ هفتگی امنیت به ایمیل و وب‌هوک/تلگرام"
+
+msgid "Submission blocked by security policy. Please try again later."
+msgstr "ارسال فرم توسط سیاست امنیتی مسدود شد. لطفاً بعداً دوباره تلاش کنید."
+
+msgid "Temporarily blocks IPs that exceed repeated 404, REST 401/403, or XML-RPC abuse thresholds."
+msgstr "IPهایی را که از آستانهٔ خطای ۴۰۴، REST 401/403 یا سوءاستفاده XML-RPC عبور کنند موقتاً مسدود می‌کند."
+
+msgid "Too many requests. Please try again shortly."
+msgstr "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید."
+
+msgid "Weekly summary (last 7 days): %1$s total events, %2$s blocked/quarantined actions, %3$s failed login attempts."
+msgstr "خلاصهٔ هفتگی (۷ روز گذشته): %1$s رویداد کل، %2$s اقدام مسدود/قرنطینه‌شده و %3$s تلاش ورود ناموفق."
+
+#, python-format
+msgid "[%s] Aegivorn weekly security digest"
+msgstr "[%s] گزارش هفتگی امنیت اگیورن"
+
+msgid "Another scan is already queued, running, or paused. Open Scans to run or cancel it first."
+msgstr "یک اسکن دیگر هم‌اکنون در صف، در حال اجرا یا متوقف‌شده است. ابتدا از بخش اسکن‌ها آن را اجرا یا لغو کنید."
+
+msgid "Create an integrity baseline scan first before running an integrity check."
+msgstr "پیش از اجرای بررسی یکپارچگی، ابتدا یک اسکن مبنای یکپارچگی ایجاد کنید."
+
+msgid "Download official WordPress core checksums on the Scans page first."
+msgstr "ابتدا هش‌های رسمی هستهٔ وردپرس را در صفحهٔ اسکن‌ها دریافت کنید."
+
+msgid "Maximum scan history limit reached. Cancel or wait for existing scans to finish."
+msgstr "سقف تاریخچهٔ اسکن‌ها پر شده است. اسکن‌های فعال را لغو کنید یا منتظر پایان آن‌ها بمانید."
+
+msgid "Go to Scans"
+msgstr "رفتن به اسکن‌ها"
+
+msgid "Active scan in progress — View Scans"
+msgstr "اسکن فعال در جریان است — مشاهده اسکن‌ها"
+
+msgid "Only one scan can run or be queued at a time. Run or cancel the current scan on the Scans page first."
+msgstr "در هر لحظه فقط یک اسکن می‌تواند در صف یا در حال اجرا باشد. ابتدا اسکن فعلی را در صفحهٔ اسکن‌ها اجرا یا لغو کنید."
+
+msgid "Blocked an attempt to set the WordPress default user role to Administrator."
+msgstr "تلاش برای تغییر نقش پیش‌فرض کاربران وردپرس به مدیر کل مسدود شد."
+
+msgid "New public registration received Administrator privileges; automatically demoted and quarantined."
+msgstr "ثبت‌نام عمومی جدید دسترسی مدیر کل دریافت کرده بود؛ به‌صورت خودکار تنزل نقش یافت و قرنطینه شد."
+
+msgid "Administrator reset the WordPress default user role away from Administrator."
+msgstr "مدیر سایت نقش پیش‌فرض کاربران وردپرس را از حالت مدیر کل خارج کرد."
+
+msgid "Administrator demoted and quarantined an Administrator account."
+msgstr "یک حساب مدیر کل توسط مدیر سایت تنزل نقش داده شد و قرنطینه گردید."
+
+msgid "Administrator bulk-demoted and quarantined suspicious Administrator accounts."
+msgstr "حساب‌های مدیر کل مشکوک به‌صورت دسته‌جمعی تنزل نقش یافته و قرنطینه شدند."
+
+msgid "CRITICAL SECURITY WARNING:"
+msgstr "هشدار امنیتی بحرانی:"
+
+msgid "WordPress \"New User Default Role\" is currently set to Administrator! Every new registration receives full admin privileges."
+msgstr "گزینهٔ «نقش پیش‌فرض کاربر جدید» وردپرس هم‌اکنون روی مدیر کل است! هر ثبت‌نام جدید دسترسی کامل مدیریت می‌گیرد."
+
+msgid "Fix default role now"
+msgstr "اصلاح فوری نقش پیش‌فرض"
+
+msgid "Reset WordPress default new user role away from Administrator?"
+msgstr "آیا نقش پیش‌فرض کاربران جدید وردپرس از مدیر کل به حالت امن بازگردانی شود؟"
+
+msgid "Emergency Administrator Audit"
+msgstr "ممیزی اضطراری مدیران کل"
+
+msgid "Review all other Administrator accounts. Immediately demote and quarantine any unknown or spam administrator."
+msgstr "تمامی حساب‌های مدیر کل دیگر را بررسی کنید و هر مدیر ناشناس یا اسپم را فوراً تنزل نقش و قرنطینه کنید."
+
+msgid "No other Administrator accounts exist on this site."
+msgstr "هیچ حساب مدیر کل دیگری در این سایت وجود ندارد."
+
+msgid "Registered (UTC)"
+msgstr "تاریخ ثبت‌نام (UTC)"
+
+msgid "Risk"
+msgstr "ریسک"
+
+msgid "Suspicious"
+msgstr "مشکوک"
+
+msgid "Demote & Quarantine"
+msgstr "تنزل نقش و قرنطینه"
+
+msgid "Demote this Administrator to Subscriber and quarantine the account?"
+msgstr "این مدیر کل به مشترک تنزل نقش داده شود و حسابش قرنطینه شود؟"
+
+msgid "Demote & quarantine all suspicious admins"
+msgstr "تنزل و قرنطینهٔ همهٔ مدیران مشکوک"
+
+msgid "Demote all matching suspicious Administrator accounts to Subscriber and quarantine them?"
+msgstr "همهٔ حساب‌های مدیر کل مشکوک به مشترک تنزل داده و قرنطینه شوند؟"
+
+msgid "CRITICAL: administrator"
+msgstr "بحرانی: administrator"
+
+#, python-format
+msgid "%1$s of %2$s recent accounts (%3$s%%) have TOTP 2FA enabled."
+msgstr "%1$s از %2$s حساب اخیر (%3$s%%) دارای احراز هویت دومرحله‌ای TOTP هستند."
+
+msgid "Access Blocked (403)"
+msgstr "دسترسی مسدود شد (۴۰۳)"
+
+msgid "Access Restricted"
+msgstr "دسترسی محدود شده است"
+
+msgid "Account %1$s signed in from a new IP (%2$s) on %3$s without 2FA enabled. If this was not you, change your password and enable 2FA immediately."
+msgstr "حساب %1$s بدون فعال بودن 2FA از یک IP جدید (%2$s) در %3$s وارد شد. اگر شما نبودید، فوراً رمز عبور را تغییر داده و 2FA را فعال کنید."
+
+msgid "Add pattern rule"
+msgstr "افزودن قانون الگو"
+
+msgid "Adds a signed bot-blocking challenge to wp-login.php and WooCommerce login."
+msgstr "یک چالش امنیتی امضاشده برای مسدودسازی ربات‌ها به صفحهٔ ورود وردپرس و ووکامرس اضافه می‌کند."
+
+msgid "Aegivorn event alert: %1$s (module: %2$s, severity: %3$s, network: %4$s)"
+msgstr "هشدار فوری رویداد اگیورن: %1$s (ماژول: %2$s، شدت: %3$s، شبکه: %4$s)"
+
+msgid "Aegivorn instant event alert"
+msgstr "هشدار فوری رویداد اگیورن"
+
+msgid "Aegivorn self-service unblock link"
+msgstr "لینک رفع مسدودی خودکار اگیورن"
+
+msgid "Apply this pattern block."
+msgstr "این قانون مسدودسازی الگو اعمال شود."
+
+msgid "Block (403)"
+msgstr "مسدودسازی (۴۰۳)"
+
+msgid "Block requests matching specific User-Agent, Referer, or Hostname substrings."
+msgstr "مسدودسازی درخواست‌هایی که شامل عبارت خاصی در User-Agent، Referer یا Hostname هستند."
+
+msgid "Central API Key (X-Aegivorn-Central-Key):"
+msgstr "کلید API مرکزی (X-Aegivorn-Central-Key):"
+
+msgid "Central Multi-Site Sync (REST API)"
+msgstr "همگام‌سازی مرکزی چند سایت (REST API)"
+
+msgid "Connect external Aegivorn Central dashboards to read status or push validated settings via REST API."
+msgstr "اتصال داشبوردهای مرکزی اگیورن برای خواندن وضعیت یا ارسال تنظیمات اعتبارسنجی‌شده از طریق REST API."
+
+msgid "Crawler limit per min (0 = off, 10–600)"
+msgstr "محدودیت درخواست خزنده در دقیقه (۰ = خاموش، ۱۰ تا ۶۰۰)"
+
+msgid "Crawler request rate limit exceeded."
+msgstr "سقف نرخ درخواست خزنده رد شد."
+
+msgid "Disable PHP execution in Uploads (.htaccess)"
+msgstr "غیرفعال‌سازی اجرای PHP در پوشهٔ آپلود (.htaccess)"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Enable Uploads PHP Guard"
+msgstr "فعال‌سازی محافظ PHP پوشه آپلود"
+
+msgid "Endpoint:"
+msgstr "نقطه پایانی (Endpoint):"
+
+msgid "Enter a valid IPv4/IPv6 address or domain name."
+msgstr "یک نشانی IPv4/IPv6 یا نام دامنهٔ معتبر وارد کنید."
+
+msgid "Generate Central API Key"
+msgstr "تولید کلید API مرکزی"
+
+msgid "Generate a new Central sync key? Existing remote connections using the old key will stop working."
+msgstr "کلید همگام‌سازی مرکزی جدید ساخته شود؟ اتصالات قبلی با کلید قدیمی قطع خواهند شد."
+
+msgid "Global WAF bypass IP/CIDRs (one per line)"
+msgstr "لیست سفید سراسری IP/CIDR برای عبور کامل از فایروال (هر خط یک مورد)"
+
+msgid "Header type"
+msgstr "نوع هدر"
+
+msgid "Human request limit per min (0 = off, 10–600)"
+msgstr "محدودیت درخواست کاربر انسانی در دقیقه (۰ = خاموش، ۱۰ تا ۶۰۰)"
+
+msgid "Human request rate limit exceeded."
+msgstr "سقف نرخ درخواست کاربر انسانی رد شد."
+
+msgid "IP or Domain"
+msgstr "آی‌پی یا دامنه"
+
+msgid "If that email is registered on this site, an unblock link has been sent."
+msgstr "در صورت ثبت بودن این ایمیل در سایت، لینک رفع مسدودی ارسال شد."
+
+msgid "Instant alert event codes (comma-separated, e.g. privileged_login,ip_auto_blocked)"
+msgstr "کدهای رویداد برای هشدار فوری (با کاما جدا کنید، مثلاً privileged_login,ip_auto_blocked)"
+
+msgid "Invalid IP address or domain."
+msgstr "نشانی IP یا دامنه نامعتبر است."
+
+msgid "Limit action"
+msgstr "اقدام هنگام عبور از سقف"
+
+msgid "Login security check answer was incorrect or expired."
+msgstr "پاسخ چالش امنیتی ورود نادرست یا منقضی شده بود."
+
+msgid "Lookup"
+msgstr "استعلام"
+
+msgid "New network sign-in detected on your account"
+msgstr "ورود از شبکهٔ جدید در حساب کاربری شما شناسایی شد"
+
+msgid "Notifies editors and admins when signing in from an unrecognized IP without 2FA."
+msgstr "هنگام ورود مدیران و ویرایشگران از IP ناشناس بدون 2FA ایمیل هشدار ارسال می‌کند."
+
+#, python-format
+msgid "Open this link from your blocked browser within 15 minutes to restore access: %s"
+msgstr "برای بازگردانی دسترسی، این لینک را ظرف ۱۵ دقیقه از همان مرورگر مسدودشده باز کنید: %s"
+
+msgid "Pattern"
+msgstr "الگو"
+
+msgid "Privileged account without 2FA signed in from a new network."
+msgstr "حساب کاربری دارای دسترسی بالا بدون 2FA از یک شبکهٔ جدید وارد شد."
+
+msgid "Protect wp-content/uploads against direct PHP execution on Apache/LiteSpeed."
+msgstr "محافظت از پوشهٔ wp-content/uploads در برابر اجرای مستقیم فایل‌های PHP روی Apache/LiteSpeed."
+
+#, python-format
+msgid "RDAP lookup returned HTTP %d."
+msgstr "استعلام RDAP کد HTTP %d برگرداند."
+
+#, python-format
+msgid "Reference: %s"
+msgstr "کد پیگیری: %s"
+
+msgid "Registered email to request unblock link"
+msgstr "ایمیل ثبت‌شده برای دریافت لینک رفع مسدودی"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Remove Uploads PHP Guard"
+msgstr "حذف محافظ PHP پوشه آپلود"
+
+msgid "Remove the .htaccess PHP guard from wp-content/uploads?"
+msgstr "آیا محافظ PHP فایل .htaccess از پوشهٔ wp-content/uploads حذف شود؟"
+
+msgid "Request rate limit exceeded. Please slow down and try again shortly."
+msgstr "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً کمی صبر کرده و دوباره تلاش کنید."
+
+msgid "Require security math challenge on login & password reset forms"
+msgstr "الزام چالش ریاضی ضدربات در فرم‌های ورود و بازیابی رمز"
+
+msgid "Reset 2FA grace"
+msgstr "بازنشانی مهلت 2FA"
+
+msgid "Reset the 2FA enrollment grace period for this user?"
+msgstr "دورهٔ مهلت فعال‌سازی 2FA برای این کاربر بازنشانی شود؟"
+
+msgid "Rotate Central API Key"
+msgstr "تعویض کلید API مرکزی"
+
+msgid "Scan sensitivity preset"
+msgstr "سطح حساسیت اسکن"
+
+msgid "Security (2FA)"
+msgstr "امنیت (2FA)"
+
+msgid "Security check answer is incorrect or expired."
+msgstr "پاسخ چالش امنیتی نادرست یا منقضی شده است."
+
+msgid "Security check: %1$d + %2$d = ?"
+msgstr "بررسی امنیتی: %1$d + %2$d = ?"
+
+msgid "Send email alert when privileged users without 2FA sign in from a new network"
+msgstr "ارسال ایمیل هشدار هنگام ورود مدیران بدون 2FA از شبکهٔ جدید"
+
+msgid "Send unlock link"
+msgstr "ارسال لینک رفع مسدودی"
+
+msgid "Standard"
+msgstr "استاندارد"
+
+msgid "Temporarily Throttled (503)"
+msgstr "محدودیت موقت سرعت (۵۰۳)"
+
+msgid "Throttle (503)"
+msgstr "کاهش سرعت (۵۰۳)"
+
+msgid "Two-Factor Authentication Coverage"
+msgstr "پوشش احراز هویت دومرحله‌ای (2FA)"
+
+msgid "Uploads PHP execution guard is active."
+msgstr "محافظ اجرای PHP در پوشهٔ آپلود فعال است."
+
+msgid "User-Agent, Referer & Hostname blocking"
+msgstr "مسدودسازی بر اساس User-Agent، Referer و Hostname"
+
+msgid "Whois / RDAP Lookup"
+msgstr "استعلام Whois / RDAP"
+
+msgid "Write .htaccess rules to block PHP execution in wp-content/uploads?"
+msgstr "آیا قوانین .htaccess برای مسدودسازی اجرای PHP در پوشهٔ wp-content/uploads نوشته شود؟"
+
+msgid "Add remote site"
+msgstr "افزودن سایت راه‌دور"
+
+msgid "Add this remote site to Central sync."
+msgstr "این سایت راه‌دور به همگام‌سازی مرکزی اضافه شود."
+
+msgid "Alert recipient emails (comma-separated, blank = WordPress admin email)"
+msgstr "ایمیل‌های دریافت هشدار (با کاما جدا کنید، خالی = ایمیل مدیر وردپرس)"
+
+msgid "Allowed 404 path prefixes (one per line)"
+msgstr "پیشوند مسیرهای ۴۰۴ مجاز (هر خط یک مورد)"
+
+msgid "Author enumeration is disabled."
+msgstr "شمارش و استخراج نام نویسندگان غیرفعال است."
+
+msgid "Block author enumeration (/?author=1, oEmbed & REST /users)"
+msgstr "مسدودسازی استخراج نام کاربری نویسندگان (/?author=1، oEmbed و REST /users)"
+
+msgid "Block registering \"admin\" or \"administrator\" usernames"
+msgstr "مسدودسازی ثبت‌نام با نام کاربری «admin» یا «administrator»"
+
+msgid "Blocked an author username enumeration attempt."
+msgstr "تلاش برای استخراج نام کاربری نویسنده مسدود شد."
+
+msgid "Blocked country redirect URL (HTTPS, optional)"
+msgstr "نشانی ریدایرکت کشورهای مسدود (HTTPS، اختیاری)"
+
+msgid "Blocked registration attempting to use reserved admin username."
+msgstr "تلاش ثبت‌نام با نام کاربری رزرو‌شدهٔ ادمین مسدود شد."
+
+msgid "Crawler 404 limit (5 min)"
+msgstr "سقف خطای ۴۰۴ خزنده (۵ دقیقه)"
+
+msgid "Custom 403/503 block page message"
+msgstr "متن سفارشی صفحهٔ مسدودسازی ۴۰۳/۵۰۳"
+
+msgid "Enable LiteSpeed Noabort"
+msgstr "فعال‌سازی سازگاری LiteSpeed Noabort"
+
+msgid "Enforce strong passwords (10+ chars, mixed case & digit) on profile updates"
+msgstr "الزام رمز عبور قوی (حداقل ۱۰ کاراکتر با حروف بزرگ، کوچک و عدد) هنگام ویرایش پروفایل"
+
+msgid "Exclude logged-in users from traffic sampling"
+msgstr "حذف کاربران واردشده از نمونه‌برداری ترافیک"
+
+msgid "Exclude path substrings from file scans (one per line, e.g. wp-content/cache/)"
+msgstr "استثنا کردن مسیرها از اسکن فایل (هر خط یک مورد، مثلاً wp-content/cache/)"
+
+msgid "Hide WordPress version from meta generator and asset URLs"
+msgstr "مخفی‌سازی نسخهٔ وردپرس از متا تگ و نشانی فایل‌ها"
+
+msgid "Human 404 limit (5 min)"
+msgstr "سقف خطای ۴۰۴ کاربر انسانی (۵ دقیقه)"
+
+msgid "Ignore IPs/CIDRs in traffic sampling (one per line)"
+msgstr "نادیده گرفتن IP/CIDRها در ثبت ترافیک (هر خط یک مورد)"
+
+msgid "Ignore User-Agent substrings in traffic sampling (one per line)"
+msgstr "نادیده گرفتن User-Agentها در ثبت ترافیک (هر خط یک مورد)"
+
+msgid "Immediately lock out logins with these usernames (one per line, e.g. admin, root)"
+msgstr "قفل فوری IP هنگام تلاش ورود با این نام‌های کاربری (هر خط یک مورد، مثلاً admin)"
+
+msgid "Invalid login credentials. Please try again."
+msgstr "اطلاعات ورود نامعتبر است. لطفاً دوباره تلاش کنید."
+
+msgid "LiteSpeed Noabort Compatibility (.htaccess)"
+msgstr "سازگاری LiteSpeed Noabort (.htaccess)"
+
+msgid "LiteSpeed noabort rule is active in .htaccess."
+msgstr "قانون LiteSpeed noabort در .htaccess فعال است."
+
+msgid "Lockout (min)"
+msgstr "مدت قفل (دقیقه)"
+
+msgid "Login attempted with a blacklisted username; IP locked out."
+msgstr "تلاش ورود با نام کاربری لیست سیاه؛ IP قفل شد."
+
+msgid "Mask detailed login error messages"
+msgstr "مخفی‌سازی جزئیات خطای ورود"
+
+msgid "Max alerts/hour"
+msgstr "حداکثر هشدار در ساعت"
+
+msgid "Max login failures"
+msgstr "حداکثر تلاش ناموفق ورود"
+
+msgid "Max password resets"
+msgstr "حداکثر بازیابی رمز"
+
+msgid "Password must be at least 10 characters and include uppercase, lowercase, and a number."
+msgstr "رمز عبور باید حداقل ۱۰ کاراکتر و شامل حروف بزرگ، حروف کوچک و عدد باشد."
+
+msgid "Prevent LiteSpeed servers from aborting long-running security scans."
+msgstr "جلوگیری از قطع شدن اسکن‌های طولانی توسط وب‌سرور LiteSpeed."
+
+msgid "Prevents attackers from discovering admin usernames via author archives or REST."
+msgstr "جلوگیری از کشف نام کاربری مدیران از طریق آرشیو نویسنده یا REST API."
+
+msgid "Prevents weak passwords when updating user profiles."
+msgstr "جلوگیری از ثبت رمزهای ضعیف هنگام به‌روزرسانی پروفایل کاربری."
+
+msgid "Push settings"
+msgstr "ارسال تنظیمات"
+
+msgid "Rejects public registration attempts using reserved administrator usernames."
+msgstr "درخواست‌های ثبت‌نام با نام‌های رزرو‌شدهٔ ادمین را رد می‌کند."
+
+msgid "Remote Central Key"
+msgstr "کلید مرکزی سایت راه‌دور"
+
+msgid "Remote Site URL (HTTPS)"
+msgstr "نشانی سایت راه‌دور (HTTPS)"
+
+msgid "Remove LiteSpeed Noabort"
+msgstr "حذف LiteSpeed Noabort"
+
+msgid "Remove the LiteSpeed noabort rule from .htaccess?"
+msgstr "قانون LiteSpeed noabort از .htaccess حذف شود؟"
+
+msgid "Removes the WordPress version string from public HTML headers."
+msgstr "رشتهٔ نسخهٔ وردپرس را از هدرهای عمومی HTML حذف می‌کند."
+
+msgid "Request matched a trap/banned URL rule."
+msgstr "درخواست با یک مسیر تله/ممنوعه مطابقت داشت."
+
+msgid "Shows a uniform error message so attackers cannot enumerate valid usernames."
+msgstr "یک پیام خطای یکسان نمایش می‌دهد تا مهاجمان نتوانند نام‌های کاربری معتبر را شناسایی کنند."
+
+msgid "Site URL"
+msgstr "نشانی سایت"
+
+msgid "Skips recording traffic samples for authenticated users."
+msgstr "از ثبت نمونه‌های ترافیک برای کاربران واردشده صرف‌نظر می‌کند."
+
+msgid "That username is reserved and cannot be registered."
+msgstr "این نام کاربری رزرو شده است و قابل ثبت نیست."
+
+msgid "Trap / Banned URLs (one path per line, immediate block)"
+msgstr "مسیرهای تله / ممنوعه (هر خط یک مسیر، مسدودسازی فوری)"
+
+msgid "User enumeration is disabled."
+msgstr "استخراج فهرست کاربران غیرفعال است."
+
+msgid "Whitelisted services (comma-separated: uptimerobot,cloudflare,jetpack)"
+msgstr "سرویس‌های لیست سفید (با کاما: uptimerobot,cloudflare,jetpack)"
+
+msgid "Window (min)"
+msgstr "بازه زمانی (دقیقه)"
+
+msgid "Write LiteSpeed noabort rule to root .htaccess?"
+msgstr "قانون LiteSpeed noabort در فایل .htaccess ریشه نوشته شود؟"
+
+msgid "Block IPs from open Threat Intelligence feeds (Spamhaus DROP / Blocklist.de / AbuseIPDB)"
+msgstr "مسدودسازی IPها از فیدهای آزاد هوش تهدید (Spamhaus DROP / Blocklist.de / AbuseIPDB)"
+
+msgid "Syncs free public attacker IP/CIDR feeds every 6 hours and enforces them in the WAF."
+msgstr "فیدهای رایگان IP/CIDRهای مهاجم را هر ۶ ساعت همگام‌سازی کرده و در فایروال اعمال می‌کند."
+
+msgid "Optional AbuseIPDB API Key (free tier supported)"
+msgstr "کلید API اختیاری AbuseIPDB (نسخهٔ رایگان پشتیبانی می‌شود)"
+
+msgid "Min confidence %"
+msgstr "حداقل درصد اطمینان"
+
+msgid "Open Threat IP Feeds (Spamhaus DROP, Blocklist.de & AbuseIPDB)"
+msgstr "فیدهای آزاد IPهای مخرب (Spamhaus DROP، Blocklist.de و AbuseIPDB)"
+
+msgid "Cached malicious IPs/CIDRs: %1$s · Last sync: %2$s"
+msgstr "تعداد IP/CIDRهای کش‌شده: %1$s · آخرین همگام‌سازی: %2$s"
+
+msgid "Never synced"
+msgstr "هنوز همگام‌سازی نشده"
+
+msgid "Sync Threat IP Feeds Now"
+msgstr "همگام‌سازی فوری فیدهای IP مخرب"
+
+msgid "Client IP matched an open Threat Intelligence IP/CIDR blocklist."
+msgstr "نشانی IP کاربر در فهرست سیاه فیدهای آزاد هوش تهدید قرار داشت."
+
+#, python-format
+msgid "%s item(s) need your review."
+msgstr "%s مورد نیازمند بررسی شماست."
+
+#, python-format
+msgid "%s orders"
+msgstr "%s سفارش"
+
+msgid "1. Site & Language"
+msgstr "۱. سایت و زبان"
+
+msgid "2. Connection"
+msgstr "۲. شیوهٔ اتصال"
+
+msgid "3. Protection & Review"
+msgstr "۳. سطح حفاظت و مرور"
+
+msgid "30 days"
+msgstr "۳۰ روز"
+
+msgid "4. Apply & Scan"
+msgstr "۴. اعمال و اسکن"
+
+msgid "7 days"
+msgstr "۷ روز"
+
+msgid "Access restrictions"
+msgstr "محدودیت‌های دسترسی"
+
+msgid "Account findings"
+msgstr "یافته‌های حساب‌ها"
+
+msgid "Account security"
+msgstr "امنیت حساب‌ها"
+
+msgid "Account security sections"
+msgstr "بخش‌های امنیت حساب‌ها"
+
+msgid "Action"
+msgstr "اقدام"
+
+msgid "Action needed"
+msgstr "نیازمند اقدام"
+
+msgid "Action needed & latest valid check"
+msgstr "موارد نیازمند رسیدگی و آخرین بررسی معتبر"
+
+msgid "Action needed:"
+msgstr "نیازمند اقدام:"
+
+msgid "Actions taken (blocks)"
+msgstr "اقدام‌های انجام‌شده (مسدودسازی)"
+
+msgid "Activate this verified dataset on the site."
+msgstr "این دیتاست تأییدشده در سایت فعال شود."
+
+msgid "Activate verified dataset"
+msgstr "فعال‌سازی دیتاست تأییدشده"
+
+msgid "Active enforcement"
+msgstr "اعمال فعال"
+
+msgid "Active firewall policy"
+msgstr "سیاست فعال فایروال"
+
+msgid "Added paths"
+msgstr "مسیرهای اضافه‌شده"
+
+msgid "Added: %1$s · %2$s: %3$s · Modified: %4$s"
+msgstr "اضافه‌شده: %1$s · %2$s: %3$s · تغییریافته: %4$s"
+
+msgid "Admin Shield sections"
+msgstr "بخش‌های سپر مدیریت"
+
+msgid "Advisories (current -> staged)"
+msgstr "هشدارهای امنیتی (فعلی ← آمادهٔ فعال‌سازی)"
+
+msgid "Already in Log-only (Shadow) mode"
+msgstr "هم‌اکنون در حالت فقط‌ثبت (سایه) است"
+
+msgid "An initial or active scan is already running/queued."
+msgstr "یک اسکن اولیه یا فعال از قبل در صف یا در حال اجراست."
+
+msgid "Another prepend filename configured (inferred from PHP ini)"
+msgstr "فایل prepend دیگری پیکربندی شده است (استنباط از تنظیمات PHP ini)"
+
+msgid "Applies site-wide across all URLs, not only this single event."
+msgstr "در کل سایت و روی همهٔ نشانی‌ها اعمال می‌شود، نه فقط این رویداد."
+
+msgid "Architecture"
+msgstr "ساختار نصب"
+
+msgid "Authentication (2FA)"
+msgstr "احراز هویت (2FA)"
+
+msgid "Behind Cloudflare / Reverse Proxy / CDN"
+msgstr "پشت کلودفلر / پروکسی معکوس / CDN"
+
+msgid "Blocked / Rejected"
+msgstr "مسدودشده / ردشده"
+
+msgid "Cause"
+msgstr "علت"
+
+msgid "Central Multi-Site Sync"
+msgstr "همگام‌سازی مرکزی چندسایتی"
+
+msgid "Clear filter"
+msgstr "پاک‌کردن فیلتر"
+
+msgid "Clear filters"
+msgstr "پاک‌کردن فیلترها"
+
+msgid "Compare"
+msgstr "مقایسه"
+
+msgid "Configuration score: %1$s / 100 (Grade %2$s)"
+msgstr "امتیاز پیکربندی: %1$s از ۱۰۰ (رتبهٔ %2$s)"
+
+msgid "Configuration security"
+msgstr "امنیت پیکربندی"
+
+msgid "Configure 2FA & Passkeys policy"
+msgstr "پیکربندی سیاست 2FA و کلید عبور"
+
+msgid "Confirm & restore file"
+msgstr "تأیید و بازیابی فایل"
+
+msgid "Confirm push"
+msgstr "تأیید ارسال"
+
+msgid "Confirm selection for deletion."
+msgstr "انتخاب برای حذف دائمی تأیید شود."
+
+msgid "Confirm site-wide log-only"
+msgstr "تأیید حالت فقط‌ثبت سراسری"
+
+msgid "Control"
+msgstr "کنترل"
+
+msgid "Core checksum scans require downloading official WordPress checksums first."
+msgstr "اسکن چک‌سام هسته نیازمند دریافت قبلی چک‌سام‌های رسمی وردپرس است."
+
+msgid "Correlated multiple modules from the same network/actor within 60 minutes."
+msgstr "همبستگی چند ماژول از یک شبکه یا عامل در بازهٔ ۶۰ دقیقه‌ای."
+
+msgid "Coverage reflects configured controls, evaluation basis, and documented limitations."
+msgstr "نقشهٔ پوشش بر اساس کنترل‌های پیکربندی‌شده، مبنای ارزیابی و محدودیت‌های مستند است."
+
+msgid "Current eligible population: %1$s · Enrolled: %2$s · Grace period: %3$s day(s)."
+msgstr "جمعیت مشمول فعلی: %1$s · ثبت‌نام‌کرده: %2$s · مهلت: %3$s روز."
+
+msgid "Current installation & WordPress Multisite"
+msgstr "نصب فعلی و شبکهٔ وردپرس Multisite"
+
+msgid "Current mode:"
+msgstr "حالت فعلی:"
+
+msgid "Current state:"
+msgstr "وضعیت فعلی:"
+
+msgid "Decision note"
+msgstr "یادداشت تصمیم"
+
+msgid "Default new user role is administrator"
+msgstr "نقش پیش‌فرض کاربر جدید روی مدیر کل است"
+
+msgid "Destination path:"
+msgstr "مسیر مقصد:"
+
+#, python-format
+msgid "Detected %s customer/subscriber account(s) matching spam patterns. Quarantine is reversible; permanent deletion requires verified zero WooCommerce orders."
+msgstr "%s حساب مشتری یا مشترک با الگوی اسپم شناسایی شد. قرنطینه قابل‌بازگشت است؛ حذف دائمی تنها با صفر سفارش ووکامرس مجاز است."
+
+msgid "Detected (UTC)"
+msgstr "زمان شناسایی (UTC)"
+
+msgid "Direct connection (no CDN / reverse proxy)"
+msgstr "اتصال مستقیم (بدون CDN یا پروکسی معکوس)"
+
+msgid "Disposable domains (current -> staged)"
+msgstr "دامنه‌های یک‌بارمصرف (فعلی ← آمادهٔ فعال‌سازی)"
+
+msgid "Download checksums"
+msgstr "دریافت چک‌سام‌ها"
+
+msgid "Enforce 2FA for roles"
+msgstr "اجبار ورود دومرحله‌ای برای نقش‌ها"
+
+msgid "Environment"
+msgstr "محیط"
+
+msgid "Evaluation basis & limitation"
+msgstr "مبنای ارزیابی و محدودیت پوشش"
+
+msgid "Events"
+msgstr "رویدادها"
+
+msgid "Every new account receives full site control."
+msgstr "هر حساب جدید دسترسی کامل مدیریت سایت می‌گیرد."
+
+msgid "Exact hash match"
+msgstr "تطبیق دقیق هش"
+
+msgid "Exact hashes (current -> staged)"
+msgstr "هش‌های دقیق (فعلی ← آمادهٔ فعال‌سازی)"
+
+msgid "Export diagnostics (redacted JSON)"
+msgstr "خروجی عیب‌یابی (JSON بدون کلید و توکن)"
+
+msgid "Export filtered summary report (JSON)"
+msgstr "خروجی گزارش خلاصهٔ فیلترشده (JSON)"
+
+msgid "Export latest 500 events (unfiltered CSV)"
+msgstr "خروجی آخرین ۵۰۰ رویداد (CSV بدون فیلتر)"
+
+msgid "Export latest 500 events (unfiltered JSON)"
+msgstr "خروجی آخرین ۵۰۰ رویداد (JSON بدون فیلتر)"
+
+msgid "Feature disabled"
+msgstr "قابلیت غیرفعال است"
+
+msgid "Feature enabled"
+msgstr "قابلیت فعال است"
+
+msgid "File & destination"
+msgstr "فایل و مقصد"
+
+msgid "File review queue"
+msgstr "صف بررسی فایل"
+
+msgid "Filesystem"
+msgstr "فایل‌سیستم"
+
+msgid "Findings"
+msgstr "یافته‌ها"
+
+msgid "Firewall rule settings"
+msgstr "تنظیمات قواعد فایروال"
+
+msgid "Firewall sections"
+msgstr "بخش‌های فایروال"
+
+msgid "Fix in Account security"
+msgstr "اصلاح در امنیت حساب‌ها"
+
+msgid "Flag reason"
+msgstr "دلیل علامت‌گذاری"
+
+msgid "Go to scan findings"
+msgstr "رفتن به یافته‌های اسکن"
+
+msgid "Grouping reason:"
+msgstr "دلیل گروه‌بندی:"
+
+msgid "ID"
+msgstr "شناسه"
+
+msgid "IP / Domain RDAP Lookup"
+msgstr "استعلام RDAP برای IP و دامنه"
+
+msgid "Impact"
+msgstr "اثر"
+
+msgid "In grace: %1$s · Grace expired: %2$s"
+msgstr "در مهلت ثبت: %1$s · مهلت‌گذشته: %2$s"
+
+#, python-format
+msgid "Incident #%d details"
+msgstr "جزئیات رخداد #%d"
+
+msgid "Incomplete check"
+msgstr "بررسی ناقص"
+
+msgid "Independent Multi-Site Central Sync (REST API)"
+msgstr "اتصال مرکزی چند نصب مستقل (REST API)"
+
+msgid "Inferred from file presence (wordfence-waf.php)"
+msgstr "استنباط‌شده از وجود فایل (wordfence-waf.php)"
+
+msgid "Inspect & act"
+msgstr "بررسی و اقدام"
+
+msgid "Integrity comparison requires an Integrity baseline scan first."
+msgstr "مقایسهٔ یکپارچگی نیازمند اجرای قبلی اسکن مبنای یکپارچگی است."
+
+msgid "Item"
+msgstr "مورد"
+
+msgid "Last attempt (UTC)"
+msgstr "آخرین تلاش (UTC)"
+
+#, python-format
+msgid "Last checked: %s. Support exports exclude keys, tokens and private credentials."
+msgstr "آخرین بررسی: %s. خروجی پشتیبانی فاقد کلید، توکن و اطلاعات محرمانه است."
+
+msgid "Last success (UTC)"
+msgstr "آخرین موفقیت (UTC)"
+
+msgid "Last valid check:"
+msgstr "آخرین بررسی معتبر:"
+
+msgid "Latest note:"
+msgstr "آخرین یادداشت:"
+
+msgid "Login & sessions"
+msgstr "ورود و نشست‌ها"
+
+msgid "Logins & sessions"
+msgstr "ورودها و نشست‌ها"
+
+msgid "Manage datasets & sources"
+msgstr "مدیریت دیتاست‌ها و منابع تهدید"
+
+msgid "Manage in Account security"
+msgstr "مدیریت در امنیت حساب‌ها"
+
+msgid "Managers with TOTP"
+msgstr "مدیران دارای TOTP"
+
+msgid "Missing (incomplete scan)"
+msgstr "مفقود (اسکن ناقص)"
+
+msgid "Modified paths"
+msgstr "مسیرهای تغییریافته"
+
+msgid "Needs review"
+msgstr "نیازمند بررسی"
+
+msgid "Never"
+msgstr "هرگز"
+
+msgid "New findings / remaining"
+msgstr "یافته‌های تازه / باقی‌مانده"
+
+msgid "New scan"
+msgstr "اسکن جدید"
+
+msgid "Next page"
+msgstr "صفحهٔ بعد"
+
+msgid "Next step:"
+msgstr "قدم بعدی:"
+
+msgid "No findings recorded"
+msgstr "یافته‌ای ثبت نشد"
+
+msgid "No quarantined files yet. Suspect files moved from scan findings appear here for safe recovery."
+msgstr "هنوز فایلی در قرنطینه نیست. فایل‌های مشکوک منتقل‌شده از یافته‌های اسکن برای بازیابی امن اینجا نمایش داده می‌شوند."
+
+msgid "No queued file findings match this filter. Sensitive file contents are never displayed here."
+msgstr "هیچ یافتهٔ فایلی با این فیلتر پیدا نشد. محتوای دادهٔ حساس هرگز اینجا نمایش داده نمی‌شود."
+
+msgid "No remote sites connected yet. Add your first remote site above."
+msgstr "هنوز سایت راه‌دوری متصل نشده است. اولین سایت را از بالا اضافه کنید."
+
+msgid "No settings match your search."
+msgstr "هیچ تنظیمی با جست‌وجوی شما مطابقت ندارد."
+
+msgid "No urgent configuration actions detected in this check."
+msgstr "در این بررسی مورد فوری نیازمند اقدام شناسایی نشد."
+
+msgid "No urgent findings require review."
+msgstr "یافتهٔ فوری نیازمند بررسی وجود ندارد."
+
+msgid "Not checked yet"
+msgstr "هنوز بررسی نشده"
+
+msgid "One or both scans ended early (limited/incomplete). Missing paths from an incomplete scan are not guaranteed to be deleted."
+msgstr "یک یا هر دو اسکن زودتر از پایان کامل متوقف شده‌اند؛ نبود یک مسیر در اسکن ناقص به معنای حذف قطعی آن نیست."
+
+msgid "Open Account security"
+msgstr "بازکردن امنیت حساب‌ها"
+
+msgid "Open Event log"
+msgstr "بازکردن گزارش فعالیت"
+
+msgid "Open Firewall"
+msgstr "بازکردن فایروال"
+
+msgid "Open control"
+msgstr "بازکردن کنترل"
+
+msgid "Open incidents"
+msgstr "رخدادهای باز"
+
+msgid "Order counts cannot be verified as zero, so permanent deletion is disabled. Reversible quarantine remains available."
+msgstr "صفر بودن سفارش‌ها قابل‌تأیید نیست؛ بنابراین حذف دائمی غیرفعال است و قرنطینهٔ قابل‌بازگشت در دسترس می‌ماند."
+
+msgid "Order status"
+msgstr "وضعیت سفارش"
+
+msgid "Owner"
+msgstr "مسئول پیگیری"
+
+msgid "Owner:"
+msgstr "مسئول پیگیری:"
+
+msgid "Page %1$s of %2$s"
+msgstr "صفحهٔ %1$s از %2$s"
+
+msgid "Passkeys"
+msgstr "کلیدهای عبور (Passkey)"
+
+msgid "Performance"
+msgstr "کارایی"
+
+msgid "Period"
+msgstr "بازهٔ زمانی"
+
+msgid "Permanently delete selected (0 orders)"
+msgstr "حذف دائمی انتخاب‌شده‌ها (صفر سفارش)"
+
+msgid "Permanently delete these accounts (only accounts still having 0 verified orders at execution time will be deleted)."
+msgstr "حساب‌های انتخاب‌شده به‌طور دائمی حذف شوند (در زمان اجرا فقط حساب‌هایی که هنوز صفر سفارش تأییدشده دارند حذف می‌شوند)."
+
+msgid "Personal workspace preferences are saved separately from site-wide security settings. Session revocation and registration pause are also accessible from Account security."
+msgstr "ترجیحات شخصی فضای کار جدا از تنظیمات کل سایت ذخیره می‌شوند. لغو نشست‌ها و توقف ثبت‌نام از بخش امنیت حساب‌ها نیز در دسترس هستند."
+
+msgid "Policy-eligible accounts"
+msgstr "حساب‌های مشمول سیاست"
+
+msgid "Prerequisite needed"
+msgstr "نیازمند پیش‌نیاز"
+
+msgid "Previous page"
+msgstr "صفحهٔ قبل"
+
+#, python-format
+msgid "Pushing settings will apply this site's current configuration (Mode: %s) to the selected remote site."
+msgstr "ارسال تنظیمات، پیکربندی فعلی این سایت (حالت: %s) را روی سایت راه‌دور انتخاب‌شده اعمال می‌کند."
+
+msgid "Quarantine selected accounts"
+msgstr "قرنطینهٔ حساب‌های انتخاب‌شده"
+
+msgid "Quarantine the selected accounts and revoke their active sessions (reversible)."
+msgstr "حساب‌های انتخاب‌شده قرنطینه و نشست‌های فعال آن‌ها لغو شود (قابل‌بازگشت)."
+
+msgid "Range"
+msgstr "بازه"
+
+msgid "Re-check"
+msgstr "بررسی مجدد"
+
+msgid "Re-check now"
+msgstr "بررسی مجدد اکنون"
+
+msgid "Recommended 3-step migration path"
+msgstr "مسیر پیشنهادی ۳ مرحله‌ای مهاجرت"
+
+msgid "Recording settings"
+msgstr "تنظیمات ثبت"
+
+msgid "Records"
+msgstr "تعداد رکورد"
+
+#, python-format
+msgid "Registered accounts: %s"
+msgstr "حساب‌های ثبت‌نام‌کرده: %s"
+
+msgid "Removed"
+msgstr "حذف‌شده"
+
+msgid "Repeated user 404s"
+msgstr "۴۰۴های تکراری سمت کاربر"
+
+msgid "Requests"
+msgstr "درخواست‌ها"
+
+msgid "Reveal Central API Key (X-Aegivorn-Central-Key)"
+msgstr "نمایش کلید اتصال مرکزی (X-Aegivorn-Central-Key)"
+
+msgid "Review & restore…"
+msgstr "مرور و بازیابی…"
+
+msgid "Review accounts, active sessions, 2FA coverage, and quarantine controls."
+msgstr "بررسی حساب‌ها، نشست‌های فعال، پوشش 2FA و کنترل‌های قرنطینه."
+
+msgid "Review recent activity"
+msgstr "بررسی فعالیت‌های اخیر"
+
+msgid "Review rule scope…"
+msgstr "بررسی دامنهٔ قاعده…"
+
+msgid "Review site-wide rule change"
+msgstr "بررسی تغییر سراسری قاعده"
+
+msgid "Revoke my other sessions"
+msgstr "لغو سایر نشست‌های من"
+
+msgid "Role"
+msgstr "نقش"
+
+msgid "Rollback / Settings backup"
+msgstr "بازگشت / پشتیبان تنظیمات"
+
+#, python-format
+msgid "Rollback preview (keys that differ from previous saved settings): %s"
+msgstr "پیش‌نمایش بازگشت (کلیدهایی که با نسخهٔ قبلی تفاوت دارند): %s"
+
+msgid "Rollback:"
+msgstr "راه بازگشت:"
+
+msgid "Rule:"
+msgstr "قاعده:"
+
+msgid "Rules & exceptions"
+msgstr "قوانین و استثناها"
+
+msgid "Run your first baseline/file scan"
+msgstr "اجرای اولین اسکن فایل یا مبنای یکپارچگی"
+
+msgid "Runs"
+msgstr "اجراها"
+
+#, python-format
+msgid "Sampling mode: %s · Retention: up to 24 hours (max 8,640 slots). Security events are stored separately in Activity log."
+msgstr "حالت نمونه‌برداری: %s · بازهٔ نگهداری: تا ۲۴ ساعت (حداکثر ۸۶۴۰ بازه). رویدادهای امنیتی جداگانه در گزارش فعالیت نگهداری می‌شوند."
+
+msgid "Save exclusions"
+msgstr "ذخیرهٔ استثناها"
+
+msgid "Save update"
+msgstr "ذخیرهٔ به‌روزرسانی"
+
+msgid "Scan center sections"
+msgstr "بخش‌های مرکز اسکن"
+
+msgid "Scheduled jobs"
+msgstr "کارهای زمان‌بندی‌شده"
+
+msgid "Scope of effect:"
+msgstr "دامنهٔ اثر:"
+
+msgid "Score factors & recommended improvements"
+msgstr "عوامل امتیاز و پیشنهادهای بهبود"
+
+msgid "Select"
+msgstr "انتخاب"
+
+msgid "Select account"
+msgstr "انتخاب حساب"
+
+msgid "Sensitive data"
+msgstr "دادهٔ حساس"
+
+msgid "Separate from WordPress Multisite: connect independent WordPress installs to push validated settings or read status."
+msgstr "متمایز از WordPress Multisite: نصب‌های مستقل وردپرس را برای ارسال تنظیمات تأییدشده یا دریافت وضعیت متصل کنید."
+
+msgid "Server settings"
+msgstr "تنظیمات سرور"
+
+msgid "Set this rule to log-only across the entire site."
+msgstr "این قاعده در کل سایت فقط ثبت شود."
+
+msgid "Settings sections"
+msgstr "بخش‌های تنظیمات"
+
+msgid "Setup steps"
+msgstr "مراحل راه‌اندازی"
+
+msgid "Sign-in and password recovery"
+msgstr "ورود و بازیابی رمز عبور"
+
+msgid "Signature verified. Review the difference against the currently active dataset before activating:"
+msgstr "امضا تأیید شد. پیش از فعال‌سازی، اختلاف را با دیتاست فعال فعلی بررسی کنید:"
+
+msgid "Simulation compares historical events without changing live traffic. Save the mode under Status & active policy to enforce changes."
+msgstr "شبیه‌سازی رویدادهای قبلی را بدون تغییر ترافیک زنده مقایسه می‌کند. برای اعمال واقعی، حالت را در بخش وضعیت و سیاست فعال ذخیره کنید."
+
+msgid "Simulator"
+msgstr "شبیه‌سازی"
+
+msgid "Single WordPress installation"
+msgstr "نصب تک‌سایتهٔ وردپرس"
+
+msgid "Site: %1$s · Preset: %2$s · Resulting Firewall Mode: %3$s"
+msgstr "سایت: %1$s · الگو: %2$s · حالت نهایی فایروال: %3$s"
+
+msgid "Spam customer review & cleanup"
+msgstr "بررسی و پاک‌سازی حساب‌های مشکوک"
+
+msgid "Status & active policy"
+msgstr "وضعیت و سیاست فعال"
+
+msgid "Status change history"
+msgstr "تاریخچهٔ تغییر وضعیت"
+
+#, python-format
+msgid "Step %d of 4 — Configure Aegivorn Security with clear previews before applying."
+msgstr "مرحلهٔ %d از ۴ — تنظیم امنیت اگیورن با پیش‌نمایش شفاف پیش از اعمال."
+
+msgid "Step 1 — Review current state: confirm whether Wordfence or wordfence-waf.php is still active on this host."
+msgstr "مرحلهٔ ۱ — بررسی وضعیت فعلی: مطمئن شوید Wordfence یا فایل wordfence-waf.php هنوز روی هاست فعال است یا خیر."
+
+msgid "Step 2 — Test login, checkout and critical API routes in Monitor mode before enabling strict blocking."
+msgstr "مرحلهٔ ۲ — ورود، تسویه‌حساب و مسیرهای مهم API را در حالت پایش بیازمایید."
+
+msgid "Step 2: Confirm file restoration"
+msgstr "مرحلهٔ ۲: تأیید بازیابی فایل"
+
+msgid "Step 2: Connection & Proxy Environment"
+msgstr "مرحلهٔ ۲: شیوهٔ اتصال و پروکسی"
+
+msgid "Step 3 — Review recorded signals in the Event log, then switch Aegivorn to Balanced or Strict enforcement."
+msgstr "مرحلهٔ ۳ — رویدادهای ثبت‌شده را در گزارش فعالیت بازبینی کنید و سپس حالت متعادل یا سخت‌گیرانه را فعال نمایید."
+
+msgid "Step 3: Protection Level & Review Changes"
+msgstr "مرحلهٔ ۳: سطح حفاظت و مرور دقیق تغییرات"
+
+msgid "Step 4: Review & Apply Setup"
+msgstr "مرحلهٔ ۴: اعمال و نتیجهٔ راه‌اندازی"
+
+msgid "Suspicious content"
+msgstr "محتوای مشکوک"
+
+msgid "Traffic recording is active and waiting for the first sampled WordPress request."
+msgstr "ثبت ترافیک فعال است و منتظر اولین نمونهٔ درخواست وردپرس هستیم."
+
+msgid "Traffic recording is currently off. Enable sampling under Recording settings to observe requests."
+msgstr "ثبت ترافیک هم‌اکنون خاموش است. برای مشاهدهٔ درخواست‌ها، نمونه‌برداری را در تنظیمات ثبت فعال کنید."
+
+msgid "Traffic sections"
+msgstr "بخش‌های ترافیک"
+
+msgid "Two-Factor Authentication & Passkey Coverage"
+msgstr "پوشش ورود دومرحله‌ای و کلید عبور"
+
+msgid "Unassigned"
+msgstr "تخصیص‌نیافته"
+
+msgid "Verified dataset staged for activation"
+msgstr "دیتاست تأییدشده آمادهٔ فعال‌سازی"
+
+msgid "Verified from Aegivorn settings"
+msgstr "تأییدشده از تنظیمات اگیورن"
+
+msgid "Verified via WordPress active plugins"
+msgstr "تأییدشده از فهرست افزونه‌های فعال وردپرس"
+
+msgid "Verified via WordPress plugin registry"
+msgstr "تأییدشده از رجیستری افزونه‌های وردپرس"
+
+msgid "Verify signature & preview diff"
+msgstr "بررسی امضا و پیش‌نمایش اختلاف"
+
+msgid "Version (current -> staged)"
+msgstr "نسخه (فعلی ← آمادهٔ فعال‌سازی)"
+
+msgid "View active scan"
+msgstr "مشاهدهٔ اسکن فعال"
+
+msgid "Warning: the two selected scans have different scan types/scopes."
+msgstr "هشدار: دو اسکن انتخاب‌شده دارای نوع یا دامنهٔ متفاوت هستند."
+
+msgid "Weakens WordPress hardening posture."
+msgstr "وضعیت سخت‌سازی وردپرس را تضعیف می‌کند."
+
+msgid "Web server & recovery"
+msgstr "وب‌سرور و بازیابی"
+
+msgid "WooCommerce inactive — unverified"
+msgstr "ووکامرس غیرفعال — تأییدنشده"
+
+msgid "WooCommerce is not active. Upload Guard and Comment Anti-Spam work independently; WooCommerce Checkout/Download controls remain inactive until WooCommerce is enabled."
+msgstr "ووکامرس فعال نیست. محافظ آپلود و ضدهرزنامهٔ دیدگاه‌ها مستقل کار می‌کنند؛ کنترل‌های تسویه‌حساب و دانلود ووکامرس تا زمان فعال‌شدن ووکامرس غیرفعال می‌مانند."
+
+msgid "WooCommerce order data is unavailable:"
+msgstr "اطلاعات سفارش ووکامرس در دسترس نیست:"
+
+msgid "WordPress Multisite Network"
+msgstr "شبکهٔ WordPress Multisite"
+
+msgid "WordPress default_role option is set to administrator."
+msgstr "گزینهٔ default_role در وردپرس روی administrator تنظیم شده است."
+
+msgid "Wordfence loader filename configured (inferred from PHP ini)"
+msgstr "نام فایل بارگذار Wordfence تنظیم شده است (استنباط از PHP ini)"
+
+msgid "Aegivorn"
+msgstr "اگیورن"
+
+msgid "Aegivorn Security webhook test message."
+msgstr "پیام آزمایشی وب‌هوک امنیت اگیورن."
+
+msgid "Install the Aegivorn Early WAF MU-plugin loader?"
+msgstr "بارگذار فایروال زودهنگام اگیورن به‌عنوان افزونهٔ اجباری نصب شود؟"
+
+msgid "Remove the Aegivorn Early WAF MU-plugin loader?"
+msgstr "بارگذار افزونهٔ اجباری فایروال زودهنگام اگیورن حذف شود؟"
+
+msgid "Aegivorn Early WAF Loader"
+msgstr "بارگذار فایروال زودهنگام اگیورن"
+
+msgid "Pre-bootstrap firewall loader for Aegivorn Security."
+msgstr "بارگذار فایروال امنیت اگیورن هنگام راه‌اندازی وردپرس."
+
+msgid "6-digit authenticator code"
+msgstr "کد ۶ رقمی رمزساز"
+
+msgid "Aegivorn Security · Step 2 of 2"
+msgstr "Aegivorn Security · مرحلهٔ ۲ از ۲"
+
+msgid "Authenticator code"
+msgstr "کد رمزساز"
+
+msgid "Back to sign in"
+msgstr "بازگشت به صفحهٔ ورود"
+
+msgid "Enter one of your saved single-use recovery codes."
+msgstr "یکی از کدهای بازیابی یک‌بارمصرف ذخیره‌شدهٔ خود را وارد کنید."
+
+msgid "Invalid authenticator or recovery code. Please try again."
+msgstr "کد رمزساز یا کد بازیابی نامعتبر است. لطفاً دوباره تلاش کنید."
+
+msgid "MilMit · milmit.net"
+msgstr "MilMit · milmit.net"
+
+msgid "Open your authenticator app and enter the current 6-digit code."
+msgstr "اپلیکیشن رمزساز خود را باز کنید و کد ۶ رقمی فعلی را وارد نمایید."
+
+msgid "Password verified for:"
+msgstr "رمز عبور تأیید شد برای:"
+
+msgid "Protected by Aegivorn Security ·"
+msgstr "محافظت‌شده با Aegivorn Security ·"
+
+msgid "Recovery code"
+msgstr "کد بازیابی"
+
+msgid "Secured by MilMit (milmit.net)"
+msgstr "تأمین امنیت توسط MilMit (milmit.net)"
+
+msgid "Security check failed. Please try again."
+msgstr "بررسی امنیتی ناموفق بود. لطفاً دوباره تلاش کنید."
+
+msgid "Single-use recovery code"
+msgstr "کد بازیابی یک‌بارمصرف"
+
+msgid "This verification link is invalid or expired. Please return to the sign-in form and enter your username and password."
+msgstr "این پیوند تأیید نامعتبر یا منقضی شده است. لطفاً به فرم ورود برگردید و نام کاربری و رمز عبور خود را وارد کنید."
+
+msgid "Too many verification attempts. Please wait a few minutes and sign in again."
+msgstr "تلاش‌های تأیید بیش از حد مجاز بوده است. لطفاً چند دقیقه صبر کنید و دوباره وارد شوید."
+
+msgid "Two-Factor Verification — Aegivorn Security"
+msgstr "تأیید دومرحله‌ای — Aegivorn Security"
+
+msgid "Two-factor verification"
+msgstr "تأیید دومرحله‌ای"
+
+msgid "Two-factor verification is not configured for this account."
+msgstr "ورود دومرحله‌ای برای این حساب پیکربندی نشده است."
+
+msgid "Verification method"
+msgstr "روش تأیید"
+
+msgid "Verify & sign in"
+msgstr "تأیید و ورود"
+
+msgid "Your verification session has expired. Please sign in again."
+msgstr "نشست تأیید شما منقضی شده است. لطفاً دوباره وارد شوید."
+
+msgid "Account quarantined"
+msgstr "قرنطینه‌شدن حساب کاربری"
+
+msgid "Additional 2-letter ISO codes (optional, comma-separated)"
+msgstr "کدهای ISO دوحرفی بیشتر (اختیاری، با کاما جدا کنید)"
+
+msgid "Additional event codes (optional, comma-separated)"
+msgstr "کدهای رویداد بیشتر (اختیاری، با کاما جدا کنید)"
+
+msgid "Administrator login / new network"
+msgstr "ورود مدیر / شبکهٔ تازه"
+
+msgid "Belarus (BY)"
+msgstr "بلاروس (BY)"
+
+msgid "Blocked countries (select or add ISO codes)"
+msgstr "کشورهای مسدودشده (انتخاب یا افزودن کد ISO)"
+
+msgid "Blocked default_role = administrator change"
+msgstr "مسدودسازی تغییر نقش پیش‌فرض به مدیر کل"
+
+msgid "Brazil (BR)"
+msgstr "برزیل (BR)"
+
+msgid "China (CN)"
+msgstr "چین (CN)"
+
+msgid "Cloudflare (CDN & proxy)"
+msgstr "کلودفلر (CDN و پروکسی)"
+
+msgid "Firewall request blocked"
+msgstr "مسدودسازی درخواست در فایروال"
+
+msgid "Germany (DE)"
+msgstr "آلمان (DE)"
+
+msgid "IP auto-blocked (repeated abuse)"
+msgstr "مسدودسازی خودکار IP (سوءاستفادهٔ مکرر)"
+
+msgid "India (IN)"
+msgstr "هند (IN)"
+
+msgid "Instant alert events (notify admin immediately)"
+msgstr "رویدادهای هشدار فوری (اطلاع‌رسانی آنی به مدیر)"
+
+msgid "Jetpack (WordPress.com)"
+msgstr "جت‌پک (WordPress.com)"
+
+msgid "Login rate limit / brute-force burst"
+msgstr "محدودیت نرخ ورود / حملهٔ حدس رمز"
+
+msgid "Malware / file threat detected"
+msgstr "شناسایی بدافزار یا تهدید فایلی"
+
+msgid "Netherlands (NL)"
+msgstr "هلند (NL)"
+
+msgid "North Korea (KP)"
+msgstr "کرهٔ شمالی (KP)"
+
+msgid "Other service slugs (optional)"
+msgstr "سایر سرویس‌ها (اختیاری)"
+
+msgid "Russia (RU)"
+msgstr "روسیه (RU)"
+
+msgid "Suspicious registration blocked"
+msgstr "مسدودسازی ثبت‌نام مشکوک"
+
+msgid "Ukraine (UA)"
+msgstr "اوکراین (UA)"
+
+msgid "United States (US)"
+msgstr "ایالات متحده (US)"
+
+msgid "UptimeRobot (uptime monitoring)"
+msgstr "UptimeRobot (پایش آپتایم)"
+
+msgid "Whitelisted services"
+msgstr "سرویس‌های مجاز (فهرست سفید)"
+
+msgid "All or choose…"
+msgstr "همه یا انتخاب کنید…"
+
+msgid "Installed plugin (auto-fill slug & version)"
+msgstr "افزونهٔ نصب‌شده (پرکردن خودکار اسلاگ و نسخه)"
+
+msgid "Manual security review"
+msgstr "بررسی دستی امنیتی"
+
+msgid "Quick add:"
+msgstr "افزودن سریع:"
+
+msgid "Show / Hide"
+msgstr "نمایش / مخفی"
+
+msgid "Spam / promotional registration"
+msgstr "ثبت‌نام اسپم / تبلیغاتی"
+
+msgid "Suspicious login or session"
+msgstr "ورود یا نشست مشکوک"
+
+msgid "Unauthorized role or privilege change"
+msgstr "تغییر غیرمجاز نقش یا سطح دسترسی"
+
+msgid "— Select a plugin —"
+msgstr "— انتخاب افزونه —"
+
+msgid "I confirm running batched cleanup across all matching spam accounts."
+msgstr "اجرای پاک‌سازی مرحله‌ای روی همهٔ حساب‌های اسپم منطبق را تأیید می‌کنم."
+
+msgid "Permanently delete all matching (0 orders only)"
+msgstr "حذف دائمی همهٔ موارد منطبق (فقط صفر سفارش)"
+
+msgid "Processes 20 accounts per background request so the site stays fast and never times out."
+msgstr "در هر درخواست پس‌زمینه ۲۰ حساب را پردازش می‌کند تا سایت کند نشود و از دسترس خارج نگردد."
+
+msgid "Quarantine all matching (reversible)"
+msgstr "قرنطینهٔ همهٔ موارد منطبق (قابل‌بازگشت)"
+
+msgid "Safe batched cleanup (all matching accounts)"
+msgstr "پاک‌سازی امن و مرحله‌ای (همهٔ حساب‌های منطبق)"
+
+msgid "Select all on page"
+msgstr "انتخاب همه در این صفحه"
+
+msgid "Start safe batched cleanup"
+msgstr "شروع پاک‌سازی مرحله‌ای امن"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "Apply to selected"
+msgstr "اعمال روی انتخاب‌شده‌ها"
+
+msgid "Bulk status update for selected:"
+msgstr "تغییر وضعیت گروهی برای موارد انتخاب‌شده:"
+
+msgid "Filter by status"
+msgstr "فیلتر بر اساس وضعیت"
+
+msgid "Inspect"
+msgstr "بررسی پرونده"
+
+msgid "No incidents match this status filter."
+msgstr "هیچ رخدادی با این فیلتر وضعیت یافت نشد."
+
+msgid "Updated"
+msgstr "به‌روزرسانی"
+
+msgid "View matching events"
+msgstr "مشاهدهٔ رویدادهای مرتبط"
+
+msgid "One active job is allowed per site. Scans run automatically while this page is open, or via WP-Cron / WP-CLI. An integrity baseline records local files and their hashes at scan time."
+msgstr "در هر سایت فقط یک اسکن فعال مجاز است. اسکن‌ها هنگام باز بودن این صفحه به‌صورت خودکار (یا از طریق WP-Cron / WP-CLI) اجرا می‌شوند."
+
+msgid "Quick scan (Plugins & Themes ~30s)"
+msgstr "اسکن سریع (افزونه‌ها و پوسته‌ها ~۳۰ ثانیه)"
+
+msgid "Run now"
+msgstr "اجرای فوری"
+
+msgid "Scan #%1$d in progress (%2$s)"
+msgstr "اسکن #%1$d در حال اجرا (%2$s)"
+
+msgid "Start scan now"
+msgstr "شروع فوری اسکن"
+
+msgid "/s"
+msgstr " در ثانیه"
+
+msgid "1. Prepare & lock"
+msgstr "۱. آماده‌سازی و قفل امن"
+
+msgid "2. Inspect files & records"
+msgstr "۲. بررسی فایل‌ها و رکوردها"
+
+msgid "3. Match hashes & threats"
+msgstr "۳. تطبیق هش و تهدیدها"
+
+msgid "4. Report ready"
+msgstr "۴. آمادهٔ گزارش"
+
+msgid "Batch"
+msgstr "دسته"
+
+msgid "Elapsed & speed"
+msgstr "زمان و سرعت"
+
+msgid "Processed"
+msgstr "بررسی‌شده"
+
+msgid "Running scan batches automatically…"
+msgstr "در حال اجرای خودکار دسته‌های اسکن…"
+
+msgid "Scan completed!"
+msgstr "اسکن با موفقیت کامل شد!"
+
+msgid "Scanning in progress"
+msgstr "اسکن در حال انجام است"
+
+msgid "Skipped"
+msgstr "ردشده"
+
+msgid "Temporary timeout — click Run now to continue."
+msgstr "وقفهٔ موقت سرور — برای ادامه روی «اجرای فوری» بزنید."
+
+msgid "View report & findings"
+msgstr "مشاهدهٔ گزارش و یافته‌ها"
+
+msgid "findings"
+msgstr "یافته"
+
+msgid "items checked"
+msgstr "مورد بررسی شد"
+
+msgid "No threats found so far"
+msgstr "سایت پاک است (تا این لحظه تهدیدی یافت نشد)"
+
+msgid "Threats found"
+msgstr "تهدیدهای واقعی"
+
+msgid "sec"
+msgstr "ثانیه"
+
+msgid "threats"
+msgstr "تهدید"
+
+msgid "By default only media file headers and executable names are checked for fast scans."
+msgstr "به‌طور پیش‌فرض برای سرعت بالا، فقط هدر فایل‌های رسانه و نام‌های اجرایی بررسی می‌شوند."
+
+msgid "Optional"
+msgstr "اختیاری"
+
+msgid "Scan images and binary media files in full (slower)"
+msgstr "اسکن کامل تصاویر و فایل‌های رسانهٔ باینری (کندتر)"
+
+msgid "remaining"
+msgstr "باقی‌مانده"
+
+msgid "Back to first page"
+msgstr "بازگشت به صفحهٔ اول"
+
+msgid "Clean"
+msgstr "سالم"
+
+msgid "Clean / recorded"
+msgstr "سالم / ثبت‌شده"
+
+msgid "Evidence & actions"
+msgstr "شواهد و اقدامات"
+
+msgid "Expected (verified)"
+msgstr "مطابق انتظار (تأییدشده)"
+
+msgid "Items checked"
+msgstr "موارد بررسی‌شده"
+
+msgid "Known vulnerability"
+msgstr "آسیب‌پذیری شناخته‌شده"
+
+msgid "Matched malware hash"
+msgstr "تطبیق هش بدافزار"
+
+msgid "Modified"
+msgstr "تغییریافته"
+
+msgid "Modified plugin file"
+msgstr "فایل تغییریافتهٔ افزونه"
+
+msgid "No threats found"
+msgstr "تهدیدی یافت نشد"
+
+msgid "Not scanned"
+msgstr "اسکن‌نشده"
+
+msgid "Review account"
+msgstr "نیازمند بررسی حساب"
+
+msgid "Review content"
+msgstr "نیازمند بررسی محتوا"
+
+msgid "Risk score:"
+msgstr "امتیاز ریسک:"
+
+msgid "Sensitive credential"
+msgstr "اطلاعات حساس"
+
+msgid "Technical evidence"
+msgstr "شواهد فنی (JSON)"
+
+msgid "Unexpected file"
+msgstr "فایل غیرمنتظره"
+
+msgid "Unreadable"
+msgstr "غیرقابل‌خواندن"
+
+msgid "Verified"
+msgstr "تأییدشده"
+
+msgid "Detector:"
+msgstr "شناساگر:"
+
+msgid "Modified:"
+msgstr "آخرین تغییر:"
+
+msgid "Permissions:"
+msgstr "مجوز دسترسی:"
+
+msgid "Plugin:"
+msgstr "افزونه:"
+
+msgid "Signals:"
+msgstr "سیگنال‌ها:"
+
+msgid "Size:"
+msgstr "حجم:"
+
+msgid "Clean (no threat matched)"
+msgstr "سالم (تهدیدی منطبق نشد)"
+
+msgid "Hash recorded (oversized file)"
+msgstr "فقط هش ثبت شد (فایل حجیم)"
+
+msgid "Outside scan scope"
+msgstr "خارج از محدودهٔ اسکن"
+
+msgid "Verified original file"
+msgstr "فایل اصلی تأییدشده"
+
+#, python-format
+msgid "Findings (%s)"
+msgstr "یافته‌ها (%s)"
+
+msgid "Embedded PHP tag found in media file header."
+msgstr "تگ PHP پنهان در هدر فایل رسانه شناسایی شد."
+
+msgid "File exceeds the 8 MB scan size limit (e.g. large log or archive)."
+msgstr "حجم فایل از سقف ۸ مگابایت اسکن بیشتر است (مثلاً لاگ خطا یا آرشیو بزرگ)."
+
+msgid "Hidden HTML/iframe or remote link pattern detected (review for spam or legitimate plugin UI)."
+msgstr "الگوی HTML/iframe مخفی یا لینک راه‌دور دیده شد (ممکن است مربوط به رابط افزونه یا اسپم باشد؛ بررسی کنید)."
+
+msgid "Suspicious PHP execution/obfuscation pattern detected."
+msgstr "الگوی مشکوک اجرا یا کدگذاری PHP شناسایی شد."
+
+msgid "Matched excerpt:"
+msgstr "تکهٔ مشکوک پیداشده:"
+
+msgid "Security check"
+msgstr "بررسی امنیتی"
+
+msgid "Enter your answer"
+msgstr "پاسخ را وارد کنید"
+
+msgid "2FA is active"
+msgstr "2FA فعال است"
+
+msgid "2FA inactive"
+msgstr "2FA غیرفعال"
+
+msgid "Enabling two-factor authentication (TOTP or recovery codes) protects your account and mobile app login against password theft."
+msgstr "با فعال‌سازی احراز هویت دو مرحله‌ای (TOTP یا کدهای بازیابی)، ورود به حساب کاربری و اپلیکیشن موبایل در برابر سرقت رمز عبور محافظت می‌شود."
+
+msgid "Two-factor authentication code is required."
+msgstr "کد احراز هویت دو مرحله‌ای الزامی است."
+
+msgid "Invalid or expired two-factor authentication code."
+msgstr "کد احراز هویت دو مرحله‌ای نامعتبر یا منقضی شده است."
+
+msgid "Too many login attempts. Please wait and try again."
+msgstr "تلاش‌های ورود بیش از حد مجاز است. لطفاً کمی صبر کنید و دوباره امتحان کنید."
+
+msgid "Username and password are required."
+msgstr "نام کاربری و رمز عبور الزامی است."
+
+msgid "Enter this code to verify your email address. It expires in 10 minutes."
+msgstr "برای تأیید نشانی ایمیل خود این کد را وارد کنید. این کد تا ۱۰ دقیقه معتبر است."
+
+msgid "24-hour attack & event wave"
+msgstr "موج حملات و رخدادهای ۲۴ ساعت اخیر"
+
+#, python-format
+msgid "Peak: %s/hr"
+msgstr "اوج: %s در ساعت"
+
+msgid "Top Countries"
+msgstr "کشورهای پرحمله"
+
+msgid "No country data recorded yet"
+msgstr "هنوز داده‌ای از کشورها ثبت نشده است"
+
+msgid "Top Attacking IPs"
+msgstr "IPهای پرحمله اخیر"
+
+msgid "No IP data recorded yet"
+msgstr "هنوز IP ثبت نشده است"
+
+msgid "Top Targeted Paths"
+msgstr "مسیرهای هدف‌گرفته‌شده"
+
+msgid "No endpoint paths recorded yet"
+msgstr "هنوز مسیری ثبت نشده است"
+
+msgid "90 days"
+msgstr "۹۰ روز"
+
+msgid "From"
+msgstr "از تاریخ"
+
+msgid "To"
+msgstr "تا تاریخ"
+
+msgid "IP / CIDR"
+msgstr "IP / رنج CIDR"
+
+msgid "Country"
+msgstr "کشور"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "IP, user, path, reason…"
+msgstr "IP، کاربر، مسیر، علت…"
+
+msgid "Reset"
+msgstr "بازنشانی"
+
+msgid "Group repeated events"
+msgstr "گروه‌بندی رخدادهای تکراری"
+
+msgid "Live monitor (10s)"
+msgstr "رصد زنده (۱۰ ثانیه)"
+
+msgid "Export filtered JSON"
+msgstr "خروجی JSON فیلترشده"
+
+msgid "Export filtered CSV"
+msgstr "خروجی CSV فیلترشده"
+
+msgid "Block selected IPs (24h)"
+msgstr "مسدودسازی IPهای انتخاب‌شده (۲۴ ساعت)"
+
+msgid "Local time"
+msgstr "زمان محلی"
+
+msgid "IP & Country"
+msgstr "IP و کشور"
+
+msgid "Endpoint & Actor"
+msgstr "مسیر و کاربر"
+
+msgid "Module & Reason"
+msgstr "ماژول و علت"
+
+msgid "Severity & Outcome"
+msgstr "شدت و نتیجه"
+
+msgid "Reference & Actions"
+msgstr "شناسه و عملیات"
+
+msgid "ago"
+msgstr "پیش"
+
+msgid "Allowlisted"
+msgstr "لیست سفید"
+
+msgid "Copy"
+msgstr "کپی"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Event forensics"
+msgstr "جزئیات فنی رخداد"
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "IP Address"
+msgstr "آدرس IP"
+
+msgid "Provider"
+msgstr "ارائه‌دهنده / شبکه"
+
+msgid "7-day IP hits"
+msgstr "تکرار این IP در ۷ روز اخیر"
+
+msgid "Method & Path"
+msgstr "متد و مسیر"
+
+msgid "User / Actor"
+msgstr "کاربر / حساب"
+
+msgid "User-Agent"
+msgstr "مرورگر / کلاینت"
+
+msgid "Risk Score"
+msgstr "امتیاز ریسک"
+
+msgid "Reference"
+msgstr "شناسه پیگیری"
+
+msgid "Block IP (24h)"
+msgstr "مسدودسازی IP (۲۴ ساعت)"
+
+msgid "Allowlist IP"
+msgstr "افزودن به لیست سفید"
+
+#, python-format
+msgid "Live Security Score: %d / 100"
+msgstr "امتیاز زنده امنیت: %d از ۱۰۰"
+
+msgid "Executive Report"
+msgstr "گزارش مدیریتی"
+
+msgid "Firewall & WAF"
+msgstr "فایروال و WAF"
+
+msgid "File Integrity"
+msgstr "یکپارچگی فایل‌ها"
+
+msgid "Hardening & SSL"
+msgstr "مقاوم‌سازی و SSL"
+
+msgid "Enable Balanced/Strict Firewall & Early WAF"
+msgstr "فعال‌سازی فایروال متعادل/سخت‌گیرانه و WAF اولیه"
+
+msgid "Enable Login Check & Admin 2FA"
+msgstr "فعال‌سازی بررسی ورود و احراز هویت دومرحله‌ای مدیران"
+
+msgid "Run File & Integrity Baseline Scan"
+msgstr "اجرای اسکن پایه و یکپارچگی فایل‌ها"
+
+msgid "Harden File Editor & HTTPS Settings"
+msgstr "مقاوم‌سازی ویرایشگر فایل و تنظیمات HTTPS"
+
+msgid "Weekly Attack Heatmap (7 days × 24 hours)"
+msgstr "نقشه حرارتی حملات هفتگی (۷ روز × ۲۴ ساعت)"
+
+msgid "Active temporary IP & path rules (Live countdown)"
+msgstr "قوانین موقت فعال IP و مسیر (شمارش معکوس زنده)"
+
+msgid "No active temporary blocks right now."
+msgstr "در حال حاضر هیچ مسدودسازی موقتی فعال نیست."
+
+msgid "Network / IP"
+msgstr "شبکه / IP"
+
+msgid "Remaining"
+msgstr "زمان باقی‌مانده"
+
+msgid "Note / Reason"
+msgstr "یادداشت / علت"
+
+msgid "Add note…"
+msgstr "افزودن یادداشت…"
+
+msgid "Release now"
+msgstr "آزادسازی فوری"
+
+msgid "Extend 24h"
+msgstr "تمدید ۲۴ ساعته"
+
+msgid "Live Rule Simulator"
+msgstr "شبیه‌ساز زنده قوانین فایروال"
+
+msgid "Test rule"
+msgstr "تست قانون"
+
+msgid "Likely Cache / Low"
+msgstr "احتمالاً کش / کم"
+
+msgid "Exact Match (98%)"
+msgstr "تطابق دقیق (۹۸٪)"
+
+msgid "Suspicious (78%)"
+msgstr "مشکوک (۷۸٪)"
+
+msgid "Showing real threats (Cache hidden)"
+msgstr "نمایش تهدیدهای واقعی (کش مخفی)"
+
+msgid "Hide cache false positives"
+msgstr "مخفی‌سازی موارد کاذب کش"
+
+msgid "Classification & Confidence"
+msgstr "دسته‌بندی و میزان اطمینان"
+
+msgid "Inspect & Diff"
+msgstr "بررسی و مقایسه"
+
+msgid "Traffic Health vs Errors (4xx/5xx)"
+msgstr "سلامت ترافیک در برابر خطاها (4xx/5xx)"
+
+#, python-format
+msgid "Slow PHP (>800ms): %d"
+msgstr "درخواست‌های کند PHP (>800ms): %d"
+
+msgid "High-Risk Users (Multi-IP / Failed Logins)"
+msgstr "کاربران پرخطر (چند IP / ورود ناموفق)"
+
+msgid "Detected Registration Pattern Campaigns"
+msgstr "کمپین‌های ثبت‌نام جعلی شناسایی‌شده"
+
+#, python-format
+msgid "%d matching accounts"
+msgstr "%d حساب منطبق"
+
+msgid "Incident Response Playbook"
+msgstr "چک‌لیست واکنش به حادثه"
+
+msgid "1. Block offending source IP for 24h"
+msgstr "۱. مسدودسازی IP مهاجم به مدت ۲۴ ساعت"
+
+msgid "2. Revoke active sessions for affected user"
+msgstr "۲. ابطال نشست‌های فعال کاربر آسیب‌دیده"
+
+msgid "3. Inspect related files/scans and mark incident Contained above."
+msgstr "۳. بررسی فایل‌ها/اسکن‌های مرتبط و ثبت وضعیت مهارشده در بالا."
+
+msgid "Executive Security Report"
+msgstr "گزارش مدیریتی امنیت"
+
+msgid "Print / Save PDF"
+msgstr "چاپ / ذخیره PDF"
+
+msgid "Send Digest Now"
+msgstr "ارسال فوری خلاصه گزارش"
+
+#, python-format
+msgid "Overall Security Score: %d / 100"
+msgstr "امتیاز کل امنیت: %d از ۱۰۰"
+
+msgid "Automatic .htaccess IP blocking (Zero-PHP CPU)"
+msgstr "مسدودسازی خودکار IP در فایل .htaccess (مصرف CPU صفر)"
+
+msgid "When enabled on Apache/LiteSpeed, whole-IP firewall blocks are automatically synced to root .htaccess so attackers are dropped before PHP starts."
+msgstr "وقتی روی Apache/LiteSpeed فعال باشد، مسدودسازی‌های IP فایروال به‌طور خودکار به فایل .htaccess اصلی منتقل می‌شوند تا مهاجم قبل از اجرای PHP قطع شود."
+
+msgid "Paused (Trusted Proxy / Cloudflare active)"
+msgstr "متوقف‌شده (پروکسی معتبر / کلودفلر فعال است)"
+
+msgid ".htaccess not writable"
+msgstr "فایل .htaccess قابل نوشتن نیست"
+
+#, python-format
+msgid "Active (%d IPs in .htaccess)"
+msgstr "فعال (%d آدرس IP در .htaccess)"
+
+msgid "Disable & clean .htaccess blocks"
+msgstr "غیرفعال‌سازی و پاک‌سازی بلاک‌های .htaccess"
+
+msgid "Enable automatic .htaccess IP sync"
+msgstr "فعال‌سازی همگام‌سازی خودکار .htaccess"
+
+msgid "Sun"
+msgstr "یکشنبه"
+
+msgid "Mon"
+msgstr "دوشنبه"
+
+msgid "Tue"
+msgstr "سه‌شنبه"
+
+msgid "Wed"
+msgstr "چهارشنبه"
+
+msgid "Thu"
+msgstr "پنج‌شنبه"
+
+msgid "Fri"
+msgstr "جمعه"
+
+msgid "Sat"
+msgstr "شنبه"

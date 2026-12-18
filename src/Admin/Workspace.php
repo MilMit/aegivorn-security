@@ -10,7 +10,7 @@ final class Workspace {
 		'ar'    => 'العربية',
 		'tr_TR' => 'Türkçe',
 	);
-	private const SIMPLE_PAGES = array( 'overview', 'setup', 'scans', 'firewall', 'events', 'settings' );
+	private const SIMPLE_PAGES = array( 'overview', 'firewall', 'scans', 'events', 'users', 'settings' );
 	private const META         = '_aegivorn_workspace';
 
 	public static function preferences(): array {
@@ -51,7 +51,7 @@ final class Workspace {
 			'scans'        => array( __( 'Scans', 'aegivorn-security' ), 'scan', 'protection', __( 'Queue file, database and advisory scans and review the results.', 'aegivorn-security' ) ),
 			'antivirus'    => array( __( 'Antivirus', 'aegivorn-security' ), 'shield', 'protection', __( 'Review file scan evidence, sensitive files and recent runtime changes.', 'aegivorn-security' ) ),
 			'components'   => array( __( 'Components', 'aegivorn-security' ), 'plugin', 'protection', __( 'Compare WordPress plugin records with files on this site.', 'aegivorn-security' ) ),
-			'users'        => array( __( 'Suspicious accounts', 'aegivorn-security' ), 'users', 'protection', __( 'Review identity signals from the latest account scan.', 'aegivorn-security' ) ),
+			'users'        => array( __( 'Account security', 'aegivorn-security' ), 'users', 'protection', __( 'Review accounts, active sessions, 2FA coverage, and quarantine controls.', 'aegivorn-security' ) ),
 			'datasets'     => array( __( 'Datasets', 'aegivorn-security' ), 'database', 'protection', __( 'Inspect local intelligence sources and import signed records.', 'aegivorn-security' ) ),
 			'updates'      => array( __( 'Updates', 'aegivorn-security' ), 'refresh', 'management', __( 'Review cached WordPress, plugin and theme updates for this site.', 'aegivorn-security' ) ),
 			'quarantine'   => array( __( 'Quarantine', 'aegivorn-security' ), 'lock', 'management', __( 'Inspect encrypted file recovery records.', 'aegivorn-security' ) ),
@@ -74,6 +74,29 @@ final class Workspace {
 		);
 	}
 
+	public static function formatTime( int $timestamp, bool $withSeconds = false ): string {
+		if ( $timestamp <= 0 ) {
+			return '—';
+		}
+		if ( function_exists( 'wp_date' ) && function_exists( 'get_option' ) ) {
+			$df  = (string) get_option( 'date_format', 'Y-m-d' );
+			$tf  = (string) get_option( 'time_format', 'H:i' );
+			$fmt = trim( $df . ' ' . ( $withSeconds && ! str_contains( $tf, 's' ) ? $tf . ':s' : $tf ) );
+			return (string) wp_date( $fmt, $timestamp );
+		}
+		return gmdate( $withSeconds ? 'Y-m-d H:i:s' : 'Y-m-d H:i', $timestamp );
+	}
+
+	public static function formatDate( int $timestamp, string $fallbackFormat = 'Y-m-d' ): string {
+		if ( $timestamp <= 0 ) {
+			return '—';
+		}
+		if ( function_exists( 'wp_date' ) && function_exists( 'get_option' ) ) {
+			return (string) wp_date( (string) get_option( 'date_format', $fallbackFormat ), $timestamp );
+		}
+		return gmdate( $fallbackFormat, $timestamp );
+	}
+
 	public static function url( string $section = 'overview', array $params = array() ): string {
 		return add_query_arg(
 			array(
@@ -86,7 +109,6 @@ final class Workspace {
 
 	public static function icon( string $name ): void {
 		$path = match ( $name ) {
-			'brand' => 'M12 2.7 20 6v5.3c0 4.7-3.1 8.3-8 10-4.9-1.7-8-5.3-8-10V6l8-3.3ZM8.1 14.8l3.9-7.3 3.9 7.3M9.8 12.2h4.4',
 			'home' => 'M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5M9 20v-6h6v6',
 			'pulse' => 'M2.5 12h4.3l2.4-6.2 4.2 12.3 2.4-6.1h5.7',
 			'target' => 'M12 2.7a9.3 9.3 0 1 0 9.3 9.3A9.3 9.3 0 0 0 12 2.7ZM12 7.2a4.8 4.8 0 1 0 4.8 4.8A4.8 4.8 0 0 0 12 7.2ZM12 12h.01',
@@ -147,11 +169,43 @@ final class Workspace {
 		}
 		?>
 		<div class="aegivorn-center ag-workspace ag-<?php echo esc_attr( $prefs['layout'] ); ?> ag-density-<?php echo esc_attr( $prefs['density'] ); ?> ag-motion-<?php echo esc_attr( $prefs['motion'] ); ?>" data-ag-theme="<?php echo esc_attr( $prefs['theme'] ); ?>"<?php echo $dirAttr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static dir attribute. ?>>
+		<style>
+			.aegivorn-center .notice:not([role="status"]):not([role="alert"]){display:none!important}
+			.ag-score-bar-track{width:100%;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0 14px}
+			.ag-score-bar-track.is-sm{height:6px;margin:6px 0 0}
+			.ag-score-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+			.ag-pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+			.ag-pillar-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+			.ag-pillar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#334155}
+			.ag-quick-fixes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+			.ag-heatmap-wrap{display:flex;flex-direction:column;gap:5px;overflow-x:auto}
+			.ag-heatmap-row{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
+			.ag-heatmap-day{font-size:11.5px;font-weight:700;color:#475569}
+			.ag-heatmap-cells{display:grid;grid-template-columns:repeat(24,minmax(10px,1fr));gap:3px}
+			.ag-heatmap-cell{display:block;height:16px;border-radius:3px;background:#f1f5f9}
+			.ag-heatmap-cell.is-l1{background:#bfdbfe}
+			.ag-heatmap-cell.is-l2{background:#60a5fa}
+			.ag-heatmap-cell.is-l3{background:#f59e0b}
+			.ag-heatmap-cell.is-l4{background:#ef4444}
+			.ag-stacked-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:10px 0 8px}
+			.ag-stacked-bar .is-ok{background:#10b981;display:block}
+			.ag-stacked-bar .is-err{background:#ef4444;display:block}
+			.ag-playbook{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;margin:12px 0}
+			.ag-playbook h4{margin:0 0 8px;font-size:13px;color:#0f172a}
+			.ag-playbook ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+			.ag-ev-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;border:0}
+			.ag-ev-badge--critical,.ag-ev-badge--reject,.ag-ev-badge--block{background:#fee2e2;color:#b91c1c}
+			.ag-ev-badge--high{background:#ffedd5;color:#c2410c}
+			.ag-ev-badge--medium,.ag-ev-badge--challenge{background:#fef3c7;color:#b45309}
+			.ag-ev-badge--low,.ag-ev-badge--allow,.ag-ev-badge--log{background:#dcfce7;color:#15803d}
+			.ag-ev-badge--info{background:#dbeafe;color:#1d4ed8}
+			@media print{#adminmenumain,#wpadminbar,.ag-sidebar,.ag-topbar,.ag-filter-controls,.ag-panel-actions,.button{display:none!important}.ag-print-report{border:none!important;box-shadow:none!important}}
+		</style>
 			<a href="#ag-content" class="ag-skip"><?php esc_html_e( 'Skip to workspace content', 'aegivorn-security' ); ?></a>
 			<aside class="ag-sidebar" id="ag-sidebar">
-				<a class="ag-brand" href="<?php echo esc_url( self::url() ); ?>" aria-label="<?php echo esc_attr( 'Aegivorn ' . __( 'Security Center', 'aegivorn-security' ) ); ?>">
-					<span class="ag-brand-mark"><?php self::icon( 'brand' ); ?></span>
-					<span class="ag-brand-text"><strong>Aegivorn</strong> <small><?php esc_html_e( 'Security Center', 'aegivorn-security' ); ?></small></span>
+				<a class="ag-brand" href="<?php echo esc_url( self::url() ); ?>" aria-label="<?php echo esc_attr__( 'Aegivorn Security Center', 'aegivorn-security' ); ?>">
+					<img class="ag-brand-mark" src="<?php echo esc_url( plugins_url( 'assets/icon-256x256.png', AEGIVORN_FILE ) ); ?>" width="42" height="42" alt="" style="border-radius:10px;object-fit:cover">
+					<span class="ag-brand-text"><strong><?php esc_html_e( 'Aegivorn', 'aegivorn-security' ); ?></strong> <small><?php esc_html_e( 'Security Center', 'aegivorn-security' ); ?></small></span>
 				</a>
 				<div class="ag-site-chip"><span class="ag-site-indicator" aria-hidden="true"></span><span><strong><?php echo esc_html( $site ); ?></strong><small><?php echo esc_html( $status ); ?></small></span></div>
 				<nav class="ag-nav" aria-label="<?php esc_attr_e( 'Security Center sections', 'aegivorn-security' ); ?>">
@@ -159,7 +213,7 @@ final class Workspace {
 						<?php
 						$groupPages = array_filter(
 							$pages,
-							static fn ( array $entry, string $id ): bool => $entry[2] === $key && ( $prefs['ui_mode'] !== 'simple' || in_array( $id, self::SIMPLE_PAGES, true ) ),
+							static fn ( array $entry, string $id ): bool => $entry[2] === $key && ( $prefs['ui_mode'] !== 'simple' || in_array( $id, self::SIMPLE_PAGES, true ) || $id === $section ),
 							ARRAY_FILTER_USE_BOTH
 						);
 						if ( ! $groupPages ) {
@@ -182,12 +236,13 @@ final class Workspace {
 					<?php endforeach; ?>
 				</nav>
 				<a class="ag-back" href="<?php echo esc_url( admin_url() ); ?>" title="<?php esc_attr_e( 'WordPress admin', 'aegivorn-security' ); ?>"><?php self::icon( 'core' ); ?><span><?php esc_html_e( 'WordPress admin', 'aegivorn-security' ); ?></span></a>
+				<a class="ag-back" href="https://milmit.net" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e( 'Secured by MilMit (milmit.net)', 'aegivorn-security' ); ?>"><?php self::icon( 'shield' ); ?><span><?php esc_html_e( 'MilMit · milmit.net', 'aegivorn-security' ); ?></span></a>
 			</aside>
 			<div class="ag-main">
 				<header class="ag-toolbar">
 					<div class="ag-toolbar-start">
 						<button class="ag-icon-button ag-sidebar-toggle" aria-controls="ag-sidebar" aria-expanded="true" aria-label="<?php esc_attr_e( 'Toggle navigation', 'aegivorn-security' ); ?>" type="button" data-ag-sidebar hidden><?php self::icon( 'menu' ); ?></button>
-						<nav class="ag-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'aegivorn-security' ); ?>"><a href="<?php echo esc_url( self::url() ); ?>">Aegivorn</a><span aria-hidden="true">/</span><strong><?php echo esc_html( $current[0] ); ?></strong></nav>
+						<nav class="ag-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'aegivorn-security' ); ?>"><a href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'Aegivorn', 'aegivorn-security' ); ?></a><span aria-hidden="true">/</span><span><?php echo esc_html( self::groups()[ $current[2] ] ?? '' ); ?></span><span aria-hidden="true">/</span><strong><?php echo esc_html( $current[0] ); ?></strong></nav>
 					</div>
 					<div class="ag-toolbar-actions">
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-flex;gap:6px;align-items:center">
@@ -238,9 +293,22 @@ final class Workspace {
 				<input id="ag-command-search" type="search" data-ag-filter placeholder="<?php esc_attr_e( 'Find a page…', 'aegivorn-security' ); ?>" autocomplete="off">
 				<ul>
 				<?php
+				$taskKeywords = array(
+					'overview'     => 'نمای کلی داشبورد امتیاز وضعیت',
+					'setup'        => 'راه‌اندازی آسان ویزارد شروع',
+					'firewall'     => 'محافظت فایروال رفع مسدودی unblock 403 waf',
+					'scans'        => 'اسکن و یافته‌ها آخرین اسکن latest scan فایل',
+					'events'       => 'فعالیت و رخدادها گزارش رویداد لاگ',
+					'users'        => 'امنیت حساب‌ها ورود دومرحله‌ای 2FA totp نشست قرنطینه کاربر',
+					'quarantine'   => 'قرنطینه بازیابی فایل restore file',
+					'network'      => 'تاب‌آوری شبکه رفع مسدودی whois',
+					'settings'     => 'تنظیمات پیکربندی زبان پشتیبان',
+					'admin-shield' => 'سپر مدیریت مسیر ورود',
+				);
 				foreach ( $pages as $id => $entry ) :
+					$kw = $taskKeywords[ $id ] ?? '';
 					?>
-					<li data-ag-option data-ag-text="<?php echo esc_attr( $entry[0] . ' ' . $entry[3] ); ?>"><a href="<?php echo esc_url( self::url( $id ) ); ?>"><?php self::icon( $entry[1] ); ?><span><?php echo esc_html( $entry[0] ); ?></span></a></li><?php endforeach; ?></ul>
+					<li data-ag-option data-ag-text="<?php echo esc_attr( $entry[0] . ' ' . $entry[3] . ' ' . $kw ); ?>"><a href="<?php echo esc_url( self::url( $id ) ); ?>"><?php self::icon( $entry[1] ); ?><span><?php echo esc_html( $entry[0] ); ?></span></a></li><?php endforeach; ?></ul>
 				<p data-ag-no-matches hidden><?php esc_html_e( 'No matching workspace pages.', 'aegivorn-security' ); ?></p>
 			</dialog>
 		</div>

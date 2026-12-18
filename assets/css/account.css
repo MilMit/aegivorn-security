@@ -1,0 +1,183 @@
+@font-face {
+	font-family: "Ag Inter";
+	src: url("../fonts/inter-latin.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Ag Vazirmatn";
+	src: url("../fonts/vazirmatn-arabic.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+.ag-account-page {
+	margin: 0;
+	background: #f7f5fc;
+	color: #211a2d;
+	font: 1rem/1.65 "Ag Inter", system-ui, sans-serif;
+}
+
+.ag-account-page:lang(fa),
+.ag-account-page:lang(ar) {
+	font-family: "Ag Vazirmatn", "Ag Inter", system-ui, sans-serif;
+}
+
+.ag-account-page *,
+.ag-account-page *::before {
+	box-sizing: border-box;
+}
+
+.ag-account-page main {
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	padding: clamp(1.25rem, 4vw, 3rem) 1rem;
+	overflow-wrap: anywhere;
+}
+
+.ag-account-page h1 {
+	font-size: clamp(1.55rem, 4vw, 2.15rem);
+	line-height: 1.35;
+	margin-block: .6rem 1.25rem;
+}
+
+.ag-account-page section {
+	margin-block: 1rem;
+	padding: clamp(1rem, 3vw, 1.6rem);
+	background: #fff;
+	border: 1px solid #e4dfea;
+	border-radius: 1rem;
+	box-shadow: 0 2px 8px rgb(32 12 72 / 4%);
+}
+
+.ag-account-page h2 {
+	margin: 0;
+	font-size: 1.2rem;
+}
+
+.ag-account-page p {
+	margin-block: .65rem;
+}
+
+.ag-account-page section > :last-child {
+	margin-block-end: 0;
+}
+
+.ag-account-page a {
+	color: #6519b0;
+	text-underline-offset: .2em;
+}
+
+.ag-account-page button,
+.ag-account-page input {
+	min-block-size: 2.75rem;
+	max-inline-size: 100%;
+	border-radius: .55rem;
+	font: inherit;
+}
+
+.ag-account-page label {
+	display: grid;
+	gap: .25rem;
+	inline-size: min(100%, 22rem);
+	font-weight: 600;
+}
+
+.ag-account-page input {
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding: .4rem .7rem;
+	border: 1px solid #82798c;
+	background: #fff;
+	color: #211a2d;
+}
+
+.ag-account-page button {
+	cursor: pointer;
+	padding: .4rem 1rem;
+	border: 1px solid transparent;
+	background: #7015ca;
+	color: #fff;
+	font-weight: 600;
+}
+
+.ag-account-page button.ag-secondary,
+.ag-account-page button.ag-revoke {
+	border-color: currentColor;
+	background: #fff;
+	color: #6520b6;
+}
+
+.ag-account-page button.ag-revoke {
+	color: #9c2440;
+}
+
+.ag-account-page button:hover {
+	filter: brightness(.92);
+}
+
+.ag-account-page :focus-visible {
+	outline: 3px solid #582b9f;
+	outline-offset: 3px;
+}
+
+.ag-account-page .ag-code-form {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: .65rem;
+	margin-block-start: 1rem;
+}
+
+.ag-code-form label {
+	inline-size: min(100%, 13rem);
+}
+
+.ag-account-page .ag-email-state {
+	display: inline-block;
+	margin-block: .5rem .85rem;
+	padding: .12rem .65rem;
+	border-radius: 1rem;
+	background: #fff2dd;
+	color: #734803;
+	font-size: .9rem;
+}
+
+.ag-account-page .is-verified {
+	background: #def6eb;
+	color: #12684c;
+}
+
+.ag-account-page .ag-feedback,
+.ag-account-page pre {
+	padding: .75rem 1rem;
+	background: #efe7fc;
+	border-inline-start: .25rem solid #763ac3;
+	border-radius: .5rem;
+}
+
+.ag-account-page pre {
+	white-space: pre-wrap;
+}
+
+.ag-account-page code {
+	display: inline-block;
+	max-inline-size: 100%;
+}
+
+.ag-account-page svg {
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
+@media (max-width: 32rem) {
+	.ag-account-page .ag-code-form {
+		display: grid;
+	}
+
+	.ag-account-page label,
+	.ag-account-page button {
+		inline-size: 100%;
+	}
+}

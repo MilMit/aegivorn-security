@@ -224,7 +224,7 @@ final class Cli {
 		WP_CLI::add_command(
 			'aegivorn firewall early-install',
 			static function ( array $args, array $flags ) use ( $log ): void {
-				WP_CLI::confirm( 'Install the Aegivorn Early WAF MU-plugin loader?', $flags );
+				WP_CLI::confirm( __( 'Install the Aegivorn Early WAF MU-plugin loader?', 'aegivorn-security' ), $flags );
 				if ( ! EarlyBootstrap::installMuPlugin() ) {
 					WP_CLI::error( 'Could not install Early WAF MU-plugin.' );
 				}
@@ -236,7 +236,7 @@ final class Cli {
 		WP_CLI::add_command(
 			'aegivorn firewall early-remove',
 			static function ( array $args, array $flags ) use ( $log ): void {
-				WP_CLI::confirm( 'Remove the Aegivorn Early WAF MU-plugin loader?', $flags );
+				WP_CLI::confirm( __( 'Remove the Aegivorn Early WAF MU-plugin loader?', 'aegivorn-security' ), $flags );
 				if ( ! EarlyBootstrap::uninstallMuPlugin() ) {
 					WP_CLI::error( 'Could not remove Early WAF MU-plugin.' );
 				}
