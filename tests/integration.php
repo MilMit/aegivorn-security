@@ -189,6 +189,8 @@ try {
 }
 
 if ( class_exists( 'WooCommerce' ) ) {
+	// WP-CLI eval-file is not an interactive request, so boot() intentionally skips front-end modules.
+	( new Registration( new Policy( Settings::get() ), $rates, $log ) )->register();
 	aegivorn_test_assert( has_filter( 'woocommerce_process_registration_errors' ) !== false, 'WooCommerce pre-creation My Account hook registered' );
 	aegivorn_test_assert( ! apply_filters( 'woocommerce_process_registration_errors', new WP_Error(), 'ordinaryuser', '', 'ordinary@example.test' )->has_errors(), 'WooCommerce registration uses the email argument, including when password generation is enabled' );
 	if ( ! \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) {
