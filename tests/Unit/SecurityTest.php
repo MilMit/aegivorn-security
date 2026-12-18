@@ -113,14 +113,14 @@ final class SecurityTest extends TestCase {
 		$dir = sys_get_temp_dir() . '/aegivorn-unit-' . bin2hex( random_bytes( 8 ) );
 		mkdir( $dir, 0700 );
 		try {
-			file_put_contents( $dir . '/data.txt', 'harmless test data' );
-			symlink( $dir . '/data.txt', $dir . '/link.txt' );
+			file_put_contents( $dir . '/data.php', 'harmless test data' );
+			symlink( $dir . '/data.php', $dir . '/link.txt' );
 			self::assertNull( FileInspector::path( $dir, '../example.txt' ) );
 			self::assertNull( FileInspector::path( $dir, 'link.txt' ) );
-			self::assertSame( $dir . '/data.txt', FileInspector::path( $dir, 'data.txt' ) );
+			self::assertSame( $dir . '/data.php', FileInspector::path( $dir, 'data.php' ) );
 			$review = new FileInspector();
 			$digest = hash( 'sha256', 'harmless test data' );
-			self::assertSame( 'Matched Hash', $review->review( $dir, 'data.txt', array( $digest => 'unit-test' ) )[0] );
+			self::assertSame( 'Matched Hash', $review->review( $dir, 'data.php', array( $digest => 'unit-test' ) )[0] );
 			self::assertSame( 'Unreadable', $review->review( $dir, 'link.txt', array() )[0] );
 			$handle = fopen( $dir . '/large.bin', 'wb' );
 			ftruncate( $handle, FileInspector::MAX_FILE + 1 );
