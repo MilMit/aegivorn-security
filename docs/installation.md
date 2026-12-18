@@ -3,7 +3,7 @@
 ## Install and configure
 
 1. Back up the database, WordPress files and configuration. Use a staging site to verify your login and commerce flows. The build targets PHP 8.3+ and WordPress 6.9+. Sodium enables TOTP, Ed25519 data import and encrypted file quarantine.
-2. Upload `dist/aegivorn-security-1.0.0-beta.7.zip` using **Plugins → Add Plugin → Upload Plugin**. Activate and open **Aegivorn Security** in WordPress admin. This beta is for staging evaluation. Use the same ZIP upload workflow to replace the earlier local package.
+2. Download the current stable ZIP from [GitHub Releases](https://github.com/MilMit/aegivorn-security/releases) and upload it using **Plugins → Add Plugin → Upload Plugin**. Activate and open **Aegivorn Security** in WordPress admin. Use the same ZIP upload workflow to install future updates.
 3. Review **Diagnostics** and the **Activity log**. Leave the firewall in Monitor only while checking normal requests. Password rate limiting and the upload guard have independent settings and begin enforcing when enabled.
 4. Queue account, advisory, database and file scans in **Scans**. Allow cron to run, or invoke `wp aegivorn scan tick` repeatedly on a staging site without scheduled cron. The reports show processed and skipped counts and use a separate status for file-budget limits.
 5. Review the completed **Integrity baseline** and click **Use baseline** to enable subsequent comparisons. A baseline can include files already compromised. Baseline provenance and scan errors should guide investigation.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Hardened security event handling, admin reporting, request inspection, account verification, and checkout edge cases.
+- Improved CI coverage, package validation, and release documentation.
+
 ## 1.0.0
 
 - First stable release (`1.0.0`) with custom/Elementor/AJAX anti-spam, WooCommerce card-testing & coupon enumeration protection, scheduled spam account cleanup, automatic IP blocking, active session IP/browser visibility, and weekly email/webhook security digests.

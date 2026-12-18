@@ -17,8 +17,8 @@ Set the public GitHub repository variable `FEED_PUBLIC_KEY` to the operator-appr
 Prepare and approve the AGIP with the [local signer](threat-intelligence.md). Assemble the release directory offline with the same key as the AGIP. Use the complete directory and tag together.
 
 ```bash
-python3 intelligence/github_ops.py bundle /private/reviewed.agip /public/feed.pub /private/feed.key 1.0.0-beta.7 /public/release-directory
-python3 intelligence/github_ops.py verify /public/release-directory /public/feed.pub 1.0.0-beta.7 feed-v2
+python3 intelligence/github_ops.py bundle /private/reviewed.agip /public/feed.pub /private/feed.key 1.0.1 /public/release-directory
+python3 intelligence/github_ops.py verify /public/release-directory /public/feed.pub 1.0.1 feed-v2
 ```
 
 Upload the directory's files to a **draft** release for the signed tag. The two manual publication workflows verify the tag, source ancestry, signature, asset checksums, and monotonic feed version before promoting the draft. The emergency procedure applies the same checks to an explicitly staged release. The success path publishes `manifest.json`, `manifest.sig`, `vulnerabilities.agip`, `SHA256SUMS`, `LICENSES.json` and `CHANGELOG.md`. A failed check leaves the previous public release in place. Configure GitHub Pages to use GitHub Actions. Its workflow verifies the published assets before rendering a static dashboard. A daily workflow run refreshes Pages after a release promoted with the workflow token. [GitHub release assets](https://docs.github.com/en/rest/releases/assets).

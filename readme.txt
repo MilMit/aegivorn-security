@@ -4,7 +4,7 @@ Tags: security, firewall, malware scanner, two-factor authentication, woocommerc
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -35,6 +35,10 @@ Request inspection runs inside WordPress. Host and upstream security controls co
 By default security data is retained. The deletion option in Settings removes Aegivorn-owned data, including encrypted quarantine, when the plugin is uninstalled.
 
 == Changelog ==
+
+= 1.0.1 =
+* Hardened security event handling, admin reporting, request inspection, account verification, and checkout edge cases.
+* Improved CI coverage, package validation, and release documentation.
 
 = 1.0.0 =
 * Added custom/Elementor/AJAX anti-spam protection and comment honeypot validation.

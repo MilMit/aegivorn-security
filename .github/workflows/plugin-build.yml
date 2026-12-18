@@ -56,8 +56,11 @@ jobs:
           python3 tools/scope-webauthn.py vendor/lbuchs/webauthn "$RUNNER_TEMP/scoped-webauthn"
           diff -qr src/ThirdParty/WebAuthn "$RUNNER_TEMP/scoped-webauthn"
           npm run build
-          php tools/sbom.php > dist/aegivorn-security-1.0.0-sbom.json
-          unzip -Z1 dist/aegivorn-security-1.0.0.zip > "$RUNNER_TEMP/archive-paths"
+          archive="$(find dist -maxdepth 1 -type f -name 'aegivorn-security-*.zip' -print -quit)"
+          plugin_version="${archive#dist/aegivorn-security-}"
+          plugin_version="${plugin_version%.zip}"
+          php tools/sbom.php > "dist/aegivorn-security-$plugin_version-sbom.json"
+          unzip -Z1 "$archive" > "$RUNNER_TEMP/archive-paths"
           if grep -Eq '(^|/)(\.git|vendor|node_modules|tests|dist|\.env)(/|$)' "$RUNNER_TEMP/archive-paths"; then
             exit 1
           fi

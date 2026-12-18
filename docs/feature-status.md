@@ -1,6 +1,6 @@
 # Aegivorn feature status
 
-**1.0.0-beta.7**
+**1.0.1**
 
 The tables track all 223 numbered requirements. A mixed section is marked partial when some listed requirements or acceptance scenarios remain open. See [security coverage and compatibility](coverage.md), [validation](validation.md), and the [Wordfence static audit](wordfence-feature-parity.md) for evidence and environment limits.
 

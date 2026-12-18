@@ -65,6 +65,7 @@ jobs:
           AEGIVORN_TEST_PASSWORD: aegivorn-only-for-ci
         run: |
           npm run build
+          archive="$(find dist -maxdepth 1 -type f -name 'aegivorn-security-*.zip' -print -quit)"
           wp_path="$RUNNER_TEMP/wordpress"
           mkdir -p "$wp_path" "$RUNNER_TEMP/private"
           chmod 700 "$RUNNER_TEMP/private"
@@ -79,9 +80,9 @@ jobs:
             wp --path="$wp_path" plugin install woocommerce --version="$WOO_VERSION" --activate
             wp --path="$wp_path" option update woocommerce_custom_orders_table_enabled yes
           fi
-          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" --activate || true
+          wp --path="$wp_path" plugin install "$GITHUB_WORKSPACE/$archive" --activate || true
           if [[ ! -d "$wp_path/wp-content/plugins/aegivorn-security" ]]; then
-            unzip -q "$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" -d "$wp_path/wp-content/plugins"
+            unzip -q "$GITHUB_WORKSPACE/$archive" -d "$wp_path/wp-content/plugins"
           fi
           wp --path="$wp_path" plugin activate aegivorn-security
           wp --path="$wp_path" plugin is-active aegivorn-security
@@ -108,4 +109,5 @@ jobs:
           python3 tools/check-plugin-report.py "$RUNNER_TEMP/plugin-check.txt"
       - name: Validate deactivation and uninstall
         run: |
-          AEGIVORN_TEST_WP_PATH="$RUNNER_TEMP/wordpress" AEGIVORN_TEST_ARCHIVE="$GITHUB_WORKSPACE/dist/aegivorn-security-1.0.0.zip" tests/lifecycle.sh
+          archive="$(find dist -maxdepth 1 -type f -name 'aegivorn-security-*.zip' -print -quit)"
+          AEGIVORN_TEST_WP_PATH="$RUNNER_TEMP/wordpress" AEGIVORN_TEST_ARCHIVE="$GITHUB_WORKSPACE/$archive" tests/lifecycle.sh
