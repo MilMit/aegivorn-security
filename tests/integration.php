@@ -152,6 +152,7 @@ aegivorn_test_assert( $registration->check( new WP_Error(), 'example', 'legit@ex
 delete_option( 'aegivorn_lockdown' );
 $log->write( 'privilege', 'role_set', 'high', 'log', $user->ID );
 $log->write( 'authentication', 'privileged_login', 'info', 'log', $user->ID );
+$log->write( 'firewall', 'waf_path_traversal', 'high', 'reject', $user->ID );
 $incidents = new Incidents( $store );
 $incidents->correlate( time() );
 $incident = null;

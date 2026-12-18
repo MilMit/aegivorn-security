@@ -27,7 +27,7 @@ jobs:
           find assets -name '*.js' -print0 | xargs -0 -r -n1 node --check
           vendor/bin/phpunit --do-not-cache-result
           vendor/bin/phpstan analyse --memory-limit=768M --no-progress
-          vendor/bin/phpcs --report=summary
+          vendor/bin/phpcs --report=full
       - run: |
           npm ci --ignore-scripts
           cmp assets/altcha/altcha.js node_modules/altcha/dist/main/altcha.umd.cjs
