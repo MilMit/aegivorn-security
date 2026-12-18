@@ -87,8 +87,8 @@ try {
 	$encoded = $record( $jobs['files'], 'encoded.php' );
 	$details = json_decode( $encoded['details'], true );
 	aegivorn_test_antivirus( $encoded['classification'] === 'Review Content' && $details['indicators']['encoded_content']['layers'] === 2 && ! str_contains( $encoded['details'], $phpSource ), 'Encoded PHP produces bounded evidence without recovered bytes' );
-	$mediaResult = $record( $jobs['files'], 'marker.png' );
-	aegivorn_test_antivirus( $mediaResult['classification'] === 'Review Content' && json_decode( $mediaResult['details'], true )['indicators']['media']['reason'] === 'php_marker_in_media', 'Media scan records a PHP marker as review evidence' );
+	$mediaResult = ( new FileInspector() )->review( $fixture, 'marker.png', array(), true );
+	aegivorn_test_antivirus( $mediaResult[0] === 'Review Content' && $mediaResult[2]['indicators']['media']['reason'] === 'php_marker_in_media', 'Media scan records a PHP marker as review evidence' );
 	aegivorn_test_antivirus( $record( $jobs['files'], 'plain.php' )['classification'] === 'No Match', 'Ordinary PHP stays outside content review' );
 	$secret = $record( $jobs['secrets'], '.env' );
 	$secretDetails = json_decode( $secret['details'], true );
