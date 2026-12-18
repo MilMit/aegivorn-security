@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Set distinct plugin and author URLs for WordPress.org directory submission.
+
 ## 1.0.1
 
 - Hardened security event handling, admin reporting, request inspection, account verification, and checkout edge cases.

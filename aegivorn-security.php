@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Aegivorn Security
- * Plugin URI: https://milmit.net
+ * Plugin URI: https://github.com/MilMit/aegivorn-security
  * Description: Local security monitoring, account protection, and read-only security scans.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.9
  * Requires PHP: 8.3
  * Author: MilMit
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AEGIVORN_VERSION', '1.0.1' );
+define( 'AEGIVORN_VERSION', '1.0.2' );
 define( 'AEGIVORN_FILE', __FILE__ );
 
 require_once __DIR__ . '/src/autoload.php';

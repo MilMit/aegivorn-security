@@ -62,7 +62,7 @@ The distributable ZIP and its checksum are written to `dist/`. Verify the archiv
 
 ```bash
 cd dist
-sha256sum -c aegivorn-security-1.0.1.zip.sha256
+sha256sum -c aegivorn-security-1.0.2.zip.sha256
 ```
 
 ## WP-CLI
